@@ -1,4 +1,5 @@
 import { Mark } from './Logo';
+import { tf } from '@/lib/tf';
 
 export default function Footer({ s }: { s: any }) {
   const L = s.legal;
@@ -7,11 +8,11 @@ export default function Footer({ s }: { s: any }) {
       <div className="wrap">
         <div style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
           <Mark />
-          <p>{s.tagline}</p>
+          <p data-tina-field={tf(s, 'tagline')}>{s.tagline}</p>
         </div>
         <div>
           <h4>Contact</h4>
-          <p>
+          <p data-tina-field={tf(s, 'email')}>
             <a href={'mailto:' + s.email}>{s.email}</a><br />
             <a href={s.calendar} target="_blank" rel="noopener">{s.calendarLabel}</a><br />
             {s.address}
@@ -19,7 +20,7 @@ export default function Footer({ s }: { s: any }) {
         </div>
         <div>
           <h4>Legal</h4>
-          <p>{L.company}<br />CUI {L.cui}<br />Reg. Com. {L.register}<br />EUID {L.euid}</p>
+          <p data-tina-field={tf(s, 'legal')}>{L.company}<br />CUI {L.cui}<br />Reg. Com. {L.register}<br />EUID {L.euid}</p>
         </div>
         <div>
           <h4>Group</h4>

@@ -1,5 +1,5 @@
 import Icon from './Icon';
-import type { Doc } from '@/lib/content';
+import { tf } from '@/lib/tf';
 
 const GROUPS: [string, string][] = [
   ['Build', 'Build: the product and what runs behind it'],
@@ -7,7 +7,7 @@ const GROUPS: [string, string][] = [
   ['Join', 'Join: engineers inside your team'],
 ];
 
-export default function Services({ items }: { items: Doc[] }) {
+export default function Services({ items }: { items: any[] }) {
   return (
     <>
       {GROUPS.map(([g, label]) => {
@@ -19,9 +19,9 @@ export default function Services({ items }: { items: Doc[] }) {
               {list.map((s) => (
                 <article className="svc" key={s.slug}>
                   <Icon name={s.icon} />
-                  <h3>{s.title}</h3>
-                  <p>{s.summary}</p>
-                  <p className="stack"><b>Stack:</b> {s.stack}</p>
+                  <h3 data-tina-field={tf(s, 'title')}>{s.title}</h3>
+                  <p data-tina-field={tf(s, 'summary')}>{s.summary}</p>
+                  <p className="stack" data-tina-field={tf(s, 'stack')}><b>Stack:</b> {s.stack}</p>
                   <a className="btn primary" href={'/services/' + s.slug + '/'}>Explore →</a>
                 </article>
               ))}

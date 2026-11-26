@@ -27,7 +27,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # With the two Tina Cloud secrets set, the published /admin/ edits the live site. Without them it is left out.
       - run: npm run build
+        env:
+          NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID }}
+          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
+          GITHUB_BRANCH: ${{ github.ref_name }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v5
         with:

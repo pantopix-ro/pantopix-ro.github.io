@@ -2,10 +2,11 @@
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Mark } from './Logo';
+import { tf } from '@/lib/tf';
 
-type Link = { label: string; href: string };
+type Link = { label?: string | null; href?: string | null };
 
-export default function Header({ nav, cal, calLabel }: { nav: Link[]; cal: string; calLabel: string }) {
+export default function Header({ nav, cal, calLabel }: { nav: Link[]; cal?: string | null; calLabel?: string | null }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   return (
@@ -16,13 +17,13 @@ export default function Header({ nav, cal, calLabel }: { nav: Link[]; cal: strin
           {open ? 'Close' : 'Menu'}
         </button>
         <nav id="main-nav" className={'main' + (open ? ' open' : '')} aria-label="Main">
-          {nav.map((l) => (
-            <a key={l.href} href={l.href} aria-current={path === l.href ? 'page' : undefined} onClick={() => setOpen(false)}>
+          {nav.map((l, i) => (
+            <a key={i} href={l.href ?? '#'} data-tina-field={tf(l)} aria-current={path === l.href ? 'page' : undefined} onClick={() => setOpen(false)}>
               {l.label}
             </a>
           ))}
         </nav>
-        <a className="btn primary cta-head" href={cal} target="_blank" rel="noopener">{calLabel} →</a>
+        <a className="btn primary cta-head" href={cal ?? undefined} target="_blank" rel="noopener">{calLabel} →</a>
       </div>
     </header>
   );

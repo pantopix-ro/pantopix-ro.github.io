@@ -3,10 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "cms": "tinacms dev -c \"next dev\"",
-    "build": "next build",
-    "build:cms": "tinacms build && next build",
+    "dev": "tinacms dev -c \"next dev\"",
+    "cms": "npm run dev",
+    "build": "node scripts/build.mjs",
     "test": "node scripts/test-anim.mjs",
     "anim": "node scripts/bundle-anim.mjs",
     "prebuild": "node scripts/bundle-anim.mjs"

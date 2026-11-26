@@ -9,11 +9,9 @@ import '@fontsource/lato/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import './globals.css';
 import './eip.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { LogoSymbol } from '@/components/Logo';
-import SiteChrome from '@/components/SiteChrome';
-import { site } from '@/lib/content';
+import ChromeView from '@/components/views/ChromeView';
+import { getSite } from '@/lib/tina';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pantopix.ro'),
@@ -23,16 +21,14 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg' },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const s = site();
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const site = await getSite();
   return (
     <html lang="en">
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <LogoSymbol />
-        <SiteChrome><Header nav={s.nav} cal={s.calendar} calLabel={s.calendarLabel} /></SiteChrome>
-        <main id="main">{children}</main>
-        <SiteChrome><Footer s={s} /></SiteChrome>
+        <ChromeView site={site}>{children}</ChromeView>
       </body>
     </html>
   );

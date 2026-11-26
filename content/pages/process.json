@@ -1,0 +1,49 @@
+{
+  "hero": {
+    "eyebrow": "How we work",
+    "title": "Three routes. Pick the one you're on.",
+    "lede": "Every route starts with the free audit, runs through Build and ends with a handover to your own team. What happens in between depends on what you have today: an idea, a product that struggles, or a team that needs hands."
+  },
+  "hint": "Click a line and a train rides it. Click a station to look inside. Yellow numbers are examples until we publish numbers from real projects.",
+  "how": {
+    "eyebrow": "Ways to work with us",
+    "title": "A small senior team",
+    "intro": "We staff one or two developers, with design and DevOps alongside. You get the same people every week, and they hand over clean code when your own hires arrive.",
+    "packages": [
+      {
+        "name": "Seat",
+        "text": "1 senior developer, full time, in your standups and your repo."
+      },
+      {
+        "name": "Starter team",
+        "text": "1 senior developer, design 2 days a week, DevOps 1 day a week."
+      },
+      {
+        "name": "Product team",
+        "text": "2 developers, with design and DevOps part time."
+      }
+    ],
+    "steps": [
+      {
+        "name": "Free audit",
+        "when": "Week 0",
+        "text": "Five working days on the two areas you pick, then a written report."
+      },
+      {
+        "name": "Kickoff",
+        "when": "Week 1",
+        "text": "Access, architecture review and a first merged pull request."
+      },
+      {
+        "name": "Build",
+        "when": "Every week",
+        "text": "Demo on Friday, written update, the same engineers on your code."
+      },
+      {
+        "name": "Handover",
+        "when": "When you're ready",
+        "text": "Documentation, onboarding for your new hires and a clean exit."
+      }
+    ]
+  }
+}

@@ -7,12 +7,32 @@
   "address": "Str. Înfrățirii 30, Cluj-Napoca, Romania",
   "linkedin": "https://www.linkedin.com/company/pantopix-ro/",
   "group": "https://pantopix.com",
+  "contact": {
+    "eyebrow": "Free audit",
+    "title": "Book your free audit",
+    "text": "Five working days, two areas of your choice, and a report with the changes worth making first. No pitch deck."
+  },
   "nav": [
-    { "label": "Offers", "href": "/#offers" },
-    { "label": "Expertise", "href": "/#expertise" },
-    { "label": "Process", "href": "/process/" },
-    { "label": "Insights", "href": "/insights/" },
-    { "label": "Free audit", "href": "/audit/" }
+    {
+      "label": "Offers",
+      "href": "/#offers"
+    },
+    {
+      "label": "Expertise",
+      "href": "/#expertise"
+    },
+    {
+      "label": "Process",
+      "href": "/process/"
+    },
+    {
+      "label": "Insights",
+      "href": "/insights/"
+    },
+    {
+      "label": "Free audit",
+      "href": "/audit/"
+    }
   ],
   "legal": {
     "company": "PANTOPIX RO SRL",

@@ -1,11 +1,11 @@
-import Services from '@/components/Services';
+import ServicesView from '@/components/views/ServicesView';
 import Contact from '@/components/Contact';
-import { collection, json, site } from '@/lib/content';
+import { getServices, getSite } from '@/lib/tina';
 
 export const metadata = { title: 'Services' };
 
-export default function ServicesPage() {
-  const h = json('pages/home.json');
+export default async function ServicesPage() {
+  const [list, site] = await Promise.all([getServices(), getSite()]);
   return (
     <>
       <section className="page-hero dark glow">
@@ -16,9 +16,9 @@ export default function ServicesPage() {
         </div>
       </section>
       <section style={{ background: 'var(--paper)' }}>
-        <div className="wrap"><Services items={collection('services')} /></div>
+        <div className="wrap"><ServicesView list={list} /></div>
       </section>
-      <Contact s={site()} c={h.contact} />
+      <Contact s={site.data.site} c={site.data.site.contact ?? {}} />
     </>
   );
 }
