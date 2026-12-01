@@ -1,5 +1,5 @@
 'use client';
-// Team rows on /classic/: group photos in three rows, with the staff portraits dealt in among them. On every page
+// Team rows on the homepage: group photos in three rows, with the staff portraits dealt in among them. On every page
 // load the portraits are dealt again: shuffled, split over the rows (3, 2 and 2 for seven people), and put at random
 // places between the photos. Each person sits in one row only, so nobody shows twice at once. Each row then loops
 // the same turn. A row holds three copies of its turn (before, current, after) and swaps one only off screen, so a

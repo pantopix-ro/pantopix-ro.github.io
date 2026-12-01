@@ -33,11 +33,13 @@ const ROW_NAMES: Record<string, string> = { ai: 'AI', cloud: 'Cloud', web: 'Web 
 
 // Each line's stops by name, read at build time from the map's own data, so the open offer lists the same route
 // the train rides. A station on every line (Free audit, Build in sprints, Handover) is marked as shared.
-function metroRoutes(): { n: string; ix: boolean }[][] {
+// Badges, texts and colours go by position, the same as the map's lines, so the offers are put in the map's line
+// order by id: reordering them in the CMS cannot pair one offer with another offer's line.
+function metroRoutes(): { order: string[]; routes: { n: string; ix: boolean }[][] } {
   const src = fs.readFileSync(path.join(process.cwd(), 'src/anim-src/journeys.js'), 'utf8');
   const d = new Function(src + '\nreturn metroData({});')();
   const ids: string[][] = d.LINES.map((l: any) => l.stops.map((s: any) => s[0]));
-  return ids.map((line) => line.map((id) => ({ n: d.ST[id].n, ix: ids.every((o) => o.includes(id)) })));
+  return { order: d.LINES.map((l: any) => l.id), routes: ids.map((line) => line.map((id) => ({ n: d.ST[id].n, ix: ids.every((o) => o.includes(id)) }))) };
 }
 
 const TEAM = ['Bogdan', 'Mihnea', 'Silviu', 'Anuța', 'Serena', 'Florin', 'Andrei'];
@@ -69,7 +71,8 @@ function groupPhotos() {
 export default function Classic() {
   const s = site();
   const h = json('pages/home.json');
-  const routes = metroRoutes();
+  const { order, routes } = metroRoutes();
+  const offers: any[] = order.map((id) => h.offers.items.find((o: any) => o.id === id)).filter(Boolean);
   return (
     <div className="wx">
       <section className="wx-hero" id="top">
@@ -101,9 +104,9 @@ export default function Classic() {
               <h2 className="wx-title" id="svc-h">Services</h2>
               <div className="wx-svc-text" data-keep>
                 <div className="layer subs" data-subs>
-                  <div className="in">{h.offers.items.map((o: any) => <p key={o.id}>{o.short || o.situation}</p>)}</div>
+                  <div className="in">{offers.map((o: any) => <p key={o.id}>{o.short || o.situation}</p>)}</div>
                 </div>
-                {h.offers.items.map((o: any, i: number) => (
+                {offers.map((o: any, i: number) => (
                   <div className="layer dl" data-d={i} id={`svc-d${i}`} key={o.id}>
                     <p className="sit">{o.situation}</p>
                     <p>{o.text}</p>
@@ -111,7 +114,7 @@ export default function Classic() {
                 ))}
               </div>
               <div className="wx-svc-side" data-keep>
-                {h.offers.items.map((o: any, i: number) => (
+                {offers.map((o: any, i: number) => (
                   <div className="layer dr" data-d={i} key={o.id}>
                     <p className="lbl">You get</p>
                     <p className="get">{o.get}</p>
@@ -122,7 +125,7 @@ export default function Classic() {
               </div>
             </div>
             <div className="wx-badges" role="group" aria-label="Services">
-              {h.offers.items.map((o: any, i: number) => (
+              {offers.map((o: any, i: number) => (
                 <button type="button" className="wx-badge" data-l={i} data-pick aria-pressed="false" aria-expanded="false" aria-controls={`svc-d${i} svc-map`} key={o.id}>{o.name}</button>
               ))}
             </div>
@@ -130,7 +133,7 @@ export default function Classic() {
           {/* touch screens have no hover to find the map's labels, so they get this line instead */}
           <p className="wx-metro-hint">Tap a station to see what we do there and what you get.</p>
           <div className="wx-metro" id="svc-map">
-            <Anim kind="metro" bare link="svc-offers" label="A metro map with three lines: Product development, Stabilise and scale, and Team augmentation. They share the stations Free audit, Build in sprints and Handover. Hover a station to see who works on it, what we do and what you get." />
+            <Anim kind="metro" bare link="svc-offers" label="A metro map with three lines: Product development, Stabilise and scale, and Team augmentation. They share the stations Free audit, Build in sprints and Handover. Hover or tap a station to see who works on it, what we do and what you get." />
           </div>
         </div>
       </section>
@@ -164,7 +167,7 @@ export default function Classic() {
         </div>
       </section>
       <section id="contact" className="wx-dark wx-audit" aria-labelledby="contact-h">
-        <div className="wx-wrap"><ClassicForm email={s.email} cal={s.calendar} hubspot={HUBSPOT} services={h.offers.items.map((o: any) => o.name)} /></div>
+        <div className="wx-wrap"><ClassicForm email={s.email} cal={s.calendar} hubspot={HUBSPOT} services={offers.map((o: any) => o.name)} /></div>
       </section>
 
       <footer className="wx-foot">

@@ -1,4 +1,4 @@
-// Brand marks for the stack rows on /classic/, from simple-icons 16.38.1 (CC0). Names without an icon get a text mark.
+// Brand marks for the stack rows on the homepage, from simple-icons 16.38.1 (CC0). Names without an icon get a text mark.
 // Generated once from the simple-icons package; edit by hand to add a logo.
 export type StackIcon = { hex: string; path?: string; mk?: string };
 export const STACK_ICONS: Record<string, StackIcon> = {

@@ -1,5 +1,5 @@
 'use client';
-// Contact on /classic/: booking a call comes first, a short message second.
+// Contact on the homepage: booking a call comes first, a short message second.
 // The call button opens cal.com in a dialog. The iframe loads only on that click, so cal.com sees nothing from
 // visitors who never ask for it. A plain link opens the same page in a new tab. GitHub Pages has no server, so
 // the note posts straight to HubSpot's Forms API (no HubSpot script, no tracking cookie). The name splits into
@@ -91,7 +91,8 @@ export default function ClassicForm({ email, cal, services, hubspot }: { email: 
           <button type="button" className="again" onClick={() => setSent(null)}>Send another note</button>
         </div>
       ) : (
-      <form className="wx-form" onSubmit={submit} noValidate aria-labelledby="form-h">
+      <form className="wx-form" onSubmit={submit} noValidate aria-labelledby="form-h"
+        onInput={(e) => { const n = (e.target as HTMLInputElement).name; if (err.includes(n) && (e.target as HTMLInputElement).value.trim()) setErr(err.filter((k) => k !== n)); }}>
         <h3 id="form-h">Or send us a note</h3>
         <div className="two">
           <label>Name<input name="name" autoComplete="name" required {...inv('name')} /></label>

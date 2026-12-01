@@ -433,7 +433,7 @@
 @media (max-width:760px){.wx-form button[type=submit]{display:flex;width:100%;box-sizing:border-box;justify-content:center}}
 .wx-metro-hint{display:none;margin:0 4px 12px;font-size:14px;color:#5d6878}
 @media (hover:none){.wx-metro-hint{display:block}}
-@media (max-width:760px){.wx-metro-hint{margin-top:32px}.wx-metro-hint+.wx-metro{margin-top:0}}
+@media (hover:none) and (max-width:760px){.wx-metro-hint{margin-top:32px}.wx-metro-hint+.wx-metro{margin-top:0}}
 /* Contact: the confirmation that replaces the form once HubSpot has the note */
 .wx-sent{align-content:start;justify-items:start;gap:10px;font-size:15px;line-height:1.6;color:#dfe6ee;animation:wx-in .4s ease both}
 .wx-sent .tick{width:48px;height:48px;fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -449,4 +449,5 @@
 @keyframes wx-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes wx-tick{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.wx-sent{animation:none}.wx-sent .tick path{animation:none;stroke-dashoffset:0}}
-
+/* reduced motion: the logo rows lie still and wrapped, so there is nothing to pause or play */
+@media (prefers-reduced-motion:reduce){.wx-tech .wx-pause{display:none!important}}
