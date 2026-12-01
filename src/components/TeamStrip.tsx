@@ -11,6 +11,10 @@
 // trackpad swipe moves the row under it. The Pause button stops the drift (WCAG 2.2.2). With reduced motion the
 // rows only move when the visitor moves them. Screens without hover light the photo at each row's centre instead,
 // checked a few times a second, so the colours and captions show without a tap.
+// Loading: the photos start downloading once the page has loaded and gone quiet, or when the section comes within
+// about two screens, whichever is first, so they are in by the time a reader scrolls there. Until a photo arrives,
+// its card shows a tiny grey preview (content/team/previews.json), so a row on a slow connection is never empty.
+// With Save-Data on, the photos wait for the section to come near.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 type Photo = { src: string; w: number; h: number; title: string };
 type Person = { name: string; src: string };
@@ -26,7 +30,7 @@ type Row = { x: number; v: number; hover: boolean; since: number; drag: null | {
 
 function shuffle<T>(a: T[]) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-export default function TeamStrip({ people, photos }: { people: Person[]; photos: Photo[] }) {
+export default function TeamStrip({ people, photos, previews = {} }: { people: Person[]; photos: Photo[]; previews?: Record<string, string> }) {
   const uid = useRef(0);
   const rowCards = useRef<Card[][]>([]);
 
@@ -57,7 +61,7 @@ export default function TeamStrip({ people, photos }: { people: Person[]; photos
   const belts = useRef<(HTMLDivElement | null)[]>([]);
   const st = useRef<Row[]>(Array.from({ length: ROWS }, () => ({ x: 0, v: 0, hover: false, since: 0, drag: null })));
   const pending = useRef<({ dx: number } | { prepend: true } | null)[]>(Array(ROWS).fill(null));
-  const [near, setNear] = useState(false); // load the photos only when the section comes close
+  const [near, setNear] = useState(false); // set once the photos may load: see "Loading" above
   const [paused, setPaused] = useState(false);
   const [tap, setTap] = useState<{ r: number; k: string } | null>(null);
   const [dragging, setDragging] = useState(-1);
@@ -91,9 +95,16 @@ export default function TeamStrip({ people, photos }: { people: Person[]; photos
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const io = new IntersectionObserver(([e]) => {
       seen = e.isIntersecting;
-      if (seen) { setNear(true); if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
+      if (seen && !raf) { last = 0; raf = requestAnimationFrame(tick); }
     }, { rootMargin: '200px 0px' });
     io.observe(el);
+    // the photos load well ahead of the rows: two screens out, or once the page is loaded and idle
+    const soon = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); soon.disconnect(); } }, { rootMargin: '200% 0px' });
+    soon.observe(el);
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    let idle = 0;
+    const early = () => { idle = window.setTimeout(() => setNear(true), 1200); };
+    if (!saveData) { if (document.readyState === 'complete') early(); else window.addEventListener('load', early, { once: true }); }
     const touch = matchMedia('(hover: none)');
     let lastLit = 0;
     // marks the photo nearest each row's centre with data-lit (React never touches that attribute)
@@ -135,7 +146,7 @@ export default function TeamStrip({ people, photos }: { people: Person[]; photos
       });
       raf = requestAnimationFrame(tick);
     }
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); soon.disconnect(); clearTimeout(idle); window.removeEventListener('load', early); cancelAnimationFrame(raf); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // a tap outside the rows lets a held row go
@@ -194,7 +205,7 @@ export default function TeamStrip({ people, photos }: { people: Person[]; photos
   }, []);
 
   const card = (c: Card, r: number, k: string) => (
-    <li key={k} data-k={k} className={c.kind + (tap && tap.r === r && tap.k === k ? ' on' : '')} style={c.kind === 'shot' ? { aspectRatio: c.w + ' / ' + c.h } : undefined}>
+    <li key={k} data-k={k} className={c.kind + (tap && tap.r === r && tap.k === k ? ' on' : '')} style={{ aspectRatio: c.kind === 'shot' ? c.w + ' / ' + c.h : undefined, backgroundImage: previews[c.src] ? `url("${previews[c.src]}")` : undefined }}>
       <figure>
         <img src={near ? c.src : undefined} alt="" width={c.kind === 'shot' ? c.w : 440} height={c.kind === 'shot' ? c.h : 440} draggable={false} />
         <figcaption className={c.kind === 'shot' ? 'ttl' : undefined}>{c.kind === 'shot' ? c.title : c.name}</figcaption>

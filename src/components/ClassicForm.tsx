@@ -4,8 +4,9 @@
 // visitors who never ask for it. A plain link opens the same page in a new tab. GitHub Pages has no server, so
 // the note posts straight to HubSpot's Forms API (no HubSpot script, no tracking cookie). The name splits into
 // first and last name, and the chosen topic heads the message. If the post fails, the form opens the visitor's
-// mail program with the text filled in, and says so.
-import { FormEvent, useRef, useState } from 'react';
+// mail program with the text filled in, and says so. A note that reached HubSpot swaps the form for a confirmation
+// that names the sender and the address we reply to; focus moves to it, so a screen reader reads it out.
+import { FormEvent, useEffect, useRef, useState } from 'react';
 
 function calUrl(link: string, embed: boolean, notes?: string) {
   const u = new URL(link);
@@ -36,6 +37,9 @@ export default function ClassicForm({ email, cal, services, hubspot }: { email: 
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState<{ first: string; email: string } | null>(null);
+  const sentH = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (sent) sentH.current?.focus(); }, [sent]);
 
   const book = () => { setSrc(calUrl(cal, true)); dlg.current?.showModal(); };
 
@@ -56,7 +60,7 @@ export default function ClassicForm({ email, cal, services, hubspot }: { email: 
       setBusy(true); setMsg('Sending…');
       try {
         const r = await hubspotSend(hubspot, v);
-        if (r.ok) { form.reset(); setMsg('Thank you. Your note reached us. One of our engineers will write back to you soon.'); setBusy(false); return; }
+        if (r.ok) { form.reset(); setMsg(''); setBusy(false); setSent({ first: v('name').split(/\s+/)[0], email: v('email') }); return; }
       } catch { /* falls through to the mail program */ }
       setBusy(false);
     }
@@ -78,6 +82,15 @@ export default function ClassicForm({ email, cal, services, hubspot }: { email: 
         </p>
       </div>
 
+      {sent ? (
+        <div className="wx-form wx-sent" role="status">
+          <svg className="tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" /><path d="M14 25l7 7 13-15" /></svg>
+          <h3 ref={sentH} tabIndex={-1}>Thank you, {sent.first}.</h3>
+          <p>Your note reached us. One of our engineers will write back to you at <strong>{sent.email}</strong> soon.</p>
+          <p className="next">Want to talk sooner? <button type="button" className="link" onClick={book}>Book a 30-minute call</button></p>
+          <button type="button" className="again" onClick={() => setSent(null)}>Send another note</button>
+        </div>
+      ) : (
       <form className="wx-form" onSubmit={submit} noValidate aria-labelledby="form-h">
         <h3 id="form-h">Or send us a note</h3>
         <div className="two">
@@ -98,6 +111,7 @@ export default function ClassicForm({ email, cal, services, hubspot }: { email: 
         <p className="note" role="status">{msg || (hubspot ? '' : 'Send opens your email program with the message filled in.')}</p>
         {hubspot && <p className="privacy">We keep your note in HubSpot, our contact system, to reply to you. <a href="/privacy/">Privacy</a></p>}
       </form>
+      )}
 
       <dialog className="wx-cal-dlg" ref={dlg} aria-label="Book a 30-minute call" onClick={(e) => { if (e.target === dlg.current) dlg.current.close(); }}>
         <div className="bar">

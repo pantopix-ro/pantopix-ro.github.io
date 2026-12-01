@@ -230,7 +230,7 @@
 .wx-strip .row.drag{cursor:grabbing}
 .wx-strip .row{position:relative;min-height:var(--h);overscroll-behavior-x:none}
 .wx-strip .row:focus-visible::after{content:"";position:absolute;inset:0;border:2px solid var(--amber);border-radius:12px;pointer-events:none}
-.wx-strip li{flex:none;height:var(--h);margin-right:12px;border-radius:12px;overflow:hidden;background:#0b1a2e;position:relative}
+.wx-strip li{flex:none;height:var(--h);margin-right:12px;border-radius:12px;overflow:hidden;background:#0b1a2e center/cover no-repeat;position:relative}
 .wx-strip img{display:block;height:100%;width:auto;filter:grayscale(1) contrast(1.05);transition:filter .45s ease}
 .wx-strip li.on img{filter:none}
 .wx-strip .ttl{opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
@@ -248,7 +248,8 @@
 /* screens without hover: each row lights the photo at its centre (TeamStrip.tsx sets data-lit), like the logo rows */
 .wx-strip li[data-lit] img{filter:none}.wx-strip li[data-lit] .ttl{opacity:1;transform:none}
 /* phone: the pause buttons say only Pause or Play */
-@media (max-width:760px){.wx-stick .more{display:none}}
+/* hidden from sight only, so a screen reader still hears which rows the button stops */
+@media (max-width:760px){.wx-stick .more{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 /* phone: a wide photo overflows the row, so its caption sits in the photo's middle, which is the part in view */
 @media (max-width:760px){.wx-strip .shot figcaption{text-align:center}}
 @media (prefers-reduced-motion:reduce){.wx-strip .ttl{transition:none;transform:none}.wx-strip .pause{display:none}.wx-strip img{transition:none}}
@@ -433,3 +434,19 @@
 .wx-metro-hint{display:none;margin:0 4px 12px;font-size:14px;color:#5d6878}
 @media (hover:none){.wx-metro-hint{display:block}}
 @media (max-width:760px){.wx-metro-hint{margin-top:32px}.wx-metro-hint+.wx-metro{margin-top:0}}
+/* Contact: the confirmation that replaces the form once HubSpot has the note */
+.wx-sent{align-content:start;justify-items:start;gap:10px;font-size:15px;line-height:1.6;color:#dfe6ee;animation:wx-in .4s ease both}
+.wx-sent .tick{width:48px;height:48px;fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wx-sent .tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:wx-tick .5s .25s ease-out forwards}
+.wx-sent h3{outline:none;margin:4px 0 0}
+.wx-sent p{margin:0;max-width:44ch}
+.wx-sent strong{color:#fff;font-weight:700;overflow-wrap:anywhere}
+.wx-sent .next{color:#c3cedb;margin-top:6px}
+.wx-sent .link{all:unset;cursor:pointer;color:var(--amber);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.wx-sent .link:hover{background:none;color:var(--amber);text-decoration-thickness:2px}
+.wx-sent .link:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wx-sent .again{margin-top:10px}
+@keyframes wx-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes wx-tick{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.wx-sent{animation:none}.wx-sent .tick path{animation:none;stroke-dashoffset:0}}
+
