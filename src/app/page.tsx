@@ -18,6 +18,7 @@ const DESC = 'Senior engineers in Cluj-Napoca, part of the German PANTOPIX group
 export const metadata = {
   title: { absolute: 'PANTOPIX RO · Software engineering in Cluj-Napoca' },
   description: DESC,
+  alternates: { canonical: '/' },
   openGraph: { title: 'PANTOPIX RO', description: DESC, images: [{ url: '/classic/og.png', width: 1200, height: 630 }], type: 'website' },
 };
 
@@ -122,6 +123,8 @@ export default function Classic() {
               ))}
             </div>
           </div>
+          {/* touch screens have no hover to find the map's labels, so they get this line instead */}
+          <p className="wx-metro-hint">Tap a station to see what we do there and what you get.</p>
           <div className="wx-metro" id="svc-map">
             <Anim kind="metro" bare link="svc-offers" label="A metro map with three lines: Product development, Stabilise and scale, and Team augmentation. They share the stations Free audit, Build in sprints and Handover. Hover a station to see who works on it, what we do and what you get." />
           </div>
