@@ -52,6 +52,10 @@ function webpSize(b: Buffer) {
   if (kind === 'VP8L') { const v = b.readUInt32LE(21); return { w: 1 + (v & 0x3fff), h: 1 + ((v >> 14) & 0x3fff) }; }
   return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
 }
+// tiny grey previews (scripts/team-previews.mjs), painted under each photo while it loads
+function previews(): Record<string, string> {
+  try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'content/team/previews.json'), 'utf8')); } catch { return {}; }
+}
 function groupPhotos() {
   const dir = path.join(process.cwd(), 'public/team/group');
   return fs.readdirSync(dir).filter((f) => /\.(webp|jpe?g|png)$/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
@@ -148,7 +152,7 @@ export default function Classic() {
       <section id="team" className="wx-dark wx-team" aria-labelledby="team-h">
         <div className="wx-wrap">
           <h2 className="wx-title light" id="team-h">Team</h2>
-          <TeamStrip people={TEAM.map((n) => ({ name: n, src: photo(n) }))} photos={groupPhotos()} />
+          <TeamStrip people={TEAM.map((n) => ({ name: n, src: photo(n) }))} photos={groupPhotos()} previews={previews()} />
         </div>
       </section>
 
