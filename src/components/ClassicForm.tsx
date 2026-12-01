@@ -1,42 +1,112 @@
 'use client';
-// Same fields as the Wix form. GitHub Pages has no server, so submit opens the visitor's mail program.
-import { FormEvent, useState } from 'react';
+// Contact on /classic/: booking a call comes first, a short message second.
+// The call button opens cal.com in a dialog. The iframe loads only on that click, so cal.com sees nothing from
+// visitors who never ask for it. A plain link opens the same page in a new tab. GitHub Pages has no server, so
+// the note posts straight to HubSpot's Forms API (no HubSpot script, no tracking cookie). The name splits into
+// first and last name, and the chosen topic heads the message. If the post fails, the form opens the visitor's
+// mail program with the text filled in, and says so.
+import { FormEvent, useRef, useState } from 'react';
 
-const AREAS = ['Portal, App & UX', 'Cloud, DevOps & Security', 'AI & LLM Readiness', 'Data & Analytics'];
+function calUrl(link: string, embed: boolean, notes?: string) {
+  const u = new URL(link);
+  u.searchParams.set('duration', '30');
+  if (notes) u.searchParams.set('notes', notes);
+  if (embed) { u.searchParams.set('embed', 'true'); u.searchParams.set('theme', 'light'); }
+  return u.toString();
+}
 
-export default function ClassicForm({ email }: { email: string }) {
-  const [picked, setPicked] = useState<string[]>([]);
+type HubSpot = { portal: string; form: string };
+
+function hubspotSend(hs: HubSpot, v: (k: string) => string) {
+  const [first, ...rest] = v('name').split(/\s+/);
+  const topic = v('service');
+  const fields = [
+    ['firstname', first], ['lastname', rest.join(' ')], ['email', v('email')], ['company', v('company')],
+    ['message', (topic ? 'About: ' + topic + '\n\n' : '') + v('message')],
+  ].filter(([, value]) => value).map(([name, value]) => ({ objectTypeId: '0-1', name, value }));
+  return fetch('https://api-eu1.hsforms.com/submissions/v3/integration/submit/' + hs.portal + '/' + hs.form, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }),
+  });
+}
+
+export default function ClassicForm({ email, cal, services, hubspot }: { email: string; cal: string; services: string[]; hubspot?: HubSpot }) {
+  const dlg = useRef<HTMLDialogElement>(null);
+  const [src, setSrc] = useState('');
   const [msg, setMsg] = useState('');
-  const toggle = (a: string) => setPicked((p) => (p.includes(a) ? p.filter((x) => x !== a) : p.length < 2 ? [...p, a] : p));
-  function submit(e: FormEvent<HTMLFormElement>) {
+  const [err, setErr] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+
+  const book = () => { setSrc(calUrl(cal, true)); dlg.current?.showModal(); };
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const name = String(f.get('name') || '').trim(), mail = String(f.get('email') || '').trim(), company = String(f.get('company') || '').trim();
-    if (!name || !mail || !company || picked.length === 0) { setMsg('Please fill in your name, email, company and at least one area.'); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { setMsg('That email address looks incomplete.'); return; }
-    const body = ['Name: ' + name, 'Email: ' + mail, 'Company: ' + company, 'Position: ' + (f.get('position') || ''),
-      'Areas: ' + picked.join(', '), '', 'Biggest problem right now:', String(f.get('problem') || '')].join('\n');
-    window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Free audit request: ' + company) + '&body=' + encodeURIComponent(body);
-    setMsg('Your email program should open with the request filled in. If nothing happens, write to ' + email + '.');
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const v = (k: string) => String(f.get(k) || '').trim();
+    const bad: string[] = [];
+    if (!v('name')) bad.push('name');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) bad.push('email');
+    if (!v('message')) bad.push('message');
+    setErr(bad);
+    if (bad.length) { setMsg('Please fill in the fields marked in red.'); (form.elements.namedItem(bad[0]) as HTMLElement)?.focus(); return; }
+    const body = ['Name: ' + v('name'), 'Email: ' + v('email'), 'Company: ' + v('company'), 'About: ' + (v('service') || 'Not sure yet'), '', v('message')].join('\n');
+    const subject = 'Hello from ' + (v('company') || v('name'));
+    if (hubspot) {
+      setBusy(true); setMsg('Sending…');
+      try {
+        const r = await hubspotSend(hubspot, v);
+        if (r.ok) { form.reset(); setMsg('Thank you. Your note reached us. One of our engineers will write back to you soon.'); setBusy(false); return; }
+      } catch { /* falls through to the mail program */ }
+      setBusy(false);
+    }
+    window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    setMsg('Your email program should open with the message filled in. If nothing happens, write to ' + email + '.');
   }
+  const inv = (k: string) => (err.includes(k) ? { 'aria-invalid': true as const } : {});
+
   return (
-    <form className="wx-form" onSubmit={submit} noValidate>
-      <h2>Book your free audit</h2>
-      <label>Name *<input name="name" placeholder="Enter your full name" autoComplete="name" /></label>
-      <label>Email *<input name="email" type="email" placeholder="Enter your email" autoComplete="email" /></label>
-      <label>Company name *<input name="company" placeholder="Enter a company name" autoComplete="organization" /></label>
-      <label>Position<input name="position" placeholder="Enter a position or job title" autoComplete="organization-title" /></label>
-      <fieldset>
-        <legend>Choose 2 areas *</legend>
-        {AREAS.map((a) => (
-          <label className="check" key={a}>
-            <input type="checkbox" checked={picked.includes(a)} disabled={!picked.includes(a) && picked.length >= 2} onChange={() => toggle(a)} />{a}
-          </label>
-        ))}
-      </fieldset>
-      <label>What is the biggest problem right now?<textarea name="problem" /></label>
-      <button type="submit">Submit</button>
-      <p role="status">{msg}</p>
-    </form>
+    <div className="wx-contact">
+      <div className="wx-contact-call">
+        <h2 className="wx-title light" id="contact-h">Contact</h2>
+        <p className="lead">Tell us where your product stands. In 30 minutes we agree on what to look at first, and the audit that follows is free.</p>
+        <button type="button" className="wx-cal" onClick={book} aria-haspopup="dialog">Book a 30-minute call</button>
+        <p className="alt">
+          <a href={calUrl(cal, false)} target="_blank" rel="noopener">Open the calendar in a new tab</a>
+          <span aria-hidden="true"> · </span>
+          <a href={'mailto:' + email}>{email}</a>
+        </p>
+      </div>
+
+      <form className="wx-form" onSubmit={submit} noValidate aria-labelledby="form-h">
+        <h3 id="form-h">Or send us a note</h3>
+        <div className="two">
+          <label>Name<input name="name" autoComplete="name" required {...inv('name')} /></label>
+          <label>Email<input name="email" type="email" autoComplete="email" required {...inv('email')} /></label>
+        </div>
+        <label><span>Company <span className="opt">(optional)</span></span><input name="company" autoComplete="organization" /></label>
+        <fieldset>
+          <legend>What is it about? <span className="opt">(optional)</span></legend>
+          <div className="chips">
+            {[...services, 'Not sure yet'].map((s) => (
+              <label className="chip" key={s}><input type="radio" name="service" value={s} />{s}</label>
+            ))}
+          </div>
+        </fieldset>
+        <label>Message<textarea name="message" rows={4} required {...inv('message')} /></label>
+        <button type="submit" disabled={busy}>Send</button>
+        <p className="note" role="status">{msg || (hubspot ? '' : 'Send opens your email program with the message filled in.')}</p>
+        {hubspot && <p className="privacy">We keep your note in HubSpot, our contact system, to reply to you. <a href="/privacy/">Privacy</a></p>}
+      </form>
+
+      <dialog className="wx-cal-dlg" ref={dlg} aria-label="Book a 30-minute call" onClick={(e) => { if (e.target === dlg.current) dlg.current.close(); }}>
+        <div className="bar">
+          <span>Book a 30-minute call</span>
+          <a href={calUrl(cal, false)} target="_blank" rel="noopener">Open in a new tab</a>
+          <button type="button" onClick={() => dlg.current?.close()} aria-label="Close">×</button>
+        </div>
+        {src && <iframe src={src} title="cal.com booking calendar" loading="lazy" />}
+      </dialog>
+    </div>
   );
 }

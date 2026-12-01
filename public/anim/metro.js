@@ -6,57 +6,60 @@
         what:'A 45-minute call, then five working days on the two areas you pick: product, codebase, cloud or AI.',
         get:'An 8 to 10 page report and a 60-minute walkthrough with your team. Yours to keep.',num:{v:'5 days',l:'of review, on our side'}},
       discovery:{n:'Discovery and kickoff',when:'Weeks 1–2',iso:'board',who:'Product engineer, designer, your founder or product owner',
-        what:'Goals, users and scope. We cut the first release down to what proves the idea. Already have a spec? We review it here and list the gaps.',
-        get:'A prioritised backlog and a release plan.',num:{v:'6–10',l:'user stories in release one',ph:1}},
-      design:{n:'Design',when:'Weeks 2–4',iso:'screens',who:'Product designer, part time',
-        what:'User flows, a clickable prototype and a small design system. We test the prototype with real users before we build.',
-        get:'Figma flows and components your developers can use.',num:{v:'5',l:'usability sessions',ph:1}},
-      build:{n:'Build',when:'Every week',iso:'rack',who:'1–2 developers, design and DevOps part time',
-        what:'Weekly releases to staging and a demo every Friday. AI features ship here too, tested on real cases first.',
-        get:'Working software every Friday and a written update.',num:{v:'1',l:'demo every Friday'},
+        what:'Goals, users and risks. We agree a product goal and cut the first release down to what proves it. Already have a spec? We review it here and list the gaps.',
+        get:'A product goal, a prioritised backlog and a release plan.',num:{v:'6–10',l:'user stories in release one',ph:1}},
+      design:{n:'Design and architecture',when:'Weeks 2–4',iso:'screens',who:'Product designer part time, a senior developer',
+        what:'User flows, a clickable prototype and a small design system, tested with real users before we build. The architecture and hosting get decided here, in writing.',
+        get:'Figma flows, components and architecture decision records.',num:{v:'5',l:'usability sessions',ph:1}},
+      build:{n:'Build in sprints',when:'Two-week sprints',iso:'rack',who:'1–2 developers, design and DevOps part time',
+        what:'Two-week sprints with planning, a daily standup, a review and a retrospective. Each sprint ends with a demo of working software. Done means reviewed, tested and deployed.',
+        get:'Working software built in sprints, and a written update after each one.',num:{v:'2 weeks',l:'from sprint plan to working software'},
         by:{existing:'Back to the roadmap, now on a stable base. We build with your engineers, not around them.',
             team:'Your standups, your tickets, your code review. Our engineers work as members of your team.'}},
+      beta:{n:'Beta',when:'Before launch',iso:'people',who:'Developers, designer and a group of your users',
+        what:'A release to a small group of real users, behind feature flags. We fix what they find, then decide go or no-go with you.',
+        get:'Feedback from real users and a go or no-go decision.',num:{v:'20–50',l:'beta users',ph:1}},
       launch:{n:'Launch',when:'Release week',iso:'rocket',who:'Developers and DevOps',
-        what:'Release to production with monitoring, alerts and a rollback plan. We stay on call for the first weeks.',
+        what:'Release to production with monitoring, alerts and a rollback plan. For the first weeks we stay on call and fix what comes up first.',
         get:'Dashboards, alerts and a tested rollback.',num:{v:'< 10 min',l:'to roll back a release',ph:1},
         },
       handover:{n:'Handover',when:'When you’re ready',iso:'key',who:'Our team and your new hires',
         what:'Documentation, pairing with your hires and a planned exit.',
         get:'Runbooks, decision records and a team that owns the code.',num:{v:'2–4 weeks',l:'overlap with your hires',ph:1},
         by:{existing:'The before and after report goes with the code, so your team knows what changed and why.',
-            team:'Your own hires take over our tickets. We stay for the overlap, then step out.'}},
+            team:'Knowledge transfer starts on day one: docs that change with the code, and pairing. Your hires take over our tickets, we stay for the overlap, then step out.'}},
       baseline:{n:'Measure the baseline',when:'Weeks 1–2',iso:'gauge',who:'Senior developer and DevOps',
-        what:'How often you deploy, how long a change takes to reach users, how many releases fail and how fast you recover. Plus build time, open bugs and crash rate.',
+        what:'The four DORA delivery metrics: how often you deploy, how long a change takes to reach users, how many releases fail and how fast you recover. Plus build time, open bugs and crash rate.',
         get:'A baseline report: the before picture.',num:{v:'3 weeks',l:'from commit to production, before',ph:1}},
       stabilise:{n:'Stabilise',when:'Weeks 2–4',iso:'shield',who:'Developers and DevOps',
-        what:'Alerts and a rollback path first. Then the top crashes, with a freeze on risky changes until they are fixed.',
+        what:'Monitoring and alerts first, so we see what breaks. Then a rollback path and the top crashes, with a freeze on risky changes until they are fixed.',
         get:'Fewer incidents and a product that stays up.',num:{v:'10',l:'top crashes fixed',ph:1}},
       essentials:{n:'Fix the essentials',when:'Weeks 3–8',iso:'pipe',who:'Developers and DevOps',
-        what:'A CI/CD pipeline, tests on the critical paths, and dependency and security upgrades.',
+        what:'A CI/CD pipeline, tests on the critical paths, and dependency upgrades.',
         get:'Green builds and deploys nobody is afraid of.',num:{v:'40 → 8 min',l:'build time',ph:1}},
       ways:{n:'Ways of working',when:'Weeks 4–10',iso:'people',who:'A senior developer as coach, your team',
-        what:'Code review rules, a definition of done, a sprint rhythm and retros. We coach your team through them in real sprints.',
+        what:'Scrum events that fit your team: planning, standups, reviews and retros. Code review rules and a Definition of Done. We coach your team through them in real sprints.',
         get:'A process your people keep after we leave.',num:{v:'3 days → 1',l:'to review a pull request',ph:1}},
       remeasure:{n:'Measure again',when:'Month 3',iso:'gauge',who:'Senior developer',
-        what:'The same metrics as the baseline, measured the same way.',
+        what:'The same DORA metrics as the baseline, measured the same way.',
         get:'A before and after report you can show your board.',num:{v:'4×',l:'more deploys than at baseline',ph:1}},
       match:{n:'Match',when:'Week 0–1',iso:'people',who:'You and our lead',
-        what:'We propose engineers by skill and time zone, and you interview them.',
+        what:'We start from the skills your team lacks, propose engineers by skill and time zone, and you interview them.',
         get:'Profiles to review.',num:{v:'5 days',l:'to the first profiles',ph:1}},
       onboard:{n:'Onboard',when:'Week 1',iso:'desk',who:'Our engineers and your lead',
-        what:'Access, a local setup and a first small ticket.',
+        what:'Access, a local setup, an architecture walkthrough and a buddy on your team. Then a first small ticket.',
         get:'A first merged pull request in week one.',num:{v:'day 3',l:'first pull request merged',ph:1}},
       monthly:{n:'Monthly review',when:'Every month',iso:'gauge',who:'You and our lead',
         what:'What went well, what to change and whether to scale up or down.',
         get:'Capacity that follows your roadmap.',num:{v:'1 month',l:'notice to scale',ph:1}}
     };
     var LINES=[
-      {id:'new',name:'Product development',col:C.coral,one:'You have an idea or a spec. We design it, build it and launch it.',
-        stops:[['audit',0],['discovery',1],['design',3],['build',5],['launch',6],['handover',7]]},
-      {id:'existing',name:'Stabilise and scale',col:C.teal,one:'Your product is live but struggles. We measure it, stabilise it and fix the basics, then build again.',
-        stops:[['audit',0],['baseline',1],['stabilise',2],['essentials',3],['ways',4],['build',5],['remeasure',6],['handover',7]]},
-      {id:'team',name:'Team augmentation',col:C.sky,one:'Your team needs senior hands now. Our engineers join your sprints.',
-        stops:[['audit',0],['match',1],['onboard',3],['build',5],['monthly',6],['handover',7]]}
+      {id:'new',name:'Product development',col:C.coral,one:'You have an idea or a spec. We design it, build it, test it with real users and launch it.',
+        stops:[['audit',0],['discovery',1],['design',3],['build',5],['beta',6],['launch',7],['handover',8]]},
+      {id:'existing',name:'Stabilise and scale',col:C.amber,one:'Your product is live but struggles. We measure it, stabilise it and fix the basics, then build again.',
+        stops:[['audit',0],['baseline',1],['stabilise',2],['essentials',3],['ways',4],['build',5],['remeasure',7],['handover',8]]},
+      {id:'team',name:'Team augmentation',col:C.azure,one:'Your team needs senior hands now. Our engineers join your sprints.',
+        stops:[['audit',0],['match',1],['onboard',3],['build',5],['monthly',7],['handover',8]]}
     ];
     return {ST:ST,LINES:LINES};
   }
@@ -182,16 +185,19 @@
   }
 
   // Metro map. Each line is a client journey, each station a step; shared steps are interchanges.
-  // Hover a line or station for a label. Click a line to ride it, click a station for its drill-down,
-  // which shows an isometric scene (metroIso, from iso.js) and the step's numbers.
-  // Five hidden items: a closed ghost station, a bug on the tracks, Friday demo confetti,
-  // a terminus past Handover and a night train (Konami code).
+  // Hover a line for a label, click it to ride it. With a mouse a station opens its drill-down on hover and a
+  // click keeps it open; on touch one tap opens it. The drill-down shows an isometric scene (metroIso, from iso.js)
+  // and the step's numbers.
+  // Five hidden items: a closed ghost station, a bug on the tracks, sprint review confetti,
+  // a terminus past Handover and a night train (Konami code). Quiet maps (opts.quiet) leave the bug out,
+  // because it would stall the rides the offer cards start.
   // Needs metroData() from journeys.js; draws scenes with metroIso() when it exists.
   function procMetro(cv,opts){
     opts=opts||{};opts.total=5;
     var cx=cv.getContext('2d'),still=window.matchMedia('(prefers-reduced-motion: reduce)').matches,CAL=opts.cal||'https://cal.com/px-mihnea/talk';
     var C={bg:'#0b1a2e',navy:'#051223',text:'#e8edf3',muted:'#a7b3c2',coral:'#ea5a47',amber:'#f1b96a',teal:'#10c29e',blue:'#7fa6d9',red:'#ff5a4e',
-           lilac:'#b9a3f0',mint:'#7fe0c4',sand:'#e8cfa0',sky:'#9fd3f5',rose:'#f29ab0',ph:'#ffd84d',panel:'rgba(6,16,30,.96)',hair:'rgba(255,255,255,.08)'};
+           lilac:'#b9a3f0',mint:'#7fe0c4',sand:'#e8cfa0',sky:'#9fd3f5',azure:'#4c9be8',rose:'#f29ab0',ph:'#ffd84d',panel:'rgba(6,16,30,.96)',hair:'rgba(255,255,255,.08)'};
+    if(opts.bg)C.bg=opts.bg; // lets a host section blend the map into its own background
     var HEAD='"Josefin Sans", sans-serif',BODY='"Lato", sans-serif',MONO='"JetBrains Mono", ui-monospace, Menlo, monospace';
     var D=metroData(C),ST=D.ST,LINES=D.LINES,NL=LINES.length,NC=1,HL=(NL-1)/2;LINES.forEach(function(l){l.stops.forEach(function(s){NC=Math.max(NC,s[1]+1);});});
     // stations: column, the lines that stop there, shared or not
@@ -201,7 +207,7 @@
     var DAYS=['MON','TUE','WED','THU','FRI'],KON=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];
     var S={w:0,h:0,V:false,t:0,dt:0,mx:-999,my:-999,inside:false,ptr:'mouse',armed:null,touchT:null,hov:null,f:0,em:{},act:0,ctx:null,
            tip:{a:0,spec:null,ax:0,ay:0},day:2.3,ai:false,aiE:0,night:false,nE:0,idle:[],ride:null,hop:null,end:null,pin:null,ui:{legend:[]},
-           bug:null,bugNext:9,bugGone:false,splat:null,conf:[],sp:[],toast:null,found:{},kon:0,stars:[],geo:null};
+           bug:null,bugNext:9,bugGone:false,splat:null,conf:[],sp:[],toast:null,found:{},kon:0,stars:[],geo:null,ext:-1,lastLh:-1,pk:null,pkT:0,lvT:null};
     for(var i0=0;i0<70;i0++)S.stars.push({x:Math.random(),y:Math.random(),r:.3+Math.random()*1.1,p:Math.random()*6.3});
     LINES.forEach(function(){S.idle.push({u:Math.random(),d:0,a:1,wait:0});});
 
@@ -224,8 +230,8 @@
     // and top to bottom on a phone.
     function layout(){
       var w=S.w,h=S.h,V=w<560,a0,a1,c,G,TB=V?6:7;S.V=V;
-      if(V){G=Math.min(NL>4?27:34,(w*.5-30)/Math.max(1,NL-1));a0=176;a1=h-112;c=22+HL*G;}
-      else{G=clamp((h-250)/Math.max(1,NL-1),34,NL>4?54:62);a0=84;a1=w-112;c=Math.max(150+HL*G,Math.min(h*.5,h-120-HL*G));}
+      if(V){G=Math.min(NL>4?27:34,(w*.5-30)/Math.max(1,NL-1));a0=opts.quiet?96:176;a1=h-112;c=22+HL*G;}
+      else{G=opts.roomBelow?62:clamp((h-250)/Math.max(1,NL-1),34,NL>4?54:62);a0=84;a1=w-112;c=opts.roomBelow?86+HL*G:Math.max(150+HL*G,Math.min(h*.5,h-120-HL*G));}
       var sp=(a1-a0)/(NC-1);
       function P(col,v){return V?{x:c+v,y:a0+col*sp}:{x:a0+col*sp,y:c+v};}
       function lane(i){return (i-(NL-1)/2)*G;}
@@ -240,8 +246,15 @@
         if(!s.shared){var p=P(s.col,lane(s.lines[0]));s.x=p.x;s.y=p.y;s.r={x:p.x-9,y:p.y-9,w:18,h:18};s.top=V?p.x:p.y-9;return;}
         var vs=s.lines.map(function(li){return off(li,s.col);}),lo=Math.min.apply(null,vs)-6,hi=Math.max.apply(null,vs)+6,pa=P(s.col,lo),pb=P(s.col,hi);
         s.x=(pa.x+pb.x)/2;s.y=(pa.y+pb.y)/2;s.r=V?{x:pa.x,y:pa.y-7,w:pb.x-pa.x,h:14}:{x:pa.x-7,y:pa.y,w:14,h:pb.y-pa.y};s.top=V?pb.x:pa.y;});
+      // points along each line and over its station names: cards are placed to avoid them
+      var bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;
+      LINES.forEach(function(l){var sm=[];for(var j=1;j<l.pts.length;j++){var a=l.pts[j-1],b2=l.pts[j],n=Math.max(1,Math.ceil(Math.hypot(b2.x-a.x,b2.y-a.y)/6));
+          for(var q=0;q<=n;q++)sm.push({x:lerp(a.x,b2.x,q/n),y:lerp(a.y,b2.y,q/n)});}
+        if(!V)l.stops.forEach(function(st){var o=STN[st[0]];[-36,-18,0,18,36].forEach(function(dx){sm.push({x:o.x+dx,y:o.top-12});sm.push({x:o.x+dx,y:o.top-24});});});
+        sm.forEach(function(q){bx0=Math.min(bx0,q.x);bx1=Math.max(bx1,q.x);by0=Math.min(by0,q.y);by1=Math.max(by1,q.y);});l.samp=sm;});
+      S.pc={};S.panel=opts.roomBelow&&!V?Math.min(h,Math.ceil(by1+22+(opts.roomBelow===true?64:opts.roomBelow))):h;if(opts.onLayout)opts.onLayout({V:V,band:Math.ceil(by1+22),panel:S.panel});
       var rs=STN.stabilise,ho=STN.handover;
-      S.geo={P:P,lane:lane,V:V,c:c,sp:sp,G:G,a1:a1,lx:c+HL*G+16,
+      S.geo={band:{x0:bx0,x1:bx1,y0:by0,y1:by1},P:P,lane:lane,V:V,c:c,sp:sp,G:G,a1:a1,lx:c+HL*G+16,
         ghost:V?{x:rs.x+G*.5,y:rs.y+sp*.45}:{x:rs.x+sp*.42,y:rs.y+G*.5},
         term:V?{x:ho.x,y:ho.y+(ho.r.h/2)+30}:{x:ho.x+46,y:ho.y}};
       S.idle.forEach(function(t,i){t.d=t.u*LINES[i].len;});
@@ -274,24 +287,27 @@
       return best;
     }
     function hintFor(h){var tap=S.ptr!=='mouse'?'Tap again':'Click';
-      if(!h)return '';if(h.kind==='line')return tap+' to ride this line';if(h.kind==='station')return tap+' to look inside';
+      if(!h)return '';if(h.kind==='line')return tap+' to ride this line';if(h.kind==='station')return S.ptr==='mouse'?'Click to keep it open':'Tap to look inside';
       if(h.kind==='ghost')return tap+' to look closer';if(h.kind==='term')return tap+' to plan the trip';if(h.kind==='bug')return 'Click to fix it';
-      if(h.kind==='ai')return 'Click to switch '+(S.ai?'off':'on');if(h.kind==='day')return 'Skip to Friday?';return '';}
+      if(h.kind==='ai')return 'Click to switch '+(S.ai?'off':'on');if(h.kind==='day')return 'Skip to the sprint review?';return '';}
 
     // Actions
-    function startRide(li){var l=LINES[li];S.pin=null;S.end=null;S.act=li;S.ctx=li;
-      if(still){S.ride={li:li,d:l.len,si:l.st.length,dwell:0,done:true};S.end={li:li,t:0};return;}
+    function startRide(li){var l=LINES[li];S.pin=null;S.end=null;S.act=li;S.ctx=li;S.hop=null;
+      if(still){S.ride={li:li,d:l.len,si:l.st.length,dwell:0,done:true};S.end=opts.quiet?null:{li:li,t:0};return;}
       S.ride={li:li,d:0,si:0,dwell:0,done:false};arrive();}
     function arrive(){var R=S.ride,l=LINES[R.li],s=l.st[R.si];if(!s)return;
-      R.d=s.d;R.dwell=1.3;S.hop={li:R.li,st:s.st,t:0};
+      R.d=s.d;R.dwell=opts.quiet?(R.si===0?.8:2.4):1.3;S.hop={li:R.li,st:s.st,t:0,first:R.si===0};
       if(s.st==='build'&&weekday()===4)friday();
       R.si++;if(R.si>=l.st.length){R.done=true;R.dwell=1.5;}}
     function friday(){var b=STN.build,cols=[C.coral,C.amber,C.teal,C.lilac,C.sky,C.rose,C.mint];
       for(var i=0;i<46;i++){var a=rnd(0,6.3),sp=rnd(60,190);S.conf.push({x:b.x,y:b.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-90,col:cols[i%cols.length],life:still?1:rnd(1.2,1.9),rot:rnd(0,6.3),vr:rnd(-8,8)});}
       if(still)S.conf.forEach(function(p){p.x+=p.vx*.35;p.y+=p.vy*.35+30;});
-      say('Friday demo · build '+(3+Math.floor(S.day/5))+'.'+(1+Math.floor(Math.random()*9))+' shipped to staging',C.amber);found('friday','Friday demo');}
+      say('Sprint review · build '+(3+Math.floor(S.day/5))+'.'+(1+Math.floor(Math.random()*9))+' demoed to you',C.amber);found('friday','Sprint review');}
     function squash(){var b=S.bug;if(!b)return;var p=posAt(LINES[b.li],b.d);S.splat={x:p.x,y:p.y,t:0};S.bug=null;S.bugGone=true;S.bugNext=S.t+rnd(20,32);
       say('Bug fixed in 4 min · regression test added',C.teal);found('bug','Bug on the line');}
+    function preview(h){S.end=null;S.lvT=null;
+      if(h.kind==='ghost'){S.pin={kind:'ghost',t:0,hover:true};found('ghost','Rewrite everything');}
+      else{var li=ctxLine(h.st);S.act=li;S.pin={kind:'station',st:h.st,li:li,t:0,hover:true};}}
     function act(h){
       if(!h)return;var k=h.kind;
       if(k==='cardbtn'){open();S.pin=null;S.end=null;}
@@ -300,21 +316,36 @@
       else if(k==='endx'){S.end=null;}
       else if(k==='ai'){S.ai=!S.ai;say(S.ai?'AI in our workflow: faster reviews, tests and docs. People still review every line.':'AI off · the same engineers, a little slower',S.ai?C.lilac:C.muted);}
       else if(k==='day'){S.day=Math.floor(S.day/5)*5+4.02;friday();}
-      else if(k==='line')startRide(h.li);
-      else if(k==='station'){S.end=null;var li=ctxLine(h.st);S.act=li;S.pin={kind:'station',st:h.st,li:li,t:0};}
+      else if(k==='line'){startRide(h.li);if(opts.onPick)opts.onPick(h.li);}
+      else if(k==='station'){S.end=null;var li=ctxLine(h.st);S.act=li;S.pin={kind:'station',st:h.st,li:li,t:0};if(opts.onPick)opts.onPick(li);}
       else if(k==='ghost'){S.end=null;S.pin={kind:'ghost',t:0};found('ghost','Rewrite everything');}
       else if(k==='term'){found('terminus','Your team, on its own');say('Next stop: your call. Opening the booking page.',C.amber);open();}
       else if(k==='bug')squash();
       if(still)frame(0);
     }
 
-    // Small cards: hover labels, hop cards, the ride end card and the ghost card.
+    // Where a W×H card goes: the spot near its anchor that covers the least of line li (the highlighted one,
+    // weighted hardest) and of the other lines, and never the anchor itself. Cached per size and anchor.
+    function place(W,H,ax,ay,li){
+      var key=[W|0,H|0,Math.round(ax/4),Math.round(ay/4),li].join(':');if(S.pc[key])return S.pc[key];
+      var w=S.w,h=S.h,b=S.geo.band,best=null;
+      function score(x,y){var sc=0,m=6;
+        LINES.forEach(function(l,i){var wt=i===li?1000:(li<0?40:12);l.samp.forEach(function(q){if(q.x>x-m&&q.x<x+W+m&&q.y>y-m&&q.y<y+H+m)sc+=wt;});});
+        if(ax>x-6&&ax<x+W+6&&ay>y-6&&ay<y+H+6)sc+=1e6;
+        return sc+Math.hypot(Math.max(x-ax,0,ax-x-W),Math.max(y-ay,0,ay-y-H))*.4;}
+      function at(x,y){x=clamp(x,8,Math.max(8,w-W-8));y=clamp(y,8,Math.max(8,h-H-8));var sc=score(x,y);if(!best||sc<best.s)best={x:x,y:y,s:sc};}
+      at(ax+16,ay-H-10);at(ax-W-16,ay-H-10);at(ax+16,ay+18);at(ax-W-16,ay+18);at(ax-W/2,ay-H-14);at(ax-W/2,ay+18);at(ax+24,ay-H/2);at(ax-W-24,ay-H/2);
+      if(best.s>200){[b.y0-H-10,b.y1+12,8,h-H-8].forEach(function(y){for(var x=8;x<=w-W-8;x+=20)at(x,y);});
+        [b.x0-W-12,b.x1+12].forEach(function(x){for(var y=8;y<=h-H-8;y+=20)at(x,y);});}
+      S.pc[key]=best;return best;}
+
+    // Small cards: hover labels, hop cards, the ride end card and the ghost card. sp.li is the line to keep clear.
     function card(ax,ay,sp,alpha){
       var W=Math.min(sp.w||252,S.w-24),iw=W-28,bl=[],gl=[],h=16;
       cx.font=sp.mono?'400 11px '+MONO:'400 12.5px '+BODY;if(sp.body)bl=wrap(sp.body,iw);
       cx.font='400 12px '+BODY;if(sp.get)gl=wrap(sp.get,iw);
       h+=16+(sp.sub?17:0)+bl.length*(sp.mono?15:17)+(gl.length?24+gl.length*16:0)+(sp.hint?18:0)+(sp.btn?42:0)+8;
-      var x=ax+16,y=ay-h-10;if(x+W>S.w-8)x=ax-W-16;x=clamp(x,8,S.w-W-8);if(y<8)y=ay+18;y=clamp(y,8,S.h-h-8);
+      var pl=place(W,h,ax,ay,sp.li==null?-1:sp.li),x=pl.x,y=pl.y;
       cx.globalAlpha=alpha;cx.save();cx.shadowColor='rgba(0,0,0,.45)';cx.shadowBlur=24;cx.shadowOffsetY=8;cx.fillStyle=C.panel;rr(x,y,W,h,10);cx.fill();cx.restore();
       cx.globalAlpha=alpha;cx.strokeStyle=C.hair;cx.lineWidth=1;rr(x+.5,y+.5,W-1,h-1,10);cx.stroke();
       var yy=y+24;cx.textAlign='left';
@@ -331,18 +362,55 @@
       cx.globalAlpha=1;return{r:{x:x,y:y,w:W,h:h},btn:br,x:xr};
     }
 
-    // Station drill-down: an isometric scene on top, then who, what, what you get and one number.
-    // Numbers still to confirm are drawn in yellow with a dashed frame.
-    function drill(st,li,t,alpha){
+    // Where a wide station card sits: under the lines, and along them in step with its station. A card for a
+    // station near the start hangs to the right of it, one near the middle is centred on it, one near the end
+    // hangs to its left.
+    function anchorPos(ax,W,ph){var b=S.geo.band,f=clamp((ax-b.x0)/Math.max(1,b.x1-b.x0),0,1);
+      return{x:clamp(ax-f*W,8,S.w-W-8),y:clamp(b.y1+12,8,Math.max(8,S.h-(ph||0)-8))};}
+    function wideW(){return Math.min(640,S.w-24);}
+
+    // Station drill-down, wide form for desktop: the scene on the left, the text on the right. It is short
+    // enough to sit clear of the lines, and place() puts it where it covers the least of them.
+    function drillWide(st,li,t,alpha,at){
+      var s=ST[st],stn=STN[st],l=LINES[li],w=S.w,W=wideW(),LW=200,ISO=124,tx0=LW+18,iw=W-tx0-16;
+      var what=(s.by&&s.by[l.id])||s.what,others=stn.lines.filter(function(j){return j!==li;});
+      cx.font='400 12.5px '+BODY;var wl=wrap(what,iw);cx.font='400 12px '+BODY;var gl=wrap(s.get,iw);
+      cx.font='italic 400 11px '+BODY;var chips=others.length?wrap('Also on '+others.map(function(j){return LINES[j].name;}).join(', '),iw):[];
+      var lh=10+ISO+14;
+      var rh=30+16+(chips.length?4+chips.length*15:0)+4+wl.length*17+22+gl.length*16+16;
+      var ph=Math.max(lh,rh),p=stPos(st),pl=at||anchorPos(p.x,W,ph),x=pl.x,y=pl.y,tx=x+tx0;
+      cx.globalAlpha=alpha;cx.save();cx.shadowColor='rgba(0,0,0,.5)';cx.shadowBlur=28;cx.shadowOffsetY=10;cx.fillStyle=C.panel;rr(x,y,W,ph,12);cx.fill();cx.restore();
+      cx.globalAlpha=alpha;cx.strokeStyle=C.hair;cx.lineWidth=1;rr(x+.5,y+.5,W-1,ph-1,12);cx.stroke();
+      // left: the scene on a soft glow in the line colour
+      cx.save();rr(x+6,y+6,LW,ph-12,9);cx.clip();var gr=cx.createRadialGradient(x+6+LW/2,y+ISO*.7,4,x+6+LW/2,y+ISO*.7,LW*.7);
+      gr.addColorStop(0,l.col);gr.addColorStop(1,'rgba(0,0,0,0)');cx.globalAlpha=alpha*.16;cx.fillStyle=gr;cx.fillRect(x,y,LW+12,ph);cx.restore();
+      var ap=still?1:clamp(t/.7,0,1);cx.globalAlpha=alpha;
+      if(typeof metroIso==='function')metroIso(cx,s.iso,x+6+LW/2,y+ph/2+ISO*.16,ISO/150,S.t,C,{col:l.col,appear:ap,still:still,num:s.num.v});
+      cx.globalAlpha=alpha;cx.textAlign='left';
+      // right: name, timing, who, what, what you get, the button
+      var yy=y+30;cx.fillStyle=l.col;cx.beginPath();cx.arc(tx+4,yy-5,4,0,6.3);cx.fill();
+      cx.fillStyle=C.text;cx.font='700 15px '+HEAD;cx.fillText(s.n,tx+16,yy);
+      var xr={x:x+W-32,y:y+6,w:26,h:26};cx.fillStyle=C.muted;cx.font='400 18px '+BODY;cx.textAlign='center';cx.fillText('×',x+W-19,y+24);cx.textAlign='left';
+      yy+=16;cx.fillStyle=C.amber;cx.font='500 11px '+MONO;cx.fillText(s.when+' · '+l.name,tx,yy);
+      if(chips.length){yy+=4;cx.fillStyle=C.muted;cx.font='italic 400 11px '+BODY;chips.forEach(function(c){yy+=15;cx.fillText(c,tx,yy);});}
+      yy+=4;
+      cx.fillStyle=C.muted;cx.font='400 12.5px '+BODY;wl.forEach(function(q){yy+=17;cx.fillText(q,tx,yy);});
+      yy+=22;cx.fillStyle=C.muted;cx.font='600 9.5px '+HEAD;cx.fillText('YOU GET',tx,yy);cx.fillStyle=C.text;cx.font='400 12px '+BODY;gl.forEach(function(q){yy+=16;cx.fillText(q,tx,yy);});
+      cx.globalAlpha=1;return{r:{x:x,y:y,w:W,h:ph},btn:null,x:xr};
+    }
+
+    // Station drill-down on a phone: the isometric scene on top, then who, what and what you get.
+    // Wider maps use drillWide.
+    function drill(st,li,t,alpha,at){
+      if(!S.V)return drillWide(st,li,t,alpha,at);
       var s=ST[st],stn=STN[st],l=LINES[li],w=S.w,h=S.h,V=S.V,W=Math.min(V?w-24:340,w-24),iw=W-28,ISO=V?118:132;
       var what=(s.by&&s.by[l.id])||s.what;
-      cx.font='400 12.5px '+BODY;var wl=wrap(what,iw);cx.font='400 12px '+BODY;var gl=wrap(s.get,iw),ol=wrap(s.who,iw-44);
+      cx.font='400 12.5px '+BODY;var wl=wrap(what,iw);cx.font='400 12px '+BODY;var gl=wrap(s.get,iw);
       var others=stn.lines.filter(function(j){return j!==li;}),chips=others.length?wrap('Also on '+others.map(function(j){return LINES[j].name;}).join(', '),iw-10):[];
-      cx.font='400 11.5px '+BODY;var nl=wrap(s.num.l,iw-112);
-      var ph=10+ISO+22+16+(chips.length?chips.length*15+4:0)+10+ol.length*16+6+wl.length*17+22+gl.length*16+14+Math.max(46,nl.length*14+18)+(s.num.ph?16:0)+12+30+14;
+      var ph=10+ISO+22+16+(chips.length?chips.length*15+4:0)+4+wl.length*17+22+gl.length*16+14;
       var p=stPos(st),x,y;
       if(V){x=12;y=clamp(p.y-ph-24,8,h-ph-8);if(p.y-ph-24<8)y=clamp(p.y+24,8,h-ph-8);}
-      else{x=p.x+30;if(x+W>w-8)x=p.x-W-30;x=clamp(x,8,w-W-8);y=clamp(p.y-ph*.45,8,h-ph-8);}
+      else{var pl=place(W,ph,p.x,p.y,li);x=pl.x;y=pl.y;}
       cx.globalAlpha=alpha;cx.save();cx.shadowColor='rgba(0,0,0,.5)';cx.shadowBlur=28;cx.shadowOffsetY=10;cx.fillStyle=C.panel;rr(x,y,W,ph,12);cx.fill();cx.restore();
       cx.globalAlpha=alpha;cx.strokeStyle=C.hair;cx.lineWidth=1;rr(x+.5,y+.5,W-1,ph-1,12);cx.stroke();
       // scene backdrop: a soft glow in the line colour
@@ -356,21 +424,10 @@
       var xr={x:x+W-32,y:y+6,w:26,h:26};cx.fillStyle=C.muted;cx.font='400 18px '+BODY;cx.textAlign='center';cx.fillText('×',x+W-19,y+24);cx.textAlign='left';
       yy+=16;cx.fillStyle=C.amber;cx.font='500 11px '+MONO;cx.fillText(s.when+' · '+l.name,x+14,yy);
       if(chips.length){yy+=4;cx.fillStyle=C.muted;cx.font='italic 400 11px '+BODY;chips.forEach(function(c){yy+=15;cx.fillText(c,x+14,yy);});}
-      yy+=10;cx.font='600 9.5px '+HEAD;cx.fillStyle=C.muted;cx.fillText('WHO',x+14,yy+12);cx.font='400 12px '+BODY;cx.fillStyle=C.text;
-      ol.forEach(function(t,i){cx.fillText(t,x+58,yy+12+i*16);});yy+=ol.length*16+6;
+      yy+=4;
       cx.fillStyle=C.muted;cx.font='400 12.5px '+BODY;wl.forEach(function(t){yy+=17;cx.fillText(t,x+14,yy);});
       yy+=22;cx.fillStyle=C.muted;cx.font='600 9.5px '+HEAD;cx.fillText('YOU GET',x+14,yy);cx.fillStyle=C.text;cx.font='400 12px '+BODY;gl.forEach(function(t){yy+=16;cx.fillText(t,x+14,yy);});
-      // the number
-      yy+=14;var bh=Math.max(46,nl.length*14+18),nc=s.num.ph?C.ph:l.col;
-      cx.fillStyle='rgba(255,255,255,.04)';rr(x+14,yy,iw,bh,8);cx.fill();
-      if(s.num.ph){cx.setLineDash([4,3]);cx.strokeStyle=C.ph;cx.globalAlpha=alpha*.7;}else{cx.strokeStyle=C.hair;}
-      cx.lineWidth=1;rr(x+14.5,yy+.5,iw-1,bh-1,8);cx.stroke();cx.setLineDash([]);cx.globalAlpha=alpha;
-      cx.fillStyle=nc;cx.font='700 19px '+HEAD;var nv=s.num.v,nw=Math.min(96,cx.measureText(nv).width);cx.fillText(nv,x+26,yy+bh/2+7,96);
-      cx.fillStyle=s.num.ph?C.ph:C.muted;cx.font='400 11.5px '+BODY;nl.forEach(function(t,i){cx.fillText(t,x+26+Math.max(nw,40)+14,yy+bh/2+4-(nl.length-1)*7+i*14);});
-      yy+=bh;if(s.num.ph){yy+=14;cx.fillStyle=C.ph;cx.font='italic 400 10.5px '+BODY;cx.fillText('Placeholder number, to replace with one from a real project',x+14,yy);}
-      yy+=12;var br={x:x+14,y:yy,w:iw,h:30};cx.fillStyle=C.amber;rr(br.x,br.y,br.w,br.h,6);cx.fill();
-      cx.fillStyle=C.navy;cx.font='700 12.5px '+HEAD;cx.textAlign='center';cx.fillText('Start with a free audit →',br.x+br.w/2,br.y+19);cx.textAlign='left';
-      cx.globalAlpha=1;return{r:{x:x,y:y,w:W,h:ph},btn:br,x:xr};
+      cx.globalAlpha=1;return{r:{x:x,y:y,w:W,h:ph},btn:null,x:xr};
     }
 
     function drawTrain(p,col,len,wd,a,big){
@@ -397,31 +454,43 @@
       S.aiE=still?(S.ai?1:0):lerp(S.aiE,S.ai?1:0,Math.min(1,dt*4));S.nE=still?(S.night?1:0):lerp(S.nE,S.night?1:0,Math.min(1,dt*3));
       var spd=1+.3*S.aiE;
       // bug: appears now and then, crawls along a track and stops trains behind it
-      if(still){if(!S.bugGone&&!S.bug)S.bug={li:2,d:LINES[2].len*.62,t:0,life:1e9};}
-      else{if(!S.bug&&S.t>=S.bugNext){var li=(Math.random()*NL)|0;S.bug={li:li,d:LINES[li].len*rnd(.42,.72),t:0,life:24};}
+      if(still){if(!S.bugGone&&!S.bug&&!opts.quiet)S.bug={li:2,d:LINES[2].len*.62,t:0,life:1e9};}
+      else{if(!S.bug&&S.t>=S.bugNext&&!opts.quiet){var li=(Math.random()*NL)|0;S.bug={li:li,d:LINES[li].len*rnd(.42,.72),t:0,life:24};}
         if(S.bug){var b=S.bug;b.t+=dt;b.d+=dt*5;if(b.t>b.life||b.d>LINES[b.li].len-8){S.bug=null;S.bugNext=S.t+rnd(16,26);}}}
       function blocked(li,d){var b=S.bug;return b&&b.li===li&&b.d>d&&b.d-d<22;}
 
       // hover
       var hov=S.inside?hits(S.mx,S.my):null;S.hov=hov;
+      // with a mouse, a station opens its full card on hover: after 100 ms on it, and it closes 300 ms after
+      // the pointer leaves both the station and the card. A click pins the card; a pinned card ignores hover.
+      if(S.ptr==='mouse'){var nowT=performance.now(),tk=hov&&(hov.kind==='station'||hov.kind==='ghost')?hov.key:null,
+          onCard=hov&&(hov.key==='pin'||hov.key==='pinbtn'||hov.key==='pinx'),pinKey=S.pin?(S.pin.kind==='ghost'?'ghost':'st:'+S.pin.st):null;
+        if(tk!==S.pk){S.pk=tk;S.pkT=nowT;}
+        if(tk&&tk!==pinKey&&(!S.pin||S.pin.hover)&&nowT-S.pkT>=100)preview(hov);
+        if(S.pin&&S.pin.hover&&!onCard&&tk!==pinKey){if(S.lvT==null)S.lvT=nowT;else if(nowT-S.lvT>=300){S.pin=null;S.lvT=null;}}else S.lvT=null;}
       var tipKinds={line:1,station:1,ghost:1,term:1,bug:1,ai:1,day:1};
       cv.style.cursor=hov&&hov.kind!=='cardbody'?'pointer':'default';
-      var hl=hov&&hov.kind==='line'?hov.li:-1,hs=hov&&hov.kind==='station'?hov.st:null;
+      var hl=hov&&hov.kind==='line'?hov.li:(hov&&S.ext<0?-1:S.ext),hs=hov&&hov.kind==='station'?hov.st:null;
+      // tell the page which line the pointer is on, so offer cards outside the canvas can follow
+      var lh=hov&&hov.kind==='line'?hov.li:hs?STN[hs].lines.length===1?STN[hs].lines[0]:-1:-1;if(lh!==S.lastLh){S.lastLh=lh;if(opts.onLine)opts.onLine(lh);}
+      // and whether a card is open, so the page can lift the map above anything overlapping it
+      var po=!!(S.pin||S.end);if(po!==S.lastPo){S.lastPo=po;if(opts.onCard)opts.onCard(po);}
       if(hl>=0){S.ctx=hl;if(V)S.act=hl;}
       function lineOn(i){if(hl>=0)return i===hl;if(hs)return STN[hs].lines.indexOf(i)>=0;if(S.pin&&S.pin.kind==='station')return STN[S.pin.st].lines.indexOf(i)>=0;
         if(S.ride&&!S.ride.done)return i===S.ride.li;return V?i===S.act:true;}
 
       // background
-      cx.fillStyle=C.bg;cx.fillRect(0,0,w,h);
-      if(S.nE>.01){cx.globalAlpha=.55*S.nE;cx.fillStyle='#02060d';cx.fillRect(0,0,w,h);
-        S.stars.forEach(function(s){cx.globalAlpha=S.nE*(.35+.3*Math.sin(S.t*1.3+s.p));cx.fillStyle='#ffffff';cx.beginPath();cx.arc(s.x*w,s.y*h,s.r,0,6.3);cx.fill();});cx.globalAlpha=1;}
+      var PH=S.panel||h;if(PH<h){cx.clearRect(0,0,w,h);cx.fillStyle=C.bg;rr(0,0,w,PH,16);cx.fill();}else{cx.fillStyle=C.bg;cx.fillRect(0,0,w,h);}
+      if(S.nE>.01){cx.globalAlpha=.55*S.nE;cx.fillStyle='#02060d';if(PH<h){rr(0,0,w,PH,16);cx.fill();}else cx.fillRect(0,0,w,h);
+        S.stars.forEach(function(s){cx.globalAlpha=S.nE*(.35+.3*Math.sin(S.t*1.3+s.p));cx.fillStyle='#ffffff';cx.beginPath();cx.arc(s.x*w,s.y*PH,s.r,0,6.3);cx.fill();});cx.globalAlpha=1;}
 
-      // header: week clock, hint, AI switch
+      // header: week clock, hint, AI switch. Quiet maps have none of them.
+      if(opts.quiet){S.ui.day=null;S.ui.ai=null;}else{
       cx.textAlign='left';cx.fillStyle=C.amber;cx.font='500 11px '+MONO;
       var wk=3+Math.floor(S.day/5),dayTxt='WEEK '+(wk<10?' ':'')+wk+' · '+DAYS[weekday()];cx.fillText(dayTxt,20,28);
       var dw=cx.measureText('WEEK 99 · WED').width;S.ui.day={x:14,y:14,w:dw+12,h:20};
       var eDay=ease('day',hov&&hov.kind==='day'?1:0,k);if(eDay>.02){cx.globalAlpha=eDay;cx.fillRect(20,32,dw*eDay,1);cx.globalAlpha=1;}
-      cx.fillStyle=C.muted;cx.font='400 12px '+BODY;cx.fillText(V?'Tap a line to ride it, a station to look inside.':'Three routes, one per starting point. Click a line to ride it, a station to look inside.',20,47);
+      if(opts.hint!==false){cx.fillStyle=C.muted;cx.font='400 12px '+BODY;cx.fillText(V?'Tap a line to ride it, a station to look inside.':'Three routes, one per starting point. Hover a station to look inside, click a line to ride it.',20,47);}
       var tw2=36,th=20,tx2=w-20-tw2,ty2=16;cx.font='600 12px '+HEAD;var alw=cx.measureText('AI in our workflow').width;
       S.ui.ai={x:tx2-alw-12,y:ty2-4,w:alw+12+tw2+4,h:th+8};
       var eAi=ease('ai',hov&&hov.kind==='ai'?1:0,k);
@@ -430,10 +499,11 @@
       cx.strokeStyle=eAi>.02?C.lilac:C.hair;cx.lineWidth=1;rr(tx2+.5,ty2+.5,tw2-1,th-1,10);cx.stroke();
       cx.globalAlpha=1;cx.fillStyle=S.aiE>.5?C.lilac:C.muted;cx.beginPath();cx.arc(tx2+10+S.aiE*16,ty2+10,7,0,6.3);cx.fill();
       if(S.aiE>.02&&!V){cx.globalAlpha=S.aiE;cx.fillStyle=C.lilac;cx.font='400 11.5px '+BODY;cx.fillText('Faster reviews, tests and docs',w-20,ty2+36);cx.globalAlpha=1;}
+      }
 
       // legend: the six journeys
       S.ui.legend=[];cx.textAlign='left';
-      LINES.forEach(function(l,li){var cols=V?2:3,col=li%cols,row=Math.floor(li/cols),cw=(w-40)/cols,x=20+col*cw,y=(V?74:72)+row*18,on=ease('lg:'+li,lineOn(li)?1:0,k),em=ease('lh:'+li,hl===li||(V&&S.act===li)?1:0,k);
+      if(opts.legend!==false)LINES.forEach(function(l,li){var cols=V?2:3,col=li%cols,row=Math.floor(li/cols),cw=(w-40)/cols,x=20+col*cw,y=(V?74:72)+row*18,on=ease('lg:'+li,lineOn(li)?1:0,k),em=ease('lh:'+li,hl===li||(V&&S.act===li)?1:0,k);
         cx.globalAlpha=lerp(.45,1,on);cx.strokeStyle=l.col;cx.lineWidth=3+em;cx.lineCap='round';cx.beginPath();cx.moveTo(x,y-4);cx.lineTo(x+14,y-4);cx.stroke();
         cx.fillStyle=em>.5?C.text:C.muted;cx.font=(em>.5?'700 ':'400 ')+'11.5px '+BODY;cx.fillText(l.name,x+20,y);
         S.ui.legend.push({li:li,r:{x:x-4,y:y-13,w:Math.min(cw-6,cx.measureText(l.name).width+28),h:17}});});
@@ -446,11 +516,13 @@
       // lines
       LINES.forEach(function(l,i){var on=ease('ln:'+i,lineOn(i)?1:0,k),em=ease('lnh:'+i,hl===i?1:0,k);
         cx.lineJoin='round';cx.lineCap='round';
-        if(em>.02){cx.globalAlpha=.18*em;cx.strokeStyle=l.col;cx.lineWidth=14;path(l);cx.stroke();}
-        cx.globalAlpha=lerp(.3,1,on);cx.strokeStyle=l.col;cx.lineWidth=4.5+em*1.2;path(l);cx.stroke();});
+        // a highlighted line gets a wide glow and a thicker stroke; the others fade back further
+        var dim=hl>=0?.16:.3;
+        if(em>.02){cx.globalAlpha=.28*em;cx.strokeStyle=l.col;cx.lineWidth=18;path(l);cx.stroke();cx.globalAlpha=.5*em;cx.lineWidth=10;path(l);cx.stroke();}
+        cx.globalAlpha=lerp(dim,1,on);cx.strokeStyle=l.col;cx.lineWidth=4.5+em*2;path(l);cx.stroke();});
       cx.globalAlpha=1;
       // stations: interchanges are white pills across the lines, single stops are rings
-      Object.keys(STN).forEach(function(id){var s=STN[id],r=s.r,on=s.lines.some(lineOn),em=ease('st:'+id,hs===id||(S.pin&&S.pin.st===id)?1:0,k),a=lerp(.4,1,ease('sa:'+id,on?1:0,k));
+      Object.keys(STN).forEach(function(id){var s=STN[id],r=s.r,on=s.lines.some(lineOn),em=ease('st:'+id,hs===id||(S.pin&&S.pin.st===id)||(opts.quiet&&S.hop&&S.ride&&S.hop.st===id)?1:0,k),a=lerp(.4,1,ease('sa:'+id,on?1:0,k));
         cx.globalAlpha=a;
         if(s.shared){cx.fillStyle=C.text;rr(r.x,r.y,r.w,r.h,7);cx.fill();cx.strokeStyle=em>.02?C.amber:C.navy;cx.lineWidth=2+em;rr(r.x,r.y,r.w,r.h,7);cx.stroke();}
         else{var l=LINES[s.lines[0]];cx.fillStyle=C.text;cx.beginPath();cx.arc(s.x,s.y,5.5,0,6.3);cx.fill();cx.strokeStyle=em>.02?C.amber:l.col;cx.lineWidth=2.6;cx.beginPath();cx.arc(s.x,s.y,5.5+em,0,6.3);cx.stroke();}});
@@ -481,7 +553,7 @@
       // the ride: a featured train with a card at every stop
       var R=S.ride;
       if(R&&!still){var lR=LINES[R.li];
-        if(R.dwell>0){R.dwell-=dt*spd;if(R.dwell<=0&&R.done){S.end={li:R.li,t:0};S.ride=null;R=null;}}
+        if(R.dwell>0){R.dwell-=dt*spd;if(R.dwell<=0&&R.done){S.end=opts.quiet?null:{li:R.li,t:0};S.ride=null;R=null;}}
         else if(!blocked(R.li,R.d)){var nx=lR.st[R.si];R.d+=dt*120*spd;if(nx&&R.d>=nx.d)arrive();}}
       if(R){var lr=LINES[R.li],pr=posAt(lr,R.d);drawTrain(pr,lr.col,18,9,1,true);
         if(S.aiE>.3&&!still&&S.sp.length<160)for(var q=0;q<2;q++)S.sp.push({x:pr.x+rnd(-4,4),y:pr.y+rnd(-4,4),life:.8,col:q?'#ffffff':C.lilac});}
@@ -500,13 +572,24 @@
       cx.globalAlpha=1;
 
       // hop card for the current stop: the step and its number
+      S.ui.hop=null;
       if(S.hop){var H=S.hop;H.t+=dt;var hl2=LINES[H.li],hp=stPos(H.st),ha=still?0:clamp(Math.min(H.t/.2,(1.75-H.t)/.3),0,1),hs2=ST[H.st];
-        if(H.t>1.75||still)S.hop=null;else if(ha>.01)card(hp.x,hp.y-10,{w:236,col:hl2.col,title:hs2.n,sub:hs2.when,body:hs2.num.v+' · '+hs2.num.l},ha);}
+        // quiet rides: the card follows the train. While it travels between two stops, the card fades out over
+        // the first half of the trip and the next stop's card fades in over the second, gliding between them.
+        // The last card stays until the ride is let go.
+        if(opts.quiet&&!S.pin){var RR=S.ride,lq=LINES[H.li],nx2=RR&&!RR.done&&RR.dwell<=0?lq.st[RR.si]:null,cu=RR?lq.st[RR.si-1]:null;
+          if(nx2&&cu&&!still){var pq=clamp((RR.d-cu.d)/Math.max(1,nx2.d-cu.d),0,1),ps=pq*pq*(3-2*pq);
+            var A=S.V?null:anchorPos(stPos(cu.st).x,wideW(),0),B=S.V?null:anchorPos(stPos(nx2.st).x,wideW(),0),at=A?{x:lerp(A.x,B.x,ps),y:lerp(A.y,B.y,ps)}:null;
+            if(pq<.5){var fa=1-pq*2;S.ui.hop=drill(cu.st,H.li,9,fa*fa*(3-2*fa),at);}
+            else{var fb=pq*2-1;S.ui.hop=drill(nx2.st,H.li,fb*.9,fb*fb*(3-2*fb),at);}}
+          else{var tgq=S.V?null:anchorPos(stPos(H.st).x,wideW(),0);
+            S.ui.hop=drill(H.st,H.li,H.t+(H.first?0:9),still||!H.first?1:clamp(H.t/.3,0,1),tgq);}}
+        else if(H.t>1.75||still)S.hop=null;else if(ha>.01&&!opts.quiet)card(hp.x,hp.y-10,{w:236,li:H.li,col:hl2.col,title:hs2.n,sub:hs2.when,body:hs2.num.v+' · '+hs2.num.l},ha);}
 
       // CTA, always on screen
       cx.font='700 13px '+HEAD;var ctaT='Start with a free audit →',cw2=cx.measureText(ctaT).width+30,ch=32;
       var ctx2=V?(w-cw2)/2:w-20-cw2,cty=h-16-ch,eC=ease('cta',hov&&hov.kind==='cta'?1:0,k);S.ui.cta={x:ctx2,y:cty,w:cw2,h:ch};
-      cx.globalAlpha=1;cx.fillStyle=eC>.5?'#ffd79f':C.amber;rr(ctx2,cty-eC*1.5,cw2,ch,7);cx.fill();cx.fillStyle=C.navy;cx.textAlign='center';cx.fillText(ctaT,ctx2+cw2/2,cty+21-eC*1.5);
+      if(opts.cta===false)S.ui.cta=null;else{cx.globalAlpha=1;cx.fillStyle=eC>.5?'#ffd79f':C.amber;rr(ctx2,cty-eC*1.5,cw2,ch,7);cx.fill();cx.fillStyle=C.navy;cx.textAlign='center';cx.fillText(ctaT,ctx2+cw2/2,cty+21-eC*1.5);}
 
       // toast, bottom left on desktop and above the button on a phone
       if(S.toast){var T=S.toast;if(!still)T.life-=dt;if(T.life<=0)S.toast=null;else{cx.globalAlpha=clamp(T.life,0,1);cx.font='400 12px '+BODY;
@@ -517,23 +600,27 @@
       // the drill-down or ghost card, then the ride end card
       S.ui.pin=null;S.ui.end=null;
       if(S.pin){var pa=ease('pin',1,still?1:Math.min(1,dt*8));S.pin.t+=dt;
-        if(S.pin.kind==='ghost')S.ui.pin=card(g.ghost.x,g.ghost.y-8,{title:'Rewrite everything',sub:'Station closed',body:'We fix code, we don’t throw it away. Rewrites restart the bugs you already paid to fix.',close:true,btn:'Start with a free audit →'},pa);
+        if(S.pin.kind==='ghost')S.ui.pin=card(g.ghost.x,g.ghost.y-8,{li:1,title:'Rewrite everything',sub:'Station closed',body:'We fix code, we don’t throw it away. Rewrites restart the bugs you already paid to fix.',close:true},pa);
         else S.ui.pin=drill(S.pin.st,S.pin.li,S.pin.t,pa);}
       else S.em.pin=0;
       if(S.end){var E=S.end;E.t+=dt;var el=LINES[E.li],ls=el.st[el.st.length-1],ep=stPos(ls.st),names=el.st.map(function(s){return ST[s.st].n;});
         if(E.t>10&&!still&&!(hov&&(hov.key==='end'||hov.key==='endbtn')))S.end=null;
-        else S.ui.end=card(ep.x,ep.y-8,{w:268,col:el.col,title:el.name,sub:'Ride complete · '+names.length+' stops',body:names.join(' → '),hint:'Click any station to look inside',close:true,btn:'Start with a free audit →'},clamp(E.t/.25,0,1)+(still?1:0));}
+        else S.ui.end=card(ep.x,ep.y-8,{w:268,li:E.li,col:el.col,title:el.name,sub:'Ride complete · '+names.length+' stops',body:names.join(' → '),hint:'Click any station to look inside',close:true},clamp(E.t/.25,0,1)+(still?1:0));}
 
+      // tell the page how far down the open cards reach, so it can size the map to them
+      var cb=Math.ceil(Math.max(S.ui.hop?S.ui.hop.r.y+S.ui.hop.r.h:0,S.ui.pin?S.ui.pin.r.y+S.ui.pin.r.h:0,S.ui.end?S.ui.end.r.y+S.ui.end.r.h:0));
+      if(opts.onCardBottom&&Math.abs(cb-(S.lastCb||0))>1){S.lastCb=cb;opts.onCardBottom(cb);}
       // hover label
-      var tipOn=hov&&tipKinds[hov.kind]&&!(S.pin&&hov.kind==='station'&&S.pin.st===hov.st);
+      // on a quiet map the ride's station card is the label; the small hover label would sit on top of it
+      var tipOn=hov&&tipKinds[hov.kind]&&!(opts.quiet&&S.ui.hop)&&!(S.pin&&hov.kind==='station'&&S.pin.st===hov.st)&&!(S.ptr==='mouse'&&(hov.kind==='station'||hov.kind==='ghost')&&!(S.pin&&!S.pin.hover));
       if(tipOn){var spc=null;
-        if(hov.kind==='line'){var hl3=LINES[hov.li];spc={col:hl3.col,title:hl3.name,body:hl3.one,sub:hl3.stops.length+' stops',hint:hintFor(hov)};}
-        else if(hov.kind==='station'){var s3=ST[hov.st],sl=STN[hov.st];spc={col:LINES[ctxLine(hov.st)].col,title:s3.n,sub:s3.when+(sl.shared?' · interchange, '+sl.lines.length+' lines':''),body:s3.get,hint:hintFor(hov)};}
+        if(hov.kind==='line'){var hl3=LINES[hov.li];spc={li:hov.li,col:hl3.col,title:hl3.name,body:hl3.one,sub:hl3.stops.length+' stops',hint:hintFor(hov)};}
+        else if(hov.kind==='station'){var s3=ST[hov.st],sl=STN[hov.st];spc={li:ctxLine(hov.st),col:LINES[ctxLine(hov.st)].col,title:s3.n,sub:s3.when+(sl.shared?' · interchange, '+sl.lines.length+' lines':''),body:s3.get,hint:hintFor(hov)};}
         else if(hov.kind==='ghost')spc={title:'Rewrite everything',sub:'Closed',hint:hintFor(hov)};
         else if(hov.kind==='term')spc={col:C.coral,title:'Your team, on its own',body:'The stop after Handover. Your hires own the code and we are a call away.',hint:hintFor(hov)};
         else if(hov.kind==='bug')spc={col:C.red,title:'A bug on the line',body:'It holds up the train behind it.',hint:hintFor(hov)};
         else if(hov.kind==='ai')spc={col:C.lilac,title:'AI in our workflow',body:'Assistants draft tests, reviews and docs. People review every line before it merges.',hint:hintFor(hov)};
-        else if(hov.kind==='day')spc={title:'Demo day is Friday',body:'Every week ends with a demo on staging.',hint:hintFor(hov)};
+        else if(hov.kind==='day')spc={title:'Sprint review',body:'Every sprint ends with a demo of working software.',hint:hintFor(hov)};
         if(S.tip.key!==hov.key){S.tip.key=hov.key;if(S.tip.a<.1){S.tip.ax=hov.ax;S.tip.ay=hov.ay;}}
         S.tip.spec=spc;S.tip.ax=still?hov.ax:lerp(S.tip.ax,hov.ax,Math.min(1,dt*18));S.tip.ay=still?hov.ay:lerp(S.tip.ay,hov.ay,Math.min(1,dt*18));}
       S.tip.a=still?(tipOn?1:0):lerp(S.tip.a,tipOn?1:0,Math.min(1,dt*(tipOn?12:8)));
@@ -545,8 +632,9 @@
     function loop(now){var dt=Math.min(.05,(now-last)/1000||0);last=now;frame(dt);if(!still&&visible&&!document.hidden)requestAnimationFrame(loop);else running=false;}
     function start(){if(!running&&!still){running=true;last=performance.now();requestAnimationFrame(loop);}}
     function point(e){var r=cv.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top;S.inside=true;}
-    var NOW={cardbtn:1,cardx:1,endx:1,cardbody:1,cta:1,ai:1,day:1,bug:1};
-    cv.addEventListener('pointermove',function(e){S.ptr=e.pointerType||'mouse';point(e);if(still)frame(0);});
+    var NOW={cardbtn:1,cardx:1,endx:1,cardbody:1,cta:1,ai:1,day:1,bug:1,station:1,ghost:1};
+    function settle(){if(!still)return;frame(0);clearTimeout(S.stT);S.stT=setTimeout(function(){frame(0);S.stT=setTimeout(function(){frame(0);},230);},110);}
+    cv.addEventListener('pointermove',function(e){S.ptr=e.pointerType||'mouse';point(e);settle();});
     cv.addEventListener('pointerdown',function(e){
       S.ptr=e.pointerType||'mouse';point(e);var h=hits(S.mx,S.my);
       // a click outside the open card closes it, then the click goes through
@@ -558,7 +646,7 @@
       if(h&&S.armed===h.key){act(h);S.armed=null;}else S.armed=h?h.key:null;
       if(still)frame(0);
     });
-    cv.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){S.inside=false;if(still)frame(0);}});
+    cv.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){S.inside=false;settle();}});
     document.addEventListener('keydown',function(e){var key=String(e.key||'').toLowerCase();
       if(key==='escape'&&S.pin){S.pin=null;if(still)frame(0);return;}
       if(key===KON[S.kon]){S.kon++;if(S.kon===KON.length){S.kon=0;S.night=!S.night;
@@ -568,6 +656,10 @@
     new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible)start();}).observe(cv);
     document.addEventListener('visibilitychange',function(){if(!document.hidden)start();});
     window.addEventListener('resize',function(){size();frame(0);});
-    cv._metro={S:S,LINES:LINES,STN:STN,ST:ST,posAt:posAt};
+    // highlight(li) lights one line from outside the canvas (-1 clears it); ride(li) starts a train on it
+    cv._metro={S:S,LINES:LINES,STN:STN,ST:ST,posAt:posAt,
+      highlight:function(li){S.ext=li;start();if(still)frame(0);},
+      ride:function(li){startRide(li);start();if(still)frame(0);},
+      stop:function(){S.ride=null;S.hop=null;S.end=null;start();if(still)frame(0);}};
     size();frame(0);start();
   }

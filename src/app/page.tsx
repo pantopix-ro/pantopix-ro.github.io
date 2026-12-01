@@ -1,126 +1,173 @@
-import Anim from '@/components/Anim';
+// The pantopix.ro homepage, rebuilt from the Wix page and reworked section by section (it lived at /classic/ until 1 Dec 2026).
+// Sections: hero (live event stream), Services (offers on the metro map), Technologies, Products, Team, Insights, Contact.
+// Never on this page: GmbH-only topics (technical documentation, product data, catalogs), prices, a phone number.
+import './classic.css';
 import EipStream from '@/components/EipStream';
-import Contact from '@/components/Contact';
-import { json, site } from '@/lib/content';
+import ClassicForm from '@/components/ClassicForm';
+import Anim from '@/components/Anim';
+import StackRows from '@/components/StackRows';
+import Products from '@/components/Products';
+import ClassicNav from '@/components/ClassicNav';
+import TeamStrip from '@/components/TeamStrip';
+import InsightsRow from '@/components/InsightsRow';
+import { collection, json, site } from '@/lib/content';
+import fs from 'node:fs';
+import path from 'node:path';
 
-// Homepage, rebuilt 23 Nov 2026 from Strategy/What We Offer.md: three offers, what we build with, proof, the route, FAQ.
-export default function Home() {
+const DESC = 'Senior engineers in Cluj-Napoca, part of the German PANTOPIX group since 2010. We build new products, stabilise the ones you have, or join your team.';
+export const metadata = {
+  title: { absolute: 'PANTOPIX RO · Software engineering in Cluj-Napoca' },
+  description: DESC,
+  openGraph: { title: 'PANTOPIX RO', description: DESC, images: [{ url: '/classic/og.png', width: 1200, height: 630 }], type: 'website' },
+};
+
+// The note form sends to this HubSpot form (portal 147410208, EU data centre). HubSpot emails each note to the
+// team and keeps it as a contact. No HubSpot script loads on the page: the form posts to the Forms API on Send.
+const HUBSPOT = { portal: '147410208', form: '63641da5-e5b2-4382-a0db-e646f781d7b4' };
+
+// Services: the three offers from Strategy/What We Offer.md, read from the same JSON as the redesign homepage.
+const ROW_ORDER = ['ai', 'cloud', 'web', 'backend'];
+// The homepage shows the stack rows with short names and no proof lines; the redesign homepage keeps the full ones
+const ROW_NAMES: Record<string, string> = { ai: 'AI', cloud: 'Cloud', web: 'Web & Mobile', backend: 'Backend' };
+
+// Each line's stops by name, read at build time from the map's own data, so the open offer lists the same route
+// the train rides. A station on every line (Free audit, Build in sprints, Handover) is marked as shared.
+function metroRoutes(): { n: string; ix: boolean }[][] {
+  const src = fs.readFileSync(path.join(process.cwd(), 'src/anim-src/journeys.js'), 'utf8');
+  const d = new Function(src + '\nreturn metroData({});')();
+  const ids: string[][] = d.LINES.map((l: any) => l.stops.map((s: any) => s[0]));
+  return ids.map((line) => line.map((id) => ({ n: d.ST[id].n, ix: ids.every((o) => o.includes(id)) })));
+}
+
+const TEAM = ['Bogdan', 'Mihnea', 'Silviu', 'Anuța', 'Serena', 'Florin', 'Andrei'];
+const photo = (n: string) => '/team/individual/' + n.toLowerCase().replace('ț', 't') + '.jpg';
+
+// Group photos come from public/team/group at build time. The file name holds the order and the title:
+// "04 Visiting the Austrian Alps.webp" is fourth and shows "Visiting the Austrian Alps". Rename, add or remove a
+// file there and the carousel follows on the next build.
+function webpSize(b: Buffer) {
+  const kind = b.toString('ascii', 12, 16);
+  if (kind === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+  if (kind === 'VP8L') { const v = b.readUInt32LE(21); return { w: 1 + (v & 0x3fff), h: 1 + ((v >> 14) & 0x3fff) }; }
+  return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+}
+function groupPhotos() {
+  const dir = path.join(process.cwd(), 'public/team/group');
+  return fs.readdirSync(dir).filter((f) => /\.(webp|jpe?g|png)$/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+    .map((f) => {
+      const title = f.replace(/\.[a-z]+$/i, '').replace(/^\d+[\s._-]*/, '').trim();
+      const { w, h } = /\.webp$/i.test(f) ? webpSize(fs.readFileSync(path.join(dir, f))) : { w: 4, h: 3 };
+      return { src: '/team/group/' + encodeURIComponent(f), w, h, title };
+    });
+}
+
+export default function Classic() {
   const s = site();
   const h = json('pages/home.json');
+  const routes = metroRoutes();
   return (
-    <>
-      <section className="hero dark">
-        <div className="wrap">
-          <div className="hero-text" id="hero-text">
-            <div className="hero-head">
-              <span className="parent"><span className="flag" aria-hidden="true"><i /><i /><i /></span>{h.hero.parent}</span>
-              <h1>{h.hero.title} <em>{h.hero.titleAccent}</em></h1>
-            </div>
-            <div className="hero-sub">
-              <p className="lede">{h.hero.lede}</p>
-              <div className="ctas">
-                <a className="btn primary" href={s.calendar} target="_blank" rel="noopener">{s.calendarLabel} →</a>
-                <a className="btn outline" href="#offers">See the three offers</a>
+    <div className="wx">
+      <section className="wx-hero" id="top">
+        <header className="wx-head">
+          <div className="wx-wrap">
+            <a href="/" className="wx-logo"><img src="/classic/logo.png" alt="PANTOPIX RO" width={190} height={36} /></a>
+            <ClassicNav />
+            <a className="wx-talk" href="#contact">Let&apos;s talk</a>
+          </div>
+        </header>
+        <div className="wx-wrap wx-hero-grid">
+          <div className="wx-hero-text" id="wx-hero-text">
+            <h1>Building <br className="r" /><em>digital products</em> <br />in the service of <br className="r" /><em>growing businesses</em></h1>
+          </div>
+          <figure className="wx-graph">
+            <EipStream bg="#051223" cal={s.calendar} stage={3} headBelow simple />
+            <figcaption className="wx-note">A sample architecture, based on systems we have built for clients.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="services" className="wx-services" aria-labelledby="svc-h">
+        <div className="wx-wrap wx-wide">
+          {/* Line badges on the map's top edge. Hovering or focusing a badge fades the other two, swaps the three
+              subtitles for that offer's full text and rides its line; a click keeps it open. The text area keeps
+              one height (Anim.tsx measures the tallest), so the map never moves. */}
+          <div className="wx-svc" id="svc-offers">
+            <div className="wx-svc-head">
+              <h2 className="wx-title" id="svc-h">Services</h2>
+              <div className="wx-svc-text" data-keep>
+                <div className="layer subs" data-subs>
+                  <div className="in">{h.offers.items.map((o: any) => <p key={o.id}>{o.short || o.situation}</p>)}</div>
+                </div>
+                {h.offers.items.map((o: any, i: number) => (
+                  <div className="layer dl" data-d={i} id={`svc-d${i}`} key={o.id}>
+                    <p className="sit">{o.situation}</p>
+                    <p>{o.text}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="wx-svc-side" data-keep>
+                {h.offers.items.map((o: any, i: number) => (
+                  <div className="layer dr" data-d={i} key={o.id}>
+                    <p className="lbl">You get</p>
+                    <p className="get">{o.get}</p>
+                    <p className="lbl">The route</p>
+                    <ol className="route">{routes[i].map((st) => <li className={st.ix ? 'ix' : undefined} key={st.n}>{st.n}</li>)}</ol>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
-          <figure className="graph">
-            <EipStream avoidId="hero-text" bg="#051223" cal={s.calendar} />
-          </figure>
-          <dl className="facts" aria-label="Key facts">
-            {h.hero.facts.map((f: any) => <div key={f.value}><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
-          </dl>
-        </div>
-      </section>
-
-      <section id="offers" aria-labelledby="off-h" style={{ background: 'var(--paper)' }}>
-        <div className="wrap">
-          <div className="sec-head"><span className="eyebrow">{h.offers.eyebrow}</span><h2 id="off-h">{h.offers.title}</h2><p>{h.offers.intro}</p></div>
-          <div className="offers">
-            {h.offers.items.map((o: any) => (
-              <article className="offer" data-line={o.id} key={o.id}>
-                <h3>{o.name}</h3>
-                <p className="situation">{o.situation}</p>
-                <p>{o.text}</p>
-                <dl>
-                  <dt>You get</dt><dd>{o.get}</dd>
-                  <dt>For</dt><dd>{o.who}</dd>
-                </dl>
-                <div className="offer-links">
-                  <a className="btn primary" href="/audit/">Start with the free audit →</a>
-                  <a href="#route">See the route</a>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="addons">
-            <h3>{h.addons.title}</h3>
-            {h.addons.items.map((a: any) => <div key={a.name}><b>{a.name}</b><span>{a.text}</span></div>)}
-          </div>
-        </div>
-      </section>
-
-      <section id="expertise" className="dark" aria-labelledby="exp-h">
-        <div className="wrap">
-          <div className="sec-head"><span className="eyebrow">{h.expertise.eyebrow}</span><h2 id="exp-h">{h.expertise.title}</h2><p>{h.expertise.intro}</p></div>
-          <dl className="stack-grid">
-            {h.expertise.groups.map((g: any) => <div key={g.name}><dt>{g.name}</dt><dd>{g.items}</dd></div>)}
-          </dl>
-        </div>
-      </section>
-
-      <section id="work" aria-labelledby="work-h">
-        <div className="wrap">
-          <div className="sec-head"><span className="eyebrow">{h.proof.eyebrow}</span><h2 id="work-h">{h.proof.title}</h2></div>
-          <article className="own-product">
-            <div>
-              <h3>{h.proof.product.name}</h3>
-              <p>{h.proof.product.text}</p>
-              <a href={h.proof.product.url} target="_blank" rel="noopener">{h.proof.product.linkLabel} →</a>
+            <div className="wx-badges" role="group" aria-label="Services">
+              {h.offers.items.map((o: any, i: number) => (
+                <button type="button" className="wx-badge" data-l={i} data-pick aria-pressed="false" aria-expanded="false" aria-controls={`svc-d${i} svc-map`} key={o.id}>{o.name}</button>
+              ))}
             </div>
-            <dl>
-              {h.proof.product.numbers.map((n: any) => <div key={n.label}><dt>{n.value}</dt><dd>{n.label}</dd></div>)}
-            </dl>
-            <p className="source">{h.proof.product.source}</p>
-          </article>
-          <div className="cases">
-            {h.cases.items.map((c: any) => (
-              <article className="case" key={c.title}>
-                <div className="metric">{c.metric}<small>{c.unit}</small></div>
-                <h3>{c.title}</h3>
-                <dl>
-                  <dt>Built</dt><dd>{c.built}</dd>
-                  {c.result && <><dt>Result</dt><dd>{c.result}</dd></>}
-                  {c.stack && <><dt>Stack</dt><dd>{c.stack}</dd></>}
-                </dl>
-                <p className="by">{c.by}</p>
-              </article>
-            ))}
+          </div>
+          <div className="wx-metro" id="svc-map">
+            <Anim kind="metro" bare link="svc-offers" label="A metro map with three lines: Product development, Stabilise and scale, and Team augmentation. They share the stations Free audit, Build in sprints and Handover. Hover a station to see who works on it, what we do and what you get." />
           </div>
         </div>
       </section>
 
-      <section id="route" style={{ background: 'var(--paper)' }} aria-labelledby="route-h">
-        <div className="wrap metro-wrap">
-          <div className="sec-head"><span className="eyebrow">{h.route.eyebrow}</span><h2 id="route-h">{h.route.title}</h2><p>{h.route.intro}</p></div>
-          <div className="metro">
-            <Anim kind="metro" label="A metro map with three lines: Product development, Stabilise and scale, and Team augmentation. They share the stations Free audit, Build and Handover. Hover or tap a line to read it, click it to ride it, click a station to see who works on it, what we do and what you get." />
-          </div>
-          <p className="hint">Yellow numbers are examples until we publish numbers from real projects. <a href="/process/">Packages and steps →</a></p>
+      <section id="technologies" className="wx-dark wx-tech" aria-labelledby="tech-h">
+        <div className="wx-wrap">
+          <h2 className="wx-title light" id="tech-h">Technologies</h2>
+          <StackRows groups={ROW_ORDER.map((id) => ({ ...h.expertise.groups.find((g: any) => g.id === id), name: ROW_NAMES[id], proof: undefined }))} />
         </div>
       </section>
 
-      <section id="faq" aria-labelledby="faq-h">
-        <div className="wrap">
-          <div className="sec-head"><span className="eyebrow">{h.faq.eyebrow}</span><h2 id="faq-h">{h.faq.title}</h2></div>
-          {/* answers are short, so they stay open: no click to read them */}
-          <dl className="faq">
-            {h.faq.items.map((f: any) => <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
-          </dl>
+      <section id="products" className="wx-product" aria-labelledby="products-h">
+        <div className="wx-wrap">
+          <h2 className="wx-title" id="products-h">Products</h2>
+          <Products />
         </div>
       </section>
 
-      <Contact s={s} c={h.contact} />
-    </>
+      <section id="team" className="wx-dark wx-team" aria-labelledby="team-h">
+        <div className="wx-wrap">
+          <h2 className="wx-title light" id="team-h">Team</h2>
+          <TeamStrip people={TEAM.map((n) => ({ name: n, src: photo(n) }))} photos={groupPhotos()} />
+        </div>
+      </section>
+
+      {/* Insights: the articles from /insights/, newest order first, in one row that scrolls sideways */}
+      <section id="insights" className="wx-insights" aria-labelledby="insights-h">
+        <div className="wx-wrap">
+          <h2 className="wx-title" id="insights-h">Insights</h2>
+          <InsightsRow posts={collection('insights').map((d: any) => ({ slug: d.slug, title: d.title, summary: d.summary, category: d.category, author: d.author, readTime: d.readTime, badge: d.badge, draft: !!d.draft }))} />
+        </div>
+      </section>
+      <section id="contact" className="wx-dark wx-audit" aria-labelledby="contact-h">
+        <div className="wx-wrap"><ClassicForm email={s.email} cal={s.calendar} hubspot={HUBSPOT} services={h.offers.items.map((o: any) => o.name)} /></div>
+      </section>
+
+      <footer className="wx-foot">
+        <div className="wx-wrap">
+          <span>© 2026 PANTOPIX RO</span>
+          <a href="/privacy/">Privacy policy</a>
+          <span className="code">Company Code: {s.legal.cui}</span>
+          <a href={s.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        </div>
+      </footer>
+    </div>
   );
 }

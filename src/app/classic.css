@@ -1,0 +1,407 @@
+/* /classic/: the Wix homepage look. Every rule is scoped under .wx so the redesigned pages stay untouched. */
+.wx{--navy:#051223;--coral:#ea5a47;--amber:#f1b96a;--slate:#313e4e;--grey:#646464;background:#fff;color:#212121;font-family:"Lato",sans-serif;font-weight:300;overflow-x:clip}
+.wx h1,.wx h2,.wx h3{font-family:"Josefin Sans",sans-serif;border:0;padding:0;display:block;color:inherit}
+.wx p{margin:0}
+/* one width for every section: 1240px less the 16px gutters */
+.wx-wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.wx .center{text-align:center}
+.wx-dark{background:var(--navy) radial-gradient(circle at 0% 60%,rgba(234,90,71,.22),transparent 28%) ;color:#e8edf3}
+
+/* Header and hero */
+.wx-hero{background:#051223;color:#fff;position:relative}
+.wx-head .wx-wrap{display:flex;align-items:center;gap:28px;padding-block:22px;border-bottom:1px solid rgba(255,255,255,.35)}
+.wx-logo img{display:block;height:30px;width:auto}
+.wx-nav{margin-left:18px}
+.wx-head nav{display:flex;gap:30px}
+.wx-head nav a{color:#fff;text-decoration:none;font:400 14px "Josefin Sans",sans-serif;letter-spacing:.04em;padding-block:6px}
+.wx-head nav a:hover{color:var(--amber)}
+.wx-head a:focus-visible,.wx-menu:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wx-menu{display:none}
+.wx-talk{margin-left:auto;background:var(--amber);color:var(--navy);text-decoration:none;font:600 14px "Josefin Sans",sans-serif;padding:7px 22px 5px;border-radius:999px;letter-spacing:.06em}
+.wx-hero-grid{display:grid;grid-template-columns:minmax(0,1fr)}
+.wx-hero-text{padding-block:48px 8px}
+.wx-hero h1{font-size:clamp(28px,3.1vw,40px);line-height:1.12;font-weight:700;letter-spacing:.04em}
+.wx-hero h1 em{font-style:normal;color:var(--coral)}
+.wx-graph{margin:0;min-width:0}
+.wx-graph canvas{height:554px}
+@media (min-width:768px){.wx-graph canvas{height:480px}}
+@media (min-width:1200px){
+  .wx-hero-grid>*{grid-area:1/1}
+  .wx-hero-text{max-width:40%;align-self:center;position:relative;z-index:2;pointer-events:none;padding-block:72px}
+  .wx-hero-text a,.wx-hero-text button{pointer-events:auto}
+  .wx-graph{margin-inline:calc(50% - 50vw)}
+  .wx-graph canvas{height:620px}
+}
+/* Below 900px the links fold into a Menu button; the panel opens under the header, over the hero */
+@media (max-width:900px){
+  .wx-head{position:relative;z-index:20}
+  .wx-head .wx-wrap{gap:14px}
+  .wx-logo img{height:24px}
+  .wx-talk{padding:7px 16px 5px;white-space:nowrap}
+  .wx-nav{order:3;margin-left:0}
+  .wx-menu{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 6px;color:#fff;font:400 14px "Josefin Sans",sans-serif;letter-spacing:.04em}
+  .wx-menu .bars,.wx-menu .bars::before,.wx-menu .bars::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+  .wx-menu .bars{position:relative}
+  .wx-menu .bars::before,.wx-menu .bars::after{content:"";position:absolute;left:0}
+  .wx-menu .bars::before{top:-6px}.wx-menu .bars::after{top:6px}
+  .wx-menu[aria-expanded="true"] .bars{background:transparent}
+  .wx-menu[aria-expanded="true"] .bars::before{transform:translateY(6px) rotate(45deg)}
+  .wx-menu[aria-expanded="true"] .bars::after{transform:translateY(-6px) rotate(-45deg)}
+  .wx-head nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#0b1a2e;border-bottom:1px solid rgba(255,255,255,.15);box-shadow:0 18px 40px rgba(0,0,0,.4);padding:8px 16px 16px}
+  .wx-head nav.open{display:flex}
+  .wx-head nav a{font-size:18px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .wx-head nav a:last-child{border-bottom:0}
+}
+/* narrow phones: the Menu word stays for screen readers, the bars carry it on screen */
+@media (max-width:420px){.wx-menu .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wx-menu{min-width:40px;justify-content:center}}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.wx-menu .bars,.wx-menu .bars::before,.wx-menu .bars::after{transition:none}}
+
+/* Section titles: Josefin, short amber underline */
+.wx-title{font-size:clamp(28px,3vw,36px);font-weight:600;color:var(--slate)!important;display:inline-block!important;padding-bottom:4px!important;border-bottom:4px solid var(--amber)!important;margin-bottom:36px}
+.wx-title.light{color:#fff!important}
+.wx .center .wx-title,.wx-title.center{display:table!important;margin-inline:auto}
+
+/* Services: the title, a text area, then three line badges sitting on the metro map's top edge. Hover, focus or
+   select a badge (Anim.tsx sets data-hl on .wx-svc): the other badges fade, the subtitles give way to that offer's
+   text and the map rides its line. The text area keeps one height (Anim.tsx measures it), so the map never moves.
+   The side column starts level with the title. Offers and lines share colours: red, yellow, blue (journeys.js). */
+.wx-services{--yellow:#f1b96a;--blue:#4c9be8;--line:#e6e8ec;padding-block:56px 64px}
+.wx-svc [data-l="0"],.wx-svc [data-d="0"]{--c:var(--coral)}
+.wx-svc [data-l="1"],.wx-svc [data-d="1"]{--c:var(--yellow)}
+.wx-svc [data-l="2"],.wx-svc [data-d="2"]{--c:var(--blue)}
+.wx-svc-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:32px;margin-bottom:22px}
+.wx-svc-head .wx-title{grid-row:1;grid-column:1;justify-self:start;align-self:start;margin-bottom:28px}
+/* the title's underline: the three line colours at rest, the open offer's colour when one is open */
+.wx-svc .wx-title{border-bottom-color:transparent!important;background:linear-gradient(90deg,var(--coral) 0 33.4%,var(--yellow) 0 66.7%,var(--blue) 0) left bottom/100% 4px no-repeat border-box}
+.wx-svc[data-hl] .wx-title{background:linear-gradient(var(--u),var(--u)) left bottom/100% 4px no-repeat border-box}
+.wx-svc[data-hl="0"]{--u:var(--coral)}.wx-svc[data-hl="1"]{--u:var(--yellow)}.wx-svc[data-hl="2"]{--u:var(--blue)}
+.wx-svc-text{grid-row:2;grid-column:1/span 2;position:relative;min-height:48px}
+.wx-svc-side{grid-row:1/span 2;grid-column:2;position:relative;z-index:1}
+.wx-svc .layer{position:absolute;left:0;right:0;transition:opacity .3s ease,transform .3s ease,visibility .3s}
+.wx-svc-text .layer{bottom:0}
+.wx-svc .subs{top:0;display:flex;align-items:center}
+.wx-svc .subs .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;padding-inline:8px}
+.wx-svc .subs p{margin:0;font:600 18px/1.3 "Josefin Sans",sans-serif;color:var(--slate)}
+.wx-svc .dl,.wx-svc .dr{opacity:0;transform:translateY(6px);pointer-events:none;visibility:hidden}
+.wx-svc[data-hl] .subs{opacity:0;transform:translateY(-6px);pointer-events:none;visibility:hidden}
+.wx-svc[data-hl="0"] [data-d="0"],.wx-svc[data-hl="1"] [data-d="1"],.wx-svc[data-hl="2"] [data-d="2"]{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.wx-svc .dl{right:auto;width:calc((100% - 32px) * 1.35 / 2.35);padding:0 8px 4px}
+.wx-svc .dl .sit{margin:0 0 10px;font:600 24px/1.25 "Josefin Sans",sans-serif;color:var(--slate);text-wrap:balance}
+.wx-svc .dl p{margin:0;font-size:16px;line-height:1.6;color:#3a4554;font-weight:400}
+.wx-svc .dr{top:0;padding:6px 8px 0 20px;border-left:3px solid var(--c)}
+.wx-svc .dr .lbl{margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7a8595}
+.wx-svc .dr .get{margin:0 0 16px;font-size:16px;line-height:1.5;font-weight:700;color:var(--slate)}
+.wx-svc .route{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font-size:13.5px;color:#3a4554;font-weight:400}
+.wx-svc .route li{display:flex;align-items:center;white-space:nowrap}
+.wx-svc .route li::before{content:"";width:8px;height:8px;border-radius:50%;border:3px solid var(--c);background:#fff;margin-right:6px}
+.wx-svc .route li.ix::before{border:2.5px solid var(--navy)}
+.wx-svc .route li:not(:last-child){margin-right:4px}
+.wx-svc .route li:not(:last-child)::after{content:"";width:14px;height:3px;background:var(--c);margin-left:6px;border-radius:2px}
+/* the badges sit half on the white and half on the map, above the canvas */
+.wx-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative;z-index:3;margin-bottom:-22px;padding-inline:8px}
+.wx-badge{all:unset;box-sizing:border-box;justify-self:start;cursor:pointer;font:700 13px "Lato",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--navy);background:var(--c);padding:12px 18px;border-radius:999px;box-shadow:0 0 0 4px #fff;transition:box-shadow .25s,opacity .3s,transform .25s}
+.wx-badge.on{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--c);transform:translateY(-1px)}
+.wx-svc[data-hl] .wx-badge:not(.on){opacity:.3}
+/* the canvas is 460px tall; the map draws its dark panel only to --panel and leaves the rest clear, so
+   station cards spread over the white gap under the panel */
+.wx-metro{--panel:300px;--cv:440px;position:relative;height:calc(var(--panel) + 26px);margin-bottom:0;border-radius:16px;background:#0b1a2e;box-shadow:0 14px 44px rgba(5,18,35,.22)}
+.wx-metro canvas{position:absolute;top:26px;left:0;display:block;width:100%;height:var(--cv);touch-action:pan-y;z-index:2}
+.wx-services a:focus-visible,.wx-services button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+
+/* Stack rows (StackRows.tsx): full width, own speed and highlight point per row */
+/* Technologies: dark, between white Services and white Products; the rows stay light cards */
+.wx-tech{--line:rgba(255,255,255,.16);padding-block:56px 64px}
+.wx-tech .wx-pause{color:#fff;border-color:rgba(255,255,255,.4)}
+.wx-tech a:focus-visible,.wx-tech button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+/* the pause control is out of sight until keyboard focus reaches it */
+.wx-pause{all:unset;cursor:pointer;font:600 13px "Josefin Sans",sans-serif;letter-spacing:.05em;color:var(--slate);border:1px solid var(--line);border-radius:999px;padding:9px 15px 7px}
+.wx-pause:hover{border-color:var(--slate)}
+.wx-rows{display:grid;gap:4px;clear:both}
+.wx-rows .row{display:grid;grid-template-columns:142px minmax(0,1fr);align-items:center;border:1px solid var(--line);border-radius:10px;background:transparent;overflow:hidden;transition:border-color .25s,box-shadow .25s,opacity .3s}
+.wx-rows header{transition:background-color .25s;padding:6px 18px;border-right:1px solid var(--line);align-self:stretch;display:grid;align-content:center;justify-items:end;text-align:right;gap:2px;background:transparent}
+.wx-rows h3{font:600 16px "Josefin Sans",sans-serif;color:#fff;margin:0;white-space:nowrap}
+.wx-rows header span{font-size:12px;color:#a7b3c2;line-height:1.35}
+.wx-rows .vp{position:relative;overflow:hidden;overscroll-behavior-x:none;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding:7px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wx-rows .vp::before{content:"";position:absolute;top:2px;bottom:2px;left:var(--spot);width:150px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(241,185,106,.22),transparent);pointer-events:none}
+.wx-rows .vp.drag{cursor:grabbing}
+.wx-rows.static .vp{cursor:auto}
+.wx-rows .track{display:flex;gap:12px;width:max-content;will-change:transform}
+.wx-rows .dup{display:contents}
+.wx-rows .chip{--k:0;--brand:#313e4e;--w:clamp(0,(var(--k) - .4) * 5,1);--f:clamp(0,(var(--k) - .5) * 10,1);display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:9px;white-space:nowrap;font:500 14px "Lato",sans-serif;
+  color:color-mix(in srgb,var(--slate) calc(var(--f) * 100%),#c3cedb);background:color-mix(in srgb,#fff calc(var(--w) * 100%),transparent);
+  border:1px solid color-mix(in srgb,var(--brand) calc(var(--k) * 55%),transparent);
+  box-shadow:0 calc(var(--k) * 8px) calc(var(--k) * 20px) color-mix(in srgb,var(--brand) calc(var(--k) * 28%),transparent);transform:scale(calc(1 + var(--k) * .1))}
+.wx-rows .chip svg{width:22px;height:22px;flex:none;fill:color-mix(in srgb,var(--brand) calc(var(--f) * 100%),#a7b3c2)}
+.wx-rows .chip .mk{display:grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:5px;color:#fff;font:700 9.5px "JetBrains Mono",ui-monospace,monospace;background:color-mix(in srgb,var(--brand) calc(var(--f) * 100%),#5d6878)}
+.wx-rows.static .track{flex-wrap:wrap;width:auto;padding:0 16px;transform:none!important}
+.wx-rows.static .dup{display:none}.wx-rows.static .vp{-webkit-mask:none;mask:none}.wx-rows.static .vp::before{display:none}.wx-rows.static .chip{--k:1!important;transform:none}
+@media (prefers-reduced-motion:reduce){.wx-svc .layer,.wx-badge,.wx-rows .row,.wx-metro{transition:none!important}}
+@media (max-width:760px){
+  .wx-svc-head{grid-template-columns:minmax(0,1fr)}
+  .wx-svc-side{grid-row:3;grid-column:1;margin-top:14px}
+  .wx-svc .dl{width:auto;right:0}
+  .wx-svc .subs .in,.wx-badges{grid-template-columns:minmax(0,1fr);gap:10px}
+  .wx-badges{margin-bottom:16px}
+  /* on a phone the map runs top to bottom and fills its whole box */
+  .wx-metro{height:auto;margin-bottom:0;padding-top:0}
+  .wx-metro canvas{position:static;height:700px}
+  .wx-rows .row{grid-template-columns:minmax(0,1fr)}
+  .wx-rows header{border-right:0;border-bottom:1px solid var(--line);padding:10px 14px;justify-items:start;text-align:left}
+}
+
+/* Kaisha */
+.wx-product{padding-block:56px 64px;background:#fff}
+.wx-product .wx-pcard{box-shadow:0 0 0 1px rgba(5,18,35,.14),0 10px 30px rgba(5,18,35,.18)}
+.wx-product .wx-pcard.play{box-shadow:0 0 0 1px rgba(5,18,35,.14),0 18px 40px rgba(5,18,35,.32)}
+/* Our products: three cards; each spans five grid rows and shares them (subgrid), so kind, name, text and the
+   foot line up across the cards whatever wraps */
+.wx-pgrid{--hair:rgba(255,255,255,.1);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}
+.wx-pcard{grid-row:span 5;display:grid;grid-template-rows:subgrid;row-gap:8px;background:#0b1a2e;border:1px solid var(--hair);border-radius:14px;overflow:hidden;padding-bottom:20px;color:#fff;text-decoration:none;transition:border-color .25s,transform .25s,box-shadow .25s}
+.wx-pcard>:not(.media){margin-inline:20px}
+.wx-pcard.play{border-color:rgba(241,185,106,.6);transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.wx-pcard:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wx-pcard .media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0d1724;margin-bottom:10px}
+.wx-pcard .media>img,.wx-pcard .media>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wx-pcard[data-p="terminescu"] .media>img{object-position:left top}
+.wx-pcard .anim,.wx-pcard canvas{opacity:0;transition:opacity .35s}
+.wx-pcard.play .anim,.wx-pcard.play canvas{opacity:1}
+.wx-pcard .kind{font:700 11.5px "Lato",sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--amber)}
+.wx-pcard .name{font:700 26px/1.1 "Josefin Sans",sans-serif;margin-block:0;color:#fff}
+.wx-pcard .line{margin-block:0;max-width:none;color:#c3cedb;font-size:15px;line-height:1.55;font-weight:400}
+.wx-pcard .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding-top:12px;border-top:1px solid var(--hair);align-self:end}
+.wx-pcard .tagline{font-size:12px;color:#8796ab;font-weight:400}
+.wx-pcard .out{font:700 13px "Lato",sans-serif;display:inline-flex;gap:6px}
+.wx-pcard .out::after{content:"\2197";transition:transform .2s}
+.wx-pcard.play .out::after,.wx-pcard:hover .out::after{transform:translate(2px,-2px)}
+/* Kaisha figure, after the kaisha.to hero: the K on the left, its three parts on the right. Sizes follow the
+   figure width (cqw), so it reads the same in a wide card and on a phone. */
+.kfig{position:absolute;inset:0;background:#fff;container-type:inline-size;font-family:"Inter","Lato",sans-serif;color:#26313f}
+.kin{position:absolute;inset:0;display:grid;grid-template-columns:34% minmax(0,1fr);align-items:center;gap:6cqw;padding:0 7cqw}
+.klogo{width:100%;height:auto;overflow:visible}
+.klogo .ol path{opacity:0;transition:opacity .3s}
+.kfig[data-s="0"] .ol [data-s="0"],.kfig[data-s="1"] .ol [data-s="1"],.kfig[data-s="2"] .ol [data-s="2"]{opacity:1}
+.kcards{display:grid;gap:1.6cqw}
+.kcard{--c:#f1b96a;display:grid;gap:.5cqw;padding:1.7cqw 2.6cqw;border:1.5px solid #e3e7ec;border-radius:1.8cqw;background:#fff;opacity:0;transform:translateX(3cqw);transition:opacity .35s,transform .35s,border-color .3s,box-shadow .3s}
+.kcard[data-s="1"]{--c:#313e4e}.kcard[data-s="2"]{--c:#ea5a47}
+.kcard.in{opacity:1;transform:none}
+.kcard.act{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.kcard b{display:flex;align-items:center;gap:1.6cqw;font-size:3.1cqw;font-weight:700}
+.kcard i{width:2cqw;height:2cqw;border-radius:.5cqw;background:var(--c)}
+.kcard .v{font-size:2.6cqw;min-height:1.4em;color:#3c4858;white-space:nowrap;overflow:hidden}
+.kcard.act .v::after{content:"";display:inline-block;width:.9cqw;height:1.1em;vertical-align:-.15em;margin-left:.3cqw;background:var(--c)}
+.kcap{font-size:2.3cqw;font-weight:600;color:#5d6878;text-align:center;opacity:0;transition:opacity .4s}
+.kcap.in{opacity:1}
+@container (max-width:460px){
+  .kin{grid-template-columns:28% minmax(0,1fr);gap:5cqw;padding:0 5cqw}
+  .kcards{gap:2cqw}
+  .kcard{padding:2cqw 3cqw;border-radius:2.4cqw}
+  .kcard b{font-size:4.3cqw}.kcard i{width:2.6cqw;height:2.6cqw}
+  .kcard .v{font-size:3.7cqw}
+  .kcap{display:none}
+}
+@media (prefers-reduced-motion:reduce){.wx-pcard,.wx-pcard .out::after{transition:none}.wx-pcard .anim,.wx-pcard canvas{display:none}}
+
+/* Team */
+.wx-team{padding-block:56px 64px}
+/* Team rows: three belts of photos drifting at their own speeds; black and white until pointed at or tapped */
+.wx-strip{--h:240px;display:grid;gap:12px}
+.wx-strip .row{overflow:hidden;border-radius:12px;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.wx-strip .belt{display:flex;width:max-content;will-change:transform}
+.wx-strip .turn{list-style:none;margin:0;padding:0;display:flex}
+.wx-strip .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+.wx-strip .row{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.wx-strip .row.drag{cursor:grabbing}
+.wx-strip .row{position:relative;min-height:var(--h);overscroll-behavior-x:none}
+.wx-strip .row:focus-visible::after{content:"";position:absolute;inset:0;border:2px solid var(--amber);border-radius:12px;pointer-events:none}
+.wx-strip li{flex:none;height:var(--h);margin-right:12px;border-radius:12px;overflow:hidden;background:#0b1a2e;position:relative}
+.wx-strip img{display:block;height:100%;width:auto;filter:grayscale(1) contrast(1.05);transition:filter .45s ease}
+.wx-strip li.on img{filter:none}
+.wx-strip .ttl{opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
+.wx-strip li.on .ttl{opacity:1;transform:none}
+@media (hover:hover){.wx-strip li:hover img{filter:none}.wx-strip li:hover .ttl{opacity:1;transform:none}}
+.wx-strip figure{margin:0;height:100%}
+.wx-strip .face{width:var(--h)}
+.wx-strip .face img,.wx-strip .shot img{width:100%;height:100%;object-fit:cover}
+.wx-strip .face::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 3px var(--coral);pointer-events:none}
+.wx-strip figcaption{position:absolute;inset:auto 0 0;padding:24px 12px 10px;font:600 15px "Josefin Sans",sans-serif;color:#fff;background:linear-gradient(transparent,rgba(5,18,35,.85))}
+.wx-strip .pause{all:unset;cursor:pointer;min-height:32px;padding:0 15px;box-sizing:border-box;display:inline-flex;align-items:center;font:600 13px "Josefin Sans",sans-serif;letter-spacing:.05em;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+.wx-strip .pause:hover{border-color:#fff}
+.wx-strip .pause:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media (max-width:760px){.wx-strip{--h:168px;gap:8px}.wx-strip li{margin-right:8px}.wx-strip figcaption{font-size:13px;padding:18px 9px 7px}}
+@media (prefers-reduced-motion:reduce){.wx-strip .ttl{transition:none;transform:none}.wx-strip .pause{display:none}.wx-strip img{transition:none}}
+@media (max-width:760px){
+  .wx-pgrid{grid-template-columns:minmax(0,1fr);row-gap:20px}
+}
+
+
+/* Contact: the call first (it opens cal.com in a dialog), a short note second */
+.wx-audit{padding-block:56px 64px;border-top:1px solid rgba(255,255,255,.08)}
+.wx-contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.wx-contact .lead{font-size:18px;line-height:1.6;color:#dfe6ee;max-width:34ch;margin:0 0 28px}
+.wx-cal{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;background:var(--amber);color:var(--navy);font:600 17px "Josefin Sans",sans-serif;letter-spacing:.04em;padding:15px 30px 12px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+.wx-cal:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.wx-cal:focus-visible,.wx-contact a:focus-visible,.wx-form :focus-visible,.wx-cal-dlg :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wx-contact .alt{margin:18px 0 0;font-size:14px;color:#8796ab}
+.wx-contact .alt a{color:#dfe6ee;display:inline-block;padding-block:4px}
+.wx-form{border:1px solid rgba(255,255,255,.12);background:#0b1a2e;border-radius:14px;padding:26px 28px 24px;display:grid;gap:14px;font-size:13px;color:#c3cedb}
+.wx-form h3{font:600 22px "Josefin Sans",sans-serif;color:#fff;margin:0 0 4px}
+.wx-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wx-form label,.wx-form legend{display:grid;gap:5px;color:#dfe6ee}
+.wx-form .opt{color:#8796ab}
+.wx-form input:not([type=radio]),.wx-form textarea{font:15px "Lato",sans-serif;background:#fff;border:2px solid transparent;width:100%;border-radius:8px;padding:9px 12px;color:#212121}
+.wx-form [aria-invalid]{border-color:var(--coral)}
+.wx-form textarea{resize:vertical;min-height:96px}
+.wx-form fieldset{border:0;padding:0;margin:0}
+.wx-form legend{display:block;margin-bottom:8px;padding:0}
+.wx-form .chips{display:flex;flex-wrap:wrap;gap:8px}
+.wx-form .chip{display:inline-flex;align-items:center;cursor:pointer;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:13px;color:#dfe6ee}
+.wx-form .chip input{position:absolute;opacity:0;width:1px;height:1px}
+.wx-form .chip:has(input:checked){background:var(--amber);border-color:var(--amber);color:var(--navy);font-weight:700}
+.wx-form .chip:has(input:focus-visible){outline:2px solid var(--amber);outline-offset:2px}
+.wx-form button{justify-self:start;background:transparent;color:#fff;border:1.5px solid var(--amber);border-radius:999px;font:600 15px "Josefin Sans",sans-serif;padding:10px 32px 8px;cursor:pointer}
+.wx-form button:hover{background:var(--amber);color:var(--navy)}
+.wx-form .note{font-size:12.5px;color:#8796ab;margin:0}
+.wx-cal-dlg{width:min(980px,94vw);height:min(760px,90vh);padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff}
+.wx-cal-dlg[open]{display:flex;flex-direction:column}
+.wx-cal-dlg::backdrop{background:rgba(5,18,35,.72)}
+.wx-cal-dlg .bar{display:flex;align-items:center;gap:16px;padding:10px 12px 10px 20px;border-bottom:1px solid #e6e8ec;font:600 15px "Josefin Sans",sans-serif;color:var(--navy)}
+.wx-cal-dlg .bar span{margin-right:auto}
+.wx-cal-dlg .bar a{font:400 13px "Lato",sans-serif;color:#2a6fd6}
+.wx-cal-dlg .bar button{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;font-size:26px;line-height:1;border-radius:8px;color:var(--navy)}
+.wx-cal-dlg .bar button:hover{background:#f0f2f5}
+.wx-cal-dlg iframe{flex:1;border:0;width:100%}
+@media (prefers-reduced-motion:reduce){.wx-cal{transition:none}.wx-cal:hover{transform:none}}
+@media (max-width:760px){
+  .wx-contact{grid-template-columns:minmax(0,1fr);gap:32px}
+  .wx-form{padding:20px 18px 22px}
+  .wx-form .two{grid-template-columns:minmax(0,1fr)}
+  .wx-cal-dlg{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0}
+}
+
+.wx-foot{padding-block:20px 40px;font-size:12px}
+.wx-foot .wx-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.wx-foot a{color:#8fbcff;display:inline-flex;align-items:center;min-height:32px}
+.wx-foot .code{margin-left:auto}
+.wx-foot a[aria-label]{font:700 15px "Lato",sans-serif;background:#0a66c2;color:#fff;text-decoration:none;justify-content:center;min-width:32px;border-radius:4px}
+.wx-hero h1 em,.wx-talk{white-space:nowrap}
+
+
+/* Hero, 23 Nov 2026: motto on the left, animation on the right, one row from 960 px.
+   The animation column stays under 768 px wide, so v15 draws its vertical (phone) layout there.
+   Below 960 px the motto sits above the animation. The site's global section padding is reset
+   (it pushed the header 80 px down). The hero stays solid #051223 so the label halos match. */
+.wx .wx-hero{padding:0 0 32px}
+.wx-hero-text{text-align:center;padding-block:44px 8px}
+@media (min-width:768px){.wx-hero-text{padding-block:64px 16px}}
+@media (min-width:960px){
+  .wx-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,min(58%,700px));column-gap:32px;align-items:center}
+  .wx-hero-grid>*{grid-area:auto}
+  .wx-hero-text{text-align:left;max-width:none;pointer-events:auto;padding-block:40px}
+  .wx-hero h1{font-size:clamp(34px,3.4vw,48px)}
+  .wx-graph{margin-inline:0;margin-top:24px}
+  .wx-graph canvas{height:570px}
+  /* the animation's own compact stage buttons switch on by screen width; repeat them for this narrow column */
+  .wx-graph .eip-stages{padding:12px 12px 2px;display:grid;grid-template-columns:repeat(3,1fr) 44px;gap:6px}
+  .wx-graph .eip-stages button{flex-direction:column;align-items:flex-start;gap:4px;padding:7px 8px;border-radius:10px;font-size:11.5px;min-width:0}
+  .wx-graph .eip-stages button i{width:20px;height:20px;font-size:10.5px}
+  .wx-graph .eip-stages button small{display:none}
+  .wx-graph .eip-stages .eip-pause{width:44px;min-height:44px;height:100%;border-radius:10px;align-items:center}
+}
+
+/* Only the omnichannel stage shows (stage 3, built from the first frame): no stage picker, no pause button.
+   Visitors who ask for reduced motion still get a still frame from the script. */
+.wx-graph .eip-stages{display:none!important}
+
+
+/* Under the diagram, inside the canvas: the events counter (baseline 486 px) and the status line (524 px), drawn by eip.js headBelow.
+   The diagram's lowest labels end near 450 px. The caption and the tooltips sit to the right of the counter; the counter
+   and its sparkline end about 240 px from the left. The script sets left/top inline on the tooltip; these rules win.
+   A clicked panel joins the page flow under the canvas, closed with × or Escape. */
+.wx-graph{position:relative}
+.wx-graph canvas{height:548px!important}
+.wx-graph .eip-tip,.wx-graph .eip-tip.band{top:calc(var(--eip-head-y,486px) - 32px)!important;left:auto!important;right:0!important;width:max(150px,min(300px,calc(100% - 248px)));max-width:none;z-index:6;padding:6px 9px 7px;font-size:11.5px}
+.wx-graph .eip-tip.on{animation:none}
+.wx-graph .eip-tip .h b{font-size:13px}
+.wx-graph .eip-tip p{font-size:11.5px;line-height:1.38;margin:3px 0 2px}
+.wx-graph .eip-tip .v{font-size:10px}
+.wx-graph .eip-tip .cta{font-size:11px;margin-top:3px}
+.wx-graph .eip-tip .tech{display:flex;gap:7px;align-items:center;margin-top:5px}
+.wx-graph .eip-tip .tech img{width:16px;height:16px;display:block}
+/* Click panels and the bubble float over the lower left of the animation, bottom edge on the canvas bottom, so the page below never moves.
+   They cover the counter and the PostgreSQL corner while open; × or Escape closes them. */
+.wx-graph .eip-panel,.wx-graph .eip-bubble{position:absolute!important;left:0!important;top:auto!important;bottom:0;right:auto;z-index:7}
+.wx-graph .eip-panel{width:min(360px,100%);max-width:none;max-height:min(340px,100%);font-size:12px}
+.wx-graph .eip-bubble{max-width:min(320px,100%)}
+.wx-note{position:absolute;top:calc(var(--eip-head-y,486px) - 22px);right:16px;max-width:max(120px,min(300px,calc(100% - 256px)));margin:0;text-align:right;text-wrap:balance;font:400 11px/1.45 "JetBrains Mono",ui-monospace,monospace;color:#a7b3c2}
+@media (max-width:599px){.wx-note{top:calc(var(--eip-head-y,494px) - 38px);font-size:10px;line-height:1.4}}
+/* Desktop: the motto starts level with the top of the diagram, not centred on it. */
+@media (min-width:960px){.wx-hero-grid{align-items:start}.wx-hero-text{align-self:start;padding-block:72px 0}}
+/* Room under the canvas, so an open tooltip never runs into the white section. */
+.wx .wx-hero{padding-bottom:64px}
+@media (min-width:960px){.wx .wx-hero{padding-bottom:40px}}
+/* Phones: a wider tooltip is shorter. It starts after "events/s" and covers only the sparkline. */
+@media (max-width:599px){.wx-graph .eip-tip,.wx-graph .eip-tip.band{width:calc(100% - 158px)}}
+
+/* Tablets, 700 to 959 px: the motto takes two rows across the full width, and the animation uses its wide layout,
+   480 px tall, with the counter and the status line under the diagram (eip.js headBelow). */
+@media (min-width:700px) and (max-width:959px){
+  .wx-hero h1 br.r{display:none}
+  .wx-hero h1{font-size:clamp(28px,4vw,38px)}
+}
+@media (min-width:768px) and (max-width:959px){.wx-graph canvas{height:440px!important}
+  /* The canvas keeps about 40 px of empty space under the status line. The figure overlaps the hero's bottom edge by 16 px to hide part of it.
+     Tooltips open higher, under the Graph label, and panels sit on the hero's bottom edge, so neither reaches the white section. */
+  .wx .wx-hero{padding-bottom:0}
+  .wx-graph{margin-bottom:-16px}
+  .wx-graph .eip-tip,.wx-graph .eip-tip.band{top:calc(var(--eip-head-y,330px) - 66px)!important}
+  .wx-graph .eip-panel,.wx-graph .eip-bubble{bottom:16px}
+  .wx-services{position:relative}
+}
+/* Desktop, 960 px and up: little space under the status line (baseline 532 px, canvas 548 px). Tooltips grow upward from the hero's
+   bottom edge, so a tall one never reaches the white section; the tallest (Ingest) can cover the lower part of the Graph label. */
+@media (min-width:960px){
+  .wx .wx-hero{padding-bottom:12px}
+  .wx-graph .eip-tip,.wx-graph .eip-tip.band{top:auto!important;bottom:-12px}
+}
+/* Every width: no padding under the animation. The canvas ends about 16 px under the status line.
+   Tooltips, panels and the bubble grow upward from that bottom edge, so none reaches the white section;
+   a tall one covers the lower part of the diagram while it is open. These rules come last and replace the earlier per-width ones. */
+.wx .wx-hero{padding-bottom:0}
+.wx-services{position:relative}
+.wx-graph .eip-tip,.wx-graph .eip-tip.band{top:auto!important;bottom:0}
+.wx-graph .eip-panel,.wx-graph .eip-bubble{bottom:0}
+/* Tablets: the wide layout leaves about 40 px under the status line; the figure overlaps the edge by 24 px to remove most of it. */
+@media (min-width:768px) and (max-width:959px){
+  .wx-graph{margin-bottom:-24px}
+  .wx-graph .eip-tip,.wx-graph .eip-tip.band,.wx-graph .eip-panel,.wx-graph .eip-bubble{bottom:24px}
+}
+
+/* carousel pause buttons: level with the section title on the right, then held in the top right corner of the
+   screen while the section scrolls past. The two margins cancel out, so the button takes no room of its own. */
+.wx-tech,.wx-team{--lift:calc(clamp(28px,3vw,36px) * 1.2 + 33px)}
+.wx-stick{position:sticky;top:16px;z-index:6;display:flex!important;align-items:center;width:max-content;min-height:32px;box-sizing:border-box;margin:calc(-1 * var(--lift)) 0 calc(var(--lift) - 32px) auto!important;background:rgba(11,26,46,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.wx-strip .wx-stick{position:sticky;top:16px;z-index:6;margin-bottom:calc(var(--lift) - 44px)!important}
+@media (max-width:760px){.wx-strip .wx-stick{margin-bottom:calc(var(--lift) - 40px)!important}}
+
+/* Insights: one row of article cards that scrolls sideways, with arrow buttons level with the title */
+.wx-insights{background:#f4f6f9;padding-block:56px 64px;border-top:1px solid #e6e8ec}
+.wx-ins-nav{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin:calc(-1 * clamp(28px,3vw,36px) * 1.2 - 44px) 0 calc(clamp(28px,3vw,36px) * 1.2 + 4px)}
+.wx-ins-nav .all{font:600 14px "Josefin Sans",sans-serif;letter-spacing:.05em;color:var(--slate);margin-right:8px;padding:8px 2px}
+.wx-ins-nav button{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid #c9d0d9;color:var(--slate);font-size:18px;background:#fff;transition:border-color .2s,opacity .2s}
+.wx-ins-nav button:hover:not(:disabled){border-color:var(--slate)}
+.wx-ins-nav button:disabled{opacity:.35;cursor:default}
+.wx-ins-nav :focus-visible,.wx-ins-row:focus-visible,.wx-ins-row a:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.wx-ins-row{list-style:none;margin:0 -8px;padding:8px 8px 18px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:8px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c3cad4 transparent}
+.wx-ins-row li{flex:0 0 min(340px,82vw);scroll-snap-align:start;display:flex}
+.wx-ins-row .card{flex:1;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #e3e7ec;border-top:4px solid var(--coral);border-radius:12px;padding:24px;color:inherit;text-decoration:none;transition:box-shadow .2s,transform .2s}
+.wx-ins-row li:nth-child(3n+2) .card{border-top-color:var(--amber)}.wx-ins-row li:nth-child(3n) .card{border-top-color:#4c9be8}
+.wx-ins-row a.card:hover{box-shadow:0 10px 28px rgba(5,18,35,.12);transform:translateY(-2px)}
+.wx-ins-row .big{font:700 26px/1 "Josefin Sans",sans-serif;color:var(--slate)}
+.wx-ins-row .tag{font:600 12px "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.wx-ins-row h3{font:600 19px/1.3 "Josefin Sans",sans-serif;color:var(--slate);margin:0}
+.wx-ins-row p{margin:0;font-size:15px;line-height:1.55;color:#3c4858;font-weight:400}
+.wx-ins-row .meta{margin-top:auto;padding-top:10px;border-top:1px solid #e6e8ec;font-size:13px;color:#5d6878;font-weight:400}
+@media (prefers-reduced-motion:reduce){.wx-ins-row .card{transition:none}.wx-ins-row a.card:hover{transform:none}}
+@media (max-width:760px){.wx-ins-nav .all{display:none}}
+.wx-form .privacy{margin:0;font-size:12.5px;color:#8796ab;font-weight:400}
+.wx-form .privacy a{color:inherit}
