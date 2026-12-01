@@ -1,5 +1,5 @@
 'use client';
-// /classic/ header links. Wide screens show them in a row. Below 900px a Menu button opens them as a panel
+// Homepage header links. Wide screens show them in a row. Below 900px a Menu button opens them as a panel
 // under the header; a link, Escape or a tap outside closes it, and focus goes back to the button.
 import { useEffect, useRef, useState } from 'react';
 

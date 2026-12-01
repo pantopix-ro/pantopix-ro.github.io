@@ -1,5 +1,5 @@
 'use client';
-// Insights on /classic/: the articles from /insights/ in one row that scrolls sideways. It scrolls with a trackpad
+// Insights on the homepage: the articles from /insights/ in one row that scrolls sideways. It scrolls with a trackpad
 // swipe, a finger or the arrow buttons; with the keyboard, focus the row and use the arrow keys. The buttons grey out at either end. Drafts show as
 // "Coming soon" and do not link, the same as on the Insights page.
 import { useEffect, useRef, useState } from 'react';

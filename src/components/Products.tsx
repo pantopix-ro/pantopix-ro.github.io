@@ -142,6 +142,7 @@ export default function Products() {
     const el = box.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const offs: (() => void)[] = [];
+    const stops = new Map<Element, () => void>();
     el.querySelectorAll<HTMLAnchorElement>('.wx-pcard').forEach((card) => {
       const p = PRODUCTS.find((x) => x.id === card.dataset.p)!;
       const media = card.querySelector<HTMLElement>('.media')!;
@@ -156,6 +157,7 @@ export default function Products() {
       let last = 'mouse';
       const on = () => { if (card.classList.contains('play')) return; card.classList.add('play'); player.start(); };
       const off = () => { if (!card.classList.contains('play')) return; card.classList.remove('play'); player.stop(); };
+      stops.set(card, off);
       const down = (e: PointerEvent) => { last = e.pointerType; };
       const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') on(); };
       const leave = (e: PointerEvent) => { if (e.pointerType === 'mouse') off(); };
@@ -166,8 +168,9 @@ export default function Products() {
       offs.push(() => { player.stop(); card.removeEventListener('pointerdown', down); card.removeEventListener('pointerenter', enter); card.removeEventListener('pointerleave', leave);
         card.removeEventListener('focus', on); card.removeEventListener('blur', off); card.removeEventListener('click', click); });
     });
-    // a touch card that is playing stops when another part of the page is tapped
-    const away = (e: PointerEvent) => el.querySelectorAll('.wx-pcard.play').forEach((c) => { if (e.pointerType !== 'mouse' && !c.contains(e.target as Node)) (c as HTMLElement).blur(); });
+    // a touch card that is playing stops when another part of the page is tapped. It stops directly: iOS Safari
+    // never focuses a tapped link, so waiting for its blur would leave the card playing.
+    const away = (e: PointerEvent) => el.querySelectorAll('.wx-pcard.play').forEach((c) => { if (e.pointerType !== 'mouse' && !c.contains(e.target as Node)) { stops.get(c)?.(); (c as HTMLElement).blur(); } });
     document.addEventListener('pointerdown', away);
     return () => { offs.forEach((f) => f()); document.removeEventListener('pointerdown', away); };
   }, []);
