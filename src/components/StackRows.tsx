@@ -125,7 +125,7 @@ export default function StackRows({ groups }: { groups: Group[] }) {
 
   return (
     <>
-      <button type="button" className="wx-pause wx-stick" aria-pressed={paused} onClick={toggle}>{paused ? '▶ Play the logo rows' : '❚❚ Pause the logo rows'}</button>
+      <button type="button" className="wx-pause wx-stick" aria-pressed={paused} onClick={toggle}>{paused ? '▶ Play' : '❚❚ Pause'}<span className="more"> the logo rows</span></button>
       <div className={'wx-rows' + (paused ? ' static' : '')} ref={box}>
         {groups.map((g) => {
           const m = MOTION[g.id] ?? { spot: 0.5 };

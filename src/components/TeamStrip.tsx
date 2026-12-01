@@ -9,7 +9,8 @@
 // On touch, a tap does the same and a second tap lets the row go. Any row can be dragged sideways with a mouse or
 // a finger; it keeps a little of the throw, then drifts on. A focused row moves with the arrow keys, and a
 // trackpad swipe moves the row under it. The Pause button stops the drift (WCAG 2.2.2). With reduced motion the
-// rows only move when the visitor moves them.
+// rows only move when the visitor moves them. Screens without hover light the photo at each row's centre instead,
+// checked a few times a second, so the colours and captions show without a tap.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 type Photo = { src: string; w: number; h: number; title: string };
 type Person = { name: string; src: string };
@@ -93,8 +94,24 @@ export default function TeamStrip({ people, photos }: { people: Person[]; photos
       if (seen) { setNear(true); if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
     }, { rootMargin: '200px 0px' });
     io.observe(el);
+    const touch = matchMedia('(hover: none)');
+    let lastLit = 0;
+    // marks the photo nearest each row's centre with data-lit (React never touches that attribute)
+    const light = () => {
+      el.querySelectorAll<HTMLElement>(':scope > .row').forEach((row) => {
+        const b = row.getBoundingClientRect(), mid = b.left + b.width / 2;
+        let best: HTMLElement | null = null, d = Infinity;
+        row.querySelectorAll<HTMLElement>('li').forEach((li) => {
+          const r = li.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - mid);
+          if (dd < d) { d = dd; best = li; }
+        });
+        row.querySelectorAll('li[data-lit]').forEach((li) => { if (li !== best) li.removeAttribute('data-lit'); });
+        (best as HTMLElement | null)?.setAttribute('data-lit', '');
+      });
+    };
     function tick(t: number) {
       raf = 0; if (!seen) return;
+      if (touch.matches && t - lastLit > 200) { lastLit = t; light(); }
       const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
       st.current.forEach((s, r) => {
         if (!s.drag) {
@@ -189,7 +206,7 @@ export default function TeamStrip({ people, photos }: { people: Person[]; photos
     <div className={'wx-strip' + (paused ? ' paused' : '')} ref={box} role="group" aria-label="Photos of the team">
       {/* level with the section title, and it stays in the top right corner while the section scrolls past */}
       <button type="button" className="pause wx-stick" aria-pressed={paused} onClick={() => setPaused(!paused)}>
-        {paused ? '▶ Play the photos' : '❚❚ Pause the photos'}
+        {paused ? '▶ Play' : '❚❚ Pause'}<span className="more"> the photos</span>
       </button>
       {/* the moving rows repeat and reshuffle, so screen readers get this list once instead */}
       <ul className="sr">
@@ -197,7 +214,7 @@ export default function TeamStrip({ people, photos }: { people: Person[]; photos
         {people.map((p) => <li key={p.src}>Portrait of {p.name}</li>)}
       </ul>
       {(turns ?? Array.from({ length: ROWS }, () => [] as Turn[])).map((row, r) => (
-        <div className={'row' + (tap?.r === r ? ' hold' : '') + (dragging === r ? ' drag' : '')} key={r} tabIndex={0} aria-label={'Photo row ' + (r + 1) + '. Drag it, or use the arrow keys.'}
+        <div className={'row' + (tap?.r === r ? ' hold' : '') + (dragging === r ? ' drag' : '')} key={r} tabIndex={0} role="group" aria-label={'Photo row ' + (r + 1) + '. Drag it, or use the arrow keys.'}
           onPointerDown={(e) => down(e, r)} onPointerMove={(e) => move(e, r)} onPointerUp={(e) => up(e, r, false)} onPointerCancel={(e) => up(e, r, true)}
           onPointerEnter={(e) => { if (e.pointerType === 'mouse') { st.current[r].hover = true; st.current[r].since = e.timeStamp; } }}
           onPointerLeave={(e) => { if (e.pointerType === 'mouse') st.current[r].hover = false; }}
