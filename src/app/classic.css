@@ -161,7 +161,8 @@
   .wx-metro{margin-top:36px}
   /* on a phone the map runs top to bottom and fills its whole box */
   .wx-metro{height:auto;margin-bottom:0;padding-top:0}
-  .wx-metro canvas{position:static;height:700px}
+  /* the map runs top to bottom here: 580px fits its nine rows and the station card */
+  .wx-metro canvas{position:static;height:580px}
   .wx-rows .row{grid-template-columns:minmax(0,1fr)}
   .wx-rows header{border-right:0;border-bottom:1px solid var(--line);padding:10px 14px;justify-items:start;text-align:left}
 }
