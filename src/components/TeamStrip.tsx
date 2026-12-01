@@ -1,11 +1,11 @@
 'use client';
 // Team rows on the homepage: group photos in three rows, with the staff portraits dealt in among them. On every page
 // load the portraits are dealt again: shuffled, split over the rows (3, 2 and 2 for seven people), and put at random
-// places between the photos. Each person sits in one row only, so nobody shows twice at once. Each row then loops
-// the same turn: the belt holds just enough copies of it to cover the row (two, as a turn is wider than any row),
-// and its offset wraps by one turn's width every frame, so a drift or a drag either way never runs out. Nothing
-// re-renders while the rows run. Cards outside the row are hidden, so the browser paints only what shows; iOS
-// Safari leaves oversized moving layers blank. The deal needs Math.random, so the rows draw in the browser only;
+// places between the photos. Each person sits in one row only, so nobody shows twice at once. Each row holds one
+// turn, wider than the row, and drifts towards one end; there it slows, turns and drifts back, so it never jumps.
+// Rows next to each other start at opposite ends. A drag, a throw or a swipe stops at the ends. Nothing re-renders
+// while the rows run. Cards outside the row are hidden, so the browser paints only what shows; iOS Safari leaves
+// oversized moving layers blank. The deal needs Math.random, so the rows draw in the browser only;
 // the server sends the empty rows at their full height, and screen readers get the photo list either way.
 // Photos show in black and white. With a mouse, pointing at a row stops it and colours the photo under the pointer.
 // On touch, a tap does the same and a second tap lets the row go. Any row can be dragged sideways with a mouse or
@@ -27,8 +27,9 @@ const DIR = [1, -1, 1];
 const MOVED = 6; // px of travel before a press counts as a drag, not a tap
 const MIN_W = 1600; // a turn is at least this wide (at 240px cards), so it always covers the 1240px row
 const EDGE = 40; // px beyond the row where cards still paint, so none pops in at the edge
+const TURN = 1.5; // how fast a row turns at an end: it slows and comes back over about a second
 
-type Row = { x: number; v: number; hover: boolean; since: number; drag: null | { id: number; x0: number; px: number; lx: number; lt: number; moved: boolean; k?: string } };
+type Row = { x: number; v: number; dir: number; k: number; hover: boolean; since: number; drag: null | { id: number; x0: number; px: number; lx: number; lt: number; moved: boolean; k?: string } };
 
 function shuffle<T>(a: T[]) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
@@ -53,14 +54,14 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
     });
   };
   const [rows, setRows] = useState<Card[][] | null>(null);
-  const [copies, setCopies] = useState(2);
   useEffect(() => { build(); setRows(rowCards.current); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const box = useRef<HTMLDivElement>(null);
   const belts = useRef<(HTMLDivElement | null)[]>([]);
-  const st = useRef<Row[]>(Array.from({ length: ROWS }, () => ({ x: 0, v: 0, hover: false, since: 0, drag: null })));
-  // per row, read from the layout once and again on resize: turn width, row width, and each card's place and size
-  const geo = useRef<{ W: number; rw: number; cards: { el: HTMLElement; l: number; w: number; shown: boolean }[]; lit: HTMLElement | null }[]>([]);
+  const st = useRef<Row[]>(Array.from({ length: ROWS }, (_, r) => ({ x: 0, v: 0, dir: DIR[r], k: DIR[r], hover: false, since: 0, drag: null })));
+  // per row, read from the layout once and again on resize: the lowest offset (the turn's right end at the row's
+  // right edge), the row width, and each card's place and size
+  const geo = useRef<{ min: number; rw: number; cards: { el: HTMLElement; l: number; w: number; shown: boolean }[]; lit: HTMLElement | null }[]>([]);
   const [near, setNear] = useState(false); // set once the photos may load: see "Loading" above
   const [paused, setPaused] = useState(false);
   const [tap, setTap] = useState<{ r: number; k: string } | null>(null);
@@ -68,12 +69,11 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
   const live = useRef({ paused, tap });
   live.current = { paused, tap };
 
+  const placed = useRef(false);
   const measure = () => {
-    let need = 2;
     geo.current = belts.current.slice(0, ROWS).map((b) => {
       const first = b?.children[0] as HTMLElement | undefined, rw = b?.parentElement?.clientWidth || 0;
       const W = first?.offsetWidth || 0;
-      if (W) need = Math.max(need, Math.ceil(rw / W) + 1);
       b?.querySelectorAll('li[data-lit]').forEach((li) => li.removeAttribute('data-lit'));
       // place within the belt, from the boxes (offsetLeft counts from whatever ancestor is positioned)
       const bx = b?.getBoundingClientRect().left ?? 0;
@@ -81,16 +81,23 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
         const r = el.getBoundingClientRect();
         return { el, l: r.left - bx, w: r.width, shown: el.style.visibility !== 'hidden' };
       });
-      return { W, rw, cards, lit: null };
+      return { min: Math.min(0, rw - W), rw, cards, lit: null };
     });
-    if (need !== copies) setCopies(need);
+    // the first time, a row that drifts right starts at its right end
+    if (!placed.current && geo.current.every((g) => g.rw)) {
+      placed.current = true;
+      st.current.forEach((s, r) => { s.x = s.dir < 0 ? geo.current[r].min : 0; });
+    }
   };
-  // keeps the offset within one turn, hides the cards outside the row and, on touch screens, lights the centre card
+  // keeps the offset between the row's ends, hides the cards outside the row and, on touch screens, lights the
+  // centre card
   const paint = (r: number, touch = false) => {
     const s = st.current[r], g = geo.current[r], b = belts.current[r];
-    if (!b || !g || !g.W) return;
-    const wrapped = s.x % g.W - (s.x % g.W > 0 ? g.W : 0);
-    if (wrapped !== s.x) { if (s.drag) s.drag.px += wrapped - s.x; s.x = wrapped; }
+    if (!b || !g || !g.rw) return;
+    if (s.x > 0 || s.x < g.min) { // at an end: stop a throw and drift back from it
+      s.x = Math.max(g.min, Math.min(0, s.x)); s.v = 0;
+      s.dir = s.x === 0 ? 1 : -1;
+    }
     b.style.transform = `translate3d(${s.x}px,0,0)`;
     let best: HTMLElement | null = null, d = Infinity;
     for (const c of g.cards) {
@@ -101,17 +108,17 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
     if (touch && best !== g.lit) { g.lit?.removeAttribute('data-lit'); best?.setAttribute('data-lit', ''); g.lit = best; }
   };
 
-  // measure once the rows are drawn (and again when the copies change), and on every resize
+  // measure once the rows are drawn, and on every resize
   useLayoutEffect(() => {
     if (!rows) return;
     measure();
     for (let r = 0; r < ROWS; r++) paint(r);
-  }, [rows, copies]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rows]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!rows || !box.current) return;
     const ro = new ResizeObserver(() => { measure(); for (let r = 0; r < ROWS; r++) paint(r); });
     ro.observe(box.current); return () => ro.disconnect();
-  }, [rows, copies]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rows]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const el = box.current; if (!el) return;
@@ -139,7 +146,14 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
           else {
             s.v = 0;
             const held = s.hover || live.current.paused || live.current.tap?.r === r || reduce.matches;
-            if (!held) s.x -= DIR[r] * SPEED[r] * dt;
+            const g = geo.current[r];
+            if (!held && g?.rw) {
+              // turn early enough to slow down before the end: about the distance the row covers while braking
+              const left = s.dir > 0 ? s.x - g.min : -s.x;
+              if (left < SPEED[r] / TURN && Math.sign(s.k) === s.dir) s.dir = -s.dir;
+              s.k += (s.dir - s.k) * Math.min(1, dt * TURN * 2);
+              s.x -= s.k * SPEED[r] * dt;
+            }
           }
         }
         paint(r, touch.matches);
@@ -231,7 +245,7 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
           onPointerLeave={(e) => { if (e.pointerType === 'mouse') st.current[r].hover = false; }}
           onKeyDown={(e) => key(e, r)}>
           <div className="belt" aria-hidden="true" ref={(n) => { belts.current[r] = n; }}>
-            {Array.from({ length: cards.length ? copies : 0 }, (_, k) => <ul className="turn" key={k}>{cards.map((c, i) => card(c, r, k + '-' + i))}</ul>)}
+            {cards.length > 0 && <ul className="turn">{cards.map((c, i) => card(c, r, '0-' + i))}</ul>}
           </div>
         </div>
       ))}
