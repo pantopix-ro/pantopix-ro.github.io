@@ -42,9 +42,10 @@
     // Geometry. Columns run along the journey, lanes across it. Lines keep their own lane between
     // stations and squeeze together at an interchange. The same map runs left to right on desktop
     // and top to bottom on a phone.
+    // top to bottom in a narrow box, or in a tall box up to 740px wide (the page's phone layout runs to 760px)
     function layout(){
-      var w=S.w,h=S.h,V=w<560,a0,a1,c,G,TB=V?6:7;S.V=V;
-      if(V){G=Math.min(NL>4?27:34,(w*.5-30)/Math.max(1,NL-1));a0=opts.quiet?96:176;a1=h-112;c=22+HL*G;}
+      var w=S.w,h=S.h,V=w<560||(w<740&&h>500),a0,a1,c,G,TB=V?6:7;S.V=V;
+      if(V){G=Math.min(NL>4?27:34,(w*.5-30)/Math.max(1,NL-1));a0=opts.quiet?40:176;a1=h-(opts.quiet?60:112);c=22+HL*G;}
       else{G=opts.roomBelow?62:clamp((h-250)/Math.max(1,NL-1),34,NL>4?54:62);a0=84;a1=w-112;c=opts.roomBelow?86+HL*G:Math.max(150+HL*G,Math.min(h*.5,h-120-HL*G));}
       var sp=(a1-a0)/(NC-1);
       function P(col,v){return V?{x:c+v,y:a0+col*sp}:{x:a0+col*sp,y:c+v};}
@@ -353,7 +354,8 @@
       // ghost station and terminus
       cx.globalAlpha=.55+.45*eG;cx.setLineDash([2,3]);cx.strokeStyle=C.muted;cx.lineWidth=1.6;cx.beginPath();cx.arc(g.ghost.x,g.ghost.y,6,0,6.3);cx.stroke();cx.setLineDash([]);
       cx.fillStyle=C.muted;cx.font='italic 400 10.5px '+BODY;cx.textAlign='left';
-      cx.fillText('Rewrite?',g.ghost.x+10,g.ghost.y+4);
+      if(V){cx.setLineDash([1,3]);cx.lineWidth=1;cx.beginPath();cx.moveTo(g.ghost.x+9,g.ghost.y);cx.lineTo(g.lx-5,g.ghost.y);cx.stroke();cx.setLineDash([]);}
+      cx.fillText('Rewrite?',V?g.lx:g.ghost.x+10,g.ghost.y+4);
       cx.globalAlpha=.3+.6*eT;cx.strokeStyle=C.coral;cx.lineWidth=1.6;cx.beginPath();cx.arc(g.term.x,g.term.y,5,0,6.3);cx.stroke();cx.globalAlpha=1;
 
       // idle trains: one per line, slow, looping
