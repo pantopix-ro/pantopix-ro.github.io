@@ -63,9 +63,9 @@ export default defineConfig({
         ui: { allowedActions: { create: false, delete: false } },
         fields: [
           block('hero', 'Hero', [str('parent', 'Parent badge'), str('title', 'Title'), str('titleAccent', 'Title, coral part'), text('lede', 'Lede'), text('canvasLabel', 'Animation description for screen readers'), list('facts', 'Facts', [str('value'), str('label')])]),
-          block('offers', 'Offers', [str('eyebrow'), str('title'), text('intro'), list('items', 'Offers', [str('id', 'Metro line id', { options: ['new', 'existing', 'team'] }), str('name'), text('situation'), text('text'), text('get', 'You get'), str('who', 'For')])]),
+          block('offers', 'Offers', [str('eyebrow'), str('title'), text('intro'), list('items', 'Offers', [str('id', 'Metro line id', { options: ['new', 'existing', 'team'] }), str('name'), text('situation'), str('short', 'Short line on the /classic/ card'), text('text'), text('get', 'You get'), str('who', 'For'), str('uses', 'Capabilities it uses', { list: true, options: ['web', 'backend', 'cloud', 'ai'] })])]),
           block('addons', 'Add-ons', [str('title'), list('items', 'Add-ons', [str('name'), text('text')])]),
-          block('expertise', 'What we build with', [str('eyebrow'), str('title'), text('intro'), list('groups', 'Groups', [str('name'), str('items', 'Technologies')])]),
+          block('expertise', 'What we build with', [str('eyebrow'), str('title'), text('intro'), list('groups', 'Groups', [str('id', 'Id', { options: ['web', 'backend', 'cloud', 'ai'] }), str('name'), str('items', 'Technologies'), text('proof', 'Proof line'), str('logos', 'Logos in the stack row (names from stackIcons.ts)', { list: true })]), block('industries', 'Industries with proof', [str('title'), list('items', 'Industries', [str('name'), str('proof')])])]),
           block('proof', 'Proof: own product', [str('eyebrow'), str('title'), block('product', 'Product', [str('name'), text('text'), str('url'), str('linkLabel'), list('numbers', 'Numbers', [str('value'), str('label')]), str('source')])]),
           block('cases', 'Case studies', [str('eyebrow'), str('title'), list('items', 'Cases', [str('metric'), str('unit'), str('title'), str('built'), str('result'), str('stack'), str('by')])]),
           block('route', 'Route (metro map)', [str('eyebrow'), str('title'), text('intro')]),

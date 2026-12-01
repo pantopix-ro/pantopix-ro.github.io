@@ -264,8 +264,8 @@ nav.main a[aria-current=page]{border-bottom-color:var(--coral)}
 /* Homepage offers, 23 Nov 2026. Each offer card carries its metro line colour. */
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .offer{--line-c:var(--coral);background:var(--white);border-radius:8px;box-shadow:0 4px 24px rgba(5,18,35,.09);padding:32px 28px;display:grid;gap:14px;align-content:start;border-top:4px solid var(--line-c)}
-.offer[data-line=existing]{--line-c:#10c29e}
-.offer[data-line=team]{--line-c:#9fd3f5}
+.offer[data-line=existing]{--line-c:#f1b96a}
+.offer[data-line=team]{--line-c:#4c9be8}
 .offer .situation{font-family:var(--head);font-size:18px;line-height:1.35;color:var(--slate)}
 .offer > p:not(.situation){color:var(--muted);font-size:16px}
 .offer dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}
