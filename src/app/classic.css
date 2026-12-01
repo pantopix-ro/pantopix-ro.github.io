@@ -223,7 +223,7 @@
 /* Team rows: three belts of photos drifting at their own speeds; black and white until pointed at or tapped */
 .wx-strip{--h:240px;display:grid;gap:12px}
 .wx-strip .row{overflow:hidden;border-radius:12px;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.wx-strip .belt{display:flex;width:max-content;will-change:transform}
+.wx-strip .belt{display:flex;width:max-content}
 .wx-strip .turn{list-style:none;margin:0;padding:0;display:flex}
 .wx-strip .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
 .wx-strip .row{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
@@ -236,6 +236,8 @@
 .wx-strip .ttl{opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
 .wx-strip li.on .ttl{opacity:1;transform:none}
 @media (hover:hover){.wx-strip li:hover img{filter:none}.wx-strip li:hover .ttl{opacity:1;transform:none}}
+/* touch screens: no edge fade. A mask over a moving strip is costly to composite, and iOS Safari can leave it blank */
+@media (hover:none){.wx-strip .row{-webkit-mask:none;mask:none}}
 .wx-strip figure{margin:0;height:100%}
 .wx-strip .face{width:var(--h)}
 .wx-strip .face img,.wx-strip .shot img{width:100%;height:100%;object-fit:cover}
