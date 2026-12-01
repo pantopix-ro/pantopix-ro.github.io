@@ -2,9 +2,11 @@
 // Team rows on the homepage: group photos in three rows, with the staff portraits dealt in among them. On every page
 // load the portraits are dealt again: shuffled, split over the rows (3, 2 and 2 for seven people), and put at random
 // places between the photos. Each person sits in one row only, so nobody shows twice at once. Each row then loops
-// the same turn. A row holds three copies of its turn (before, current, after) and swaps one only off screen, so a
-// drag either way never runs out and nothing jumps. The deal needs Math.random, so the rows draw in the browser
-// only; the server sends the empty rows at their full height, and screen readers get the photo list either way.
+// the same turn: the belt holds just enough copies of it to cover the row (two, as a turn is wider than any row),
+// and its offset wraps by one turn's width every frame, so a drift or a drag either way never runs out. Nothing
+// re-renders while the rows run. Cards outside the row are hidden, so the browser paints only what shows; iOS
+// Safari leaves oversized moving layers blank. The deal needs Math.random, so the rows draw in the browser only;
+// the server sends the empty rows at their full height, and screen readers get the photo list either way.
 // Photos show in black and white. With a mouse, pointing at a row stops it and colours the photo under the pointer.
 // On touch, a tap does the same and a second tap lets the row go. Any row can be dragged sideways with a mouse or
 // a finger; it keeps a little of the throw, then drifts on. A focused row moves with the arrow keys, and a
@@ -19,19 +21,18 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 type Photo = { src: string; w: number; h: number; title: string };
 type Person = { name: string; src: string };
 type Card = ({ kind: 'shot' } & Photo) | ({ kind: 'face' } & Person);
-type Turn = { id: number; cards: Card[] };
 const ROWS = 3;
 const SPEED = [26, 38, 20]; // px per second, row by row
 const DIR = [1, -1, 1];
 const MOVED = 6; // px of travel before a press counts as a drag, not a tap
 const MIN_W = 1600; // a turn is at least this wide (at 240px cards), so it always covers the 1240px row
+const EDGE = 40; // px beyond the row where cards still paint, so none pops in at the edge
 
 type Row = { x: number; v: number; hover: boolean; since: number; drag: null | { id: number; x0: number; px: number; lx: number; lt: number; moved: boolean; k?: string } };
 
 function shuffle<T>(a: T[]) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 export default function TeamStrip({ people, photos, previews = {} }: { people: Person[]; photos: Photo[]; previews?: Record<string, string> }) {
-  const uid = useRef(0);
   const rowCards = useRef<Card[][]>([]);
 
   // this load's deal: every portrait in one row, at a random place after a group photo (never first, so two
@@ -51,16 +52,15 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
       return cards;
     });
   };
-  const turn = (r: number): Turn => ({ id: uid.current++, cards: rowCards.current[r] });
-
-  const [turns, setTurns] = useState<Turn[][] | null>(null);
-  const turnsRef = useRef(turns); turnsRef.current = turns;
-  useEffect(() => { build(); setTurns(Array.from({ length: ROWS }, (_, r) => [turn(r), turn(r), turn(r)])); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [rows, setRows] = useState<Card[][] | null>(null);
+  const [copies, setCopies] = useState(2);
+  useEffect(() => { build(); setRows(rowCards.current); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const box = useRef<HTMLDivElement>(null);
   const belts = useRef<(HTMLDivElement | null)[]>([]);
   const st = useRef<Row[]>(Array.from({ length: ROWS }, () => ({ x: 0, v: 0, hover: false, since: 0, drag: null })));
-  const pending = useRef<({ dx: number } | { prepend: true } | null)[]>(Array(ROWS).fill(null));
+  // per row, read from the layout once and again on resize: turn width, row width, and each card's place and size
+  const geo = useRef<{ W: number; rw: number; cards: { el: HTMLElement; l: number; w: number; shown: boolean }[]; lit: HTMLElement | null }[]>([]);
   const [near, setNear] = useState(false); // set once the photos may load: see "Loading" above
   const [paused, setPaused] = useState(false);
   const [tap, setTap] = useState<{ r: number; k: string } | null>(null);
@@ -68,26 +68,50 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
   const live = useRef({ paused, tap });
   live.current = { paused, tap };
 
-  const turnW = (r: number, i: number) => (belts.current[r]?.children[i] as HTMLElement | undefined)?.getBoundingClientRect().width || 0;
-  const shift = (r: number, dx: number) => { const s = st.current[r]; s.x += dx; if (s.drag) s.drag.px += dx; paint(r); };
-  const paint = (r: number) => { const b = belts.current[r]; if (b) b.style.transform = `translate3d(${st.current[r].x}px,0,0)`; };
-
-  // once the rows are drawn, start each at the beginning of its middle turn
-  const placed = useRef(false);
-  useLayoutEffect(() => {
-    if (!turns || placed.current) return;
-    placed.current = true;
-    for (let r = 0; r < ROWS; r++) { st.current[r].x = -turnW(r, 0); paint(r); }
-  }, [turns]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // after a swap, move the row by the width that left or arrived, before the browser paints
-  useLayoutEffect(() => {
-    pending.current.forEach((p, r) => {
-      if (!p) return;
-      shift(r, 'dx' in p ? p.dx : -turnW(r, 0));
-      pending.current[r] = null;
+  const measure = () => {
+    let need = 2;
+    geo.current = belts.current.slice(0, ROWS).map((b) => {
+      const first = b?.children[0] as HTMLElement | undefined, rw = b?.parentElement?.clientWidth || 0;
+      const W = first?.offsetWidth || 0;
+      if (W) need = Math.max(need, Math.ceil(rw / W) + 1);
+      b?.querySelectorAll('li[data-lit]').forEach((li) => li.removeAttribute('data-lit'));
+      // place within the belt, from the boxes (offsetLeft counts from whatever ancestor is positioned)
+      const bx = b?.getBoundingClientRect().left ?? 0;
+      const cards = Array.from(b?.querySelectorAll<HTMLElement>('li') ?? []).map((el) => {
+        const r = el.getBoundingClientRect();
+        return { el, l: r.left - bx, w: r.width, shown: el.style.visibility !== 'hidden' };
+      });
+      return { W, rw, cards, lit: null };
     });
-  }, [turns]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (need !== copies) setCopies(need);
+  };
+  // keeps the offset within one turn, hides the cards outside the row and, on touch screens, lights the centre card
+  const paint = (r: number, touch = false) => {
+    const s = st.current[r], g = geo.current[r], b = belts.current[r];
+    if (!b || !g || !g.W) return;
+    const wrapped = s.x % g.W - (s.x % g.W > 0 ? g.W : 0);
+    if (wrapped !== s.x) { if (s.drag) s.drag.px += wrapped - s.x; s.x = wrapped; }
+    b.style.transform = `translate3d(${s.x}px,0,0)`;
+    let best: HTMLElement | null = null, d = Infinity;
+    for (const c of g.cards) {
+      const left = s.x + c.l, show = left + c.w > -EDGE && left < g.rw + EDGE;
+      if (show !== c.shown) { c.shown = show; c.el.style.visibility = show ? '' : 'hidden'; }
+      if (touch && show) { const dd = Math.abs(left + c.w / 2 - g.rw / 2); if (dd < d) { d = dd; best = c.el; } }
+    }
+    if (touch && best !== g.lit) { g.lit?.removeAttribute('data-lit'); best?.setAttribute('data-lit', ''); g.lit = best; }
+  };
+
+  // measure once the rows are drawn (and again when the copies change), and on every resize
+  useLayoutEffect(() => {
+    if (!rows) return;
+    measure();
+    for (let r = 0; r < ROWS; r++) paint(r);
+  }, [rows, copies]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!rows || !box.current) return;
+    const ro = new ResizeObserver(() => { measure(); for (let r = 0; r < ROWS; r++) paint(r); });
+    ro.observe(box.current); return () => ro.disconnect();
+  }, [rows, copies]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const el = box.current; if (!el) return;
@@ -106,23 +130,8 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
     const early = () => { idle = window.setTimeout(() => setNear(true), 1200); };
     if (!saveData) { if (document.readyState === 'complete') early(); else window.addEventListener('load', early, { once: true }); }
     const touch = matchMedia('(hover: none)');
-    let lastLit = 0;
-    // marks the photo nearest each row's centre with data-lit (React never touches that attribute)
-    const light = () => {
-      el.querySelectorAll<HTMLElement>(':scope > .row').forEach((row) => {
-        const b = row.getBoundingClientRect(), mid = b.left + b.width / 2;
-        let best: HTMLElement | null = null, d = Infinity;
-        row.querySelectorAll<HTMLElement>('li').forEach((li) => {
-          const r = li.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - mid);
-          if (dd < d) { d = dd; best = li; }
-        });
-        row.querySelectorAll('li[data-lit]').forEach((li) => { if (li !== best) li.removeAttribute('data-lit'); });
-        (best as HTMLElement | null)?.setAttribute('data-lit', '');
-      });
-    };
     function tick(t: number) {
       raf = 0; if (!seen) return;
-      if (touch.matches && t - lastLit > 200) { lastLit = t; light(); }
       const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
       st.current.forEach((s, r) => {
         if (!s.drag) {
@@ -133,16 +142,7 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
             if (!held) s.x -= DIR[r] * SPEED[r] * dt;
           }
         }
-        paint(r);
-        if (pending.current[r] || !turnsRef.current) return;
-        const w0 = turnW(r, 0), w1 = turnW(r, 1); if (!w0 || !w1) return;
-        if (-s.x >= w0 + w1) { // the first turn is long gone to the left: drop it, add a copy at the end
-          pending.current[r] = { dx: w0 };
-          setTurns((all) => all && all.map((row, j) => (j === r ? [row[1], row[2], turn(r)] : row)));
-        } else if (-s.x < w0) { // the row went back into its first turn: drop the last, add a copy in front
-          pending.current[r] = { prepend: true };
-          setTurns((all) => all && all.map((row, j) => (j === r ? [turn(r), row[0], row[1]] : row)));
-        }
+        paint(r, touch.matches);
       });
       raf = requestAnimationFrame(tick);
     }
@@ -224,14 +224,14 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
         {photos.map((p) => <li key={p.src}>{p.title}</li>)}
         {people.map((p) => <li key={p.src}>Portrait of {p.name}</li>)}
       </ul>
-      {(turns ?? Array.from({ length: ROWS }, () => [] as Turn[])).map((row, r) => (
+      {(rows ?? Array.from({ length: ROWS }, () => [] as Card[])).map((cards, r) => (
         <div className={'row' + (tap?.r === r ? ' hold' : '') + (dragging === r ? ' drag' : '')} key={r} tabIndex={0} role="group" aria-label={'Photo row ' + (r + 1) + '. Drag it, or use the arrow keys.'}
           onPointerDown={(e) => down(e, r)} onPointerMove={(e) => move(e, r)} onPointerUp={(e) => up(e, r, false)} onPointerCancel={(e) => up(e, r, true)}
           onPointerEnter={(e) => { if (e.pointerType === 'mouse') { st.current[r].hover = true; st.current[r].since = e.timeStamp; } }}
           onPointerLeave={(e) => { if (e.pointerType === 'mouse') st.current[r].hover = false; }}
           onKeyDown={(e) => key(e, r)}>
           <div className="belt" aria-hidden="true" ref={(n) => { belts.current[r] = n; }}>
-            {row.map((t) => <ul className="turn" key={t.id}>{t.cards.map((c, i) => card(c, r, t.id + '-' + i))}</ul>)}
+            {Array.from({ length: cards.length ? copies : 0 }, (_, k) => <ul className="turn" key={k}>{cards.map((c, i) => card(c, r, k + '-' + i))}</ul>)}
           </div>
         </div>
       ))}
