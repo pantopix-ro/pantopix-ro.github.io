@@ -10,13 +10,15 @@
 // Photos show in black and white. With a mouse, pointing at a row stops it and colours the photo under the pointer.
 // On touch, a tap does the same and a second tap lets the row go. Any row can be dragged sideways with a mouse or
 // a finger; it keeps a little of the throw, then drifts on. A focused row moves with the arrow keys, and a
-// trackpad swipe moves the row under it. The Pause button stops the drift (WCAG 2.2.2). With reduced motion the
+// trackpad swipe moves the row under it. The pause button stops the drift (WCAG 2.2.2); it shows while the pointer is over the section, on keyboard focus
+// and always on touch screens. With reduced motion the
 // rows only move when the visitor moves them. Screens without hover light the photo at each row's centre instead,
 // checked a few times a second, so the colours and captions show without a tap.
 // Loading: the photos start downloading once the page has loaded and gone quiet, or when the section comes within
 // about two screens, whichever is first, so they are in by the time a reader scrolls there. Until a photo arrives,
 // its card shows a tiny grey preview (content/team/previews.json), so a row on a slow connection is never empty.
 // With Save-Data on, the photos wait for the section to come near.
+import RunIcon from './RunIcon';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 type Photo = { src: string; w: number; h: number; title: string };
 type Person = { name: string; src: string };
@@ -230,8 +232,8 @@ export default function TeamStrip({ people, photos, previews = {} }: { people: P
   return (
     <div className={'wx-strip' + (paused ? ' paused' : '')} ref={box} role="group" aria-label="Photos of the team">
       {/* level with the section title, and it stays in the top right corner while the section scrolls past */}
-      <button type="button" className="pause wx-stick" aria-pressed={paused} onClick={() => setPaused(!paused)}>
-        {paused ? '▶ Play' : '❚❚ Pause'}<span className="more"> the photos</span>
+      <button type="button" className="pause wx-stick" aria-label="Pause the photos" aria-pressed={paused} title={paused ? 'Paused. Click to play' : 'Playing. Click to pause'} onClick={() => setPaused(!paused)}>
+        <RunIcon paused={paused} />
       </button>
       {/* the moving rows repeat and reshuffle, so screen readers get this list once instead */}
       <ul className="sr">
