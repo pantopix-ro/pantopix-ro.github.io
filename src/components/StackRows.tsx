@@ -4,9 +4,11 @@
 // hover a logo to light it. A tap on a row pauses it on touch screens. Any row can be dragged either way with a mouse
 // or a finger, and keeps a little of the throw. A sideways trackpad swipe moves the row under the pointer either way;
 // the mouse wheel does once the pointer has rested on it for a moment, so a page scroll passing over the rows still
-// scrolls the page. The pause control
-// (WCAG 2.2.2) sits in the section's top right corner and stays there while the section scrolls past; it stops all
-// rows and lays them out still, as reduced motion does.
+// scrolls the page. The pause control (WCAG 2.2.2) is a round icon button in the section's top right corner that stays
+// there while the section scrolls past. It shows while the pointer is over the section, on keyboard focus and always
+// on touch screens. Its icon shows what the rows are doing, play while they run and pause while they stand; it stops
+// all rows and lays them out still, as reduced motion does.
+import RunIcon from './RunIcon';
 import { useEffect, useRef, useState } from 'react';
 import { STACK_ICONS } from './stackIcons';
 
@@ -125,7 +127,7 @@ export default function StackRows({ groups }: { groups: Group[] }) {
 
   return (
     <>
-      <button type="button" className="wx-pause wx-stick" aria-pressed={paused} onClick={toggle}>{paused ? '▶ Play' : '❚❚ Pause'}<span className="more"> the logo rows</span></button>
+      <button type="button" className="wx-pause wx-stick" aria-label="Pause the logo rows" aria-pressed={paused} title={paused ? 'Paused. Click to play' : 'Playing. Click to pause'} onClick={toggle}><RunIcon paused={paused} /></button>
       <div className={'wx-rows' + (paused ? ' static' : '')} ref={box}>
         {groups.map((g) => {
           const m = MOTION[g.id] ?? { spot: 0.5 };

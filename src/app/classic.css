@@ -250,9 +250,6 @@
 @media (max-width:760px){.wx-strip{--h:176px;gap:8px}.wx-strip li{margin-right:8px}.wx-strip figcaption{font-size:13px;padding:18px 9px 7px}}
 /* screens without hover: each row lights the photo at its centre (TeamStrip.tsx sets data-lit), like the logo rows */
 .wx-strip li[data-lit] img{filter:none}.wx-strip li[data-lit] .ttl{opacity:1;transform:none}
-/* phone: the pause buttons say only Pause or Play */
-/* hidden from sight only, so a screen reader still hears which rows the button stops */
-@media (max-width:760px){.wx-stick .more{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 /* phone: a wide photo overflows the row, so its caption sits in the photo's middle, which is the part in view */
 @media (max-width:760px){.wx-strip .shot figcaption{text-align:center}}
 @media (prefers-reduced-motion:reduce){.wx-strip .ttl{transition:none;transform:none}.wx-strip .pause{display:none}.wx-strip img{transition:none}}
@@ -454,3 +451,21 @@
 @media (prefers-reduced-motion:reduce){.wx-sent{animation:none}.wx-sent .tick path{animation:none;stroke-dashoffset:0}}
 /* reduced motion: the logo rows lie still and wrapped, so there is nothing to pause or play */
 @media (prefers-reduced-motion:reduce){.wx-tech .wx-pause{display:none!important}}
+
+/* carousel pause buttons: a round icon button. It shows while the pointer is over its section or focus is inside it,
+   and always on touch screens, which cannot hover */
+.wx-stick.wx-pause,.wx-strip .wx-stick.pause{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;color:#fff}
+.wx-stick svg{width:18px;height:18px}
+/* 12px taller than the 32px the margins above were set for: 6px up keeps it centred on the title, and the bottom
+   margin gives the 12px back, so nothing below moves. 24px in from the right edge of the content (8px on a phone,
+   where the gutter is narrower) */
+.wx-tech .wx-stick.wx-pause{margin:calc(-1 * var(--lift) - 6px) 24px calc(var(--lift) - 38px) auto!important}
+.wx-team .wx-strip .wx-stick{margin:calc(-1 * var(--lift) - 6px) 24px calc(var(--lift) - 50px) auto!important}
+@media (max-width:760px){
+  .wx-tech .wx-stick.wx-pause{margin-right:8px!important}
+  .wx-team .wx-strip .wx-stick{margin-right:8px!important;margin-bottom:calc(var(--lift) - 46px)!important}
+}
+.wx-tech .wx-stick,.wx-team .wx-stick{opacity:0;pointer-events:none;transition:opacity .2s}
+.wx-tech:hover .wx-stick,.wx-team:hover .wx-stick,.wx-tech:focus-within .wx-stick,.wx-team:focus-within .wx-stick{opacity:1;pointer-events:auto}
+@media (hover:none){.wx-tech .wx-stick,.wx-team .wx-stick{opacity:1;pointer-events:auto}}
+@media (prefers-reduced-motion:reduce){.wx-tech .wx-stick,.wx-team .wx-stick{transition:none}}
