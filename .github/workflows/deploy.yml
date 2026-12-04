@@ -16,7 +16,8 @@ permissions:
 
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
-  cancel-in-progress: false
+  # a new push to a pull request replaces its running build; a deploy is never cancelled
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -32,13 +33,16 @@ jobs:
       - run: npm run build
         env:
           ASTRO_TELEMETRY_DISABLED: 1
-      # STAGED: the blog builds to out/insights-next/ until the cutover. The build above proves it works;
-      # this step keeps it off the live site. Remove the step with the cutover (blog/base.mjs).
-      - name: Keep the staged blog off the live site
+      # The blog's address is BASE in blog/base.mjs. While it is staged (any address but /insights),
+      # the build above proves it works and this step keeps it off the live site.
+      - name: Check the blog build, and keep a staged blog off the live site
         run: |
-          test -f out/insights-next/index.html
-          rm -rf out/insights-next
-          test ! -e out/insights-next
+          BASE=$(node -e "import('./blog/base.mjs').then((m) => console.log(m.BASE))")
+          test -f "out$BASE/index.html"
+          if [ "$BASE" != "/insights" ]; then
+            rm -rf "out$BASE"
+            test ! -e "out$BASE"
+          fi
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'

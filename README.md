@@ -24,7 +24,7 @@ Next.js builds every page except the new Insights blog. Astro builds the blog fr
 
 The order matters, because Next.js deletes `out/` when it starts. The script stops if `out/insights-next/` exists before Astro runs: a Next.js route or a file in `public/` then uses the same address.
 
-The blog is staged. Until the cutover it builds to `/insights-next/`, and the deploy workflow deletes that folder before it publishes, so the live site still serves the Next.js pages at `/insights/`. The address is one value, `BASE` in `blog/base.mjs`.
+The blog is staged. Until the cutover it builds to `/insights-next/`, and the deploy workflow deletes that folder before it publishes, so the live site still serves the Next.js pages at `/insights/`. The address is one value, `BASE` in `blog/base.mjs`, and the workflow reads it from there. The cutover sets it to `/insights` and deletes `src/app/insights/` in the same commit; with only the first, the build stops, because Next.js still writes `out/insights/`.
 
 To see the whole site as it deploys, build it and serve the folder:
 
