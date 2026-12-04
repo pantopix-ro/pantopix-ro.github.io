@@ -1,0 +1,31 @@
+schema: spec-driven
+
+# Project-wide facts an agent cannot infer from the code. Keep it short.
+context: |
+  pantopix.ro: the website of PANTOPIX RO SRL. Static HTML on GitHub Pages,
+  no server at run time. One Pages artifact, built from out/ by
+  .github/workflows/deploy.yml on every push to main.
+  Next.js 16 static export builds every page except /insights/, which an
+  Astro project in blog/ builds into out/insights/.
+  Content lives in content/ as Markdown, MDX and JSON. TinaCMS edits those
+  files on a laptop; there is no Tina Cloud project.
+  Hand-written CSS in src/app, no Tailwind. Canvas animations are plain ES5
+  in src/anim-src, bundled to public/anim by `npm run anim`.
+  Only OSI open-source dependencies. GSAP is excluded for that reason.
+  The site is in English only.
+  Branches start from main; the repository has no develop branch.
+
+rules:
+  proposal:
+    - State what is out of scope and which follow-up change owns it.
+  specs:
+    - Requirement text follows ASD-STE100, one behaviour per requirement.
+  design:
+    - Record each decision as "Dn. Title" with the alternative rejected and
+      the reason.
+    - >-
+      A change that crosses the Next.js site and the Astro blog commits
+      sequence.mmd next to design.md for its main flow, rendered to SVG
+      with render-diagrams.
+  tasks:
+    - Each numbered group is one pull request.

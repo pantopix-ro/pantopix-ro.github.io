@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor Author
+    participant Tina as TinaCMS (laptop)
+    participant Files as content/insights/*.mdx
+    participant GH as GitHub Actions
+    participant Next as next build
+    participant Astro as astro build (blog/)
+    participant Pages as GitHub Pages
+
+    Author->>Tina: write text, insert a block, save
+    Tina->>Files: write MDX with the block tag
+    Author->>GH: commit and push to main
+    GH->>GH: npm ci, npm test (animations, block registry)
+    GH->>Next: build the site
+    Next->>Files: read front matter for the homepage row
+    Next-->>GH: out/ (every page except /insights/)
+    GH->>Astro: build the blog
+    Astro->>Files: read articles, map block tags to components
+    Astro-->>GH: out/insights/ (list, articles, feed, sitemap)
+    GH->>Pages: upload out/ as one artifact
+    Pages-->>Author: pantopix.ro/insights/ is live
