@@ -39,7 +39,7 @@ None. The repository has no specs yet.
 ## Impact
 
 - **New code:** `blog/` (Astro project, own `package.json`, joined to the root as an npm workspace).
-- **Changed code:** `src/components/Header.tsx` takes the current path as a prop, `src/lib/content.ts` reads `.mdx` front matter, `tina/config.ts` switches the insights collection to MDX with templates, `package.json` scripts, `.github/workflows/deploy.yml`. `src/anim-src/stream.js` and `src/anim-src/metro.js` gain pause and resume on their handles; the homepage and `/process/` load the same scripts.
+- **Changed code:** `src/components/Header.tsx` takes the current path as a prop, `src/lib/content.ts` reads `.mdx` front matter, `tina/config.ts` switches the insights collection to MDX with templates, `package.json` scripts, `.github/workflows/deploy.yml`, and the TinaCMS media folder moves from `public/team/` to `public/`. `src/anim-src/stream.js` and `src/anim-src/metro.js` gain pause and resume on their handles; the homepage and `/process/` load the same scripts.
 - **New file:** `public/robots.txt`, which names the sitemap.
 - **Removed code:** `src/app/insights/`.
 - **Content:** seven files renamed from `.md` to `.mdx`. Each gets a `date` when it is published.

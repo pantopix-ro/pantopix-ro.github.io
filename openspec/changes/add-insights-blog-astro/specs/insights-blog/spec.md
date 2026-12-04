@@ -94,6 +94,10 @@ The site SHALL publish an RSS feed at `/insights/rss.xml` that contains the publ
 - **WHEN** a feed reader requests `/insights/rss.xml`
 - **THEN** the response lists each published article with its title, summary, publish date and address
 
+#### Scenario: Feed is discoverable
+- **WHEN** a feed reader opens `/insights/`
+- **THEN** the page head links to the feed
+
 ### Requirement: Sitemap
 The site SHALL publish a sitemap for the Insights section that contains the list page and each published article.
 
@@ -111,3 +115,7 @@ Each article page SHALL set its title and its description from the article's tit
 #### Scenario: Shared link
 - **WHEN** a person shares the address of an article
 - **THEN** the preview shows the article's title and summary
+
+#### Scenario: Canonical address
+- **WHEN** a crawler reads an article page
+- **THEN** the page names its own address at `https://pantopix.ro/insights/<slug>/` as the canonical address

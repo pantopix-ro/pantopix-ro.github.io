@@ -33,7 +33,7 @@ The `Reveal` block SHALL animate its content into view while the content enters 
 - **THEN** the content animates from its start state to its final state
 
 ### Requirement: Pinned block
-The `Pinned` block SHALL keep one visual in place while a sequence of text steps scrolls past. The visual SHALL change when a new step becomes the active step.
+The `Pinned` block SHALL keep one visual in place while a sequence of text steps scrolls past. The visual SHALL change when a new step becomes the active step. The visual of a step SHALL be the image that the author selected for the step, or the number of the step when no image is selected.
 
 #### Scenario: Next step becomes active
 - **WHEN** a visitor scrolls and the second step reaches the middle of the viewport
@@ -62,6 +62,10 @@ A block that moves for more than 5 seconds without visitor input SHALL have a pa
 - **WHEN** a visitor activates the pause control of a `Scene` block
 - **THEN** the animation stops
 - **AND** the control changes to a play control
+
+#### Scenario: Paused animation stays paused
+- **WHEN** a visitor pauses a `Scene` block, scrolls the block out of the viewport and scrolls back
+- **THEN** the animation is still stopped
 
 ### Requirement: Screen reader text
 A block that draws on a canvas SHALL carry a text description that a screen reader announces.

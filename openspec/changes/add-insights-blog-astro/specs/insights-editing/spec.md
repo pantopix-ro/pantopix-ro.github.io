@@ -35,6 +35,20 @@ The editor SHALL keep a registered block that a developer wrote directly in the 
 - **AND** an author opens the article in TinaCMS, changes one paragraph and saves
 - **THEN** the block and its settings are the same as before
 
+### Requirement: New articles start as drafts
+An article that an author creates in the editor SHALL start with its draft field set to on.
+
+#### Scenario: Author creates an article
+- **WHEN** an author creates an article in TinaCMS and saves without a change to the draft field
+- **THEN** the article file contains `draft: true`
+
+### Requirement: Article images
+An author SHALL be able to upload an image in the editor and place the image in an article. The editor SHALL store article images in `public/insights/`.
+
+#### Scenario: Author adds an image
+- **WHEN** an author uploads an image into the `insights` folder and places the image in an article
+- **THEN** the published article shows the image
+
 ### Requirement: Local preview
 An author SHALL be able to see the rendered article on the same computer before a commit.
 

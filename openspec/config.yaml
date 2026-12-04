@@ -28,4 +28,4 @@ rules:
       sequence.mmd next to design.md for its main flow, rendered to SVG
       with render-diagrams.
   tasks:
-    - Each numbered group is one pull request.
+    - Each numbered group is one commit, or a short run of commits, that builds and passes the tests on its own.

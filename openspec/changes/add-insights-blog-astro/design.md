@@ -87,9 +87,9 @@ Rejected: React components with `client:visible`. Each would ship the React runt
 
 `Scene.astro` renders a `<canvas>` and a pause button, then loads `/anim/<name>.js` from the site root when the block nears the viewport. `scripts/bundle-anim.mjs` already writes those files to `public/anim/`, and Next.js copies them to `out/anim/`. The blog reuses them from the same origin and bundles no copy.
 
-Both scripts already stop drawing when the canvas leaves the viewport or the tab is hidden, and both draw a still frame under reduced motion. Neither can be paused from outside. The handles `cv._stream` and `cv._metro` gain `pause()` and `resume()`. This is the one change to code that the homepage and `/process/` also run, so its pull request runs `npm test` and checks both pages by eye.
+Both scripts already stop drawing when the canvas leaves the viewport or the tab is hidden, and both draw a still frame under reduced motion. Neither can be paused from outside. Both restart their loop when the canvas re-enters the viewport and when the tab regains focus, so a pause is a flag that the loop and those two paths all check. The handles `cv._stream` and `cv._metro` gain `pause()` and `resume()`. This is the one change to code that the homepage and `/process/` also run, so its pull request runs `npm test` and checks both pages by eye.
 
-In `astro dev` the files are absent, because Next.js serves them. The dev config adds a small Vite middleware that serves `../public/anim/`.
+In `astro dev` the files are absent, because Next.js serves them. The dev config adds a small Vite middleware that serves `../public/` as a fallback, which covers `/anim/`, the favicon and the article images of D17. `dev:blog` runs `npm run anim` first, so the bundles exist.
 
 Rejected: importing `src/anim-src/*.js` into the Astro bundle. The scripts define globals and are written to load as classic scripts.
 
@@ -97,7 +97,7 @@ Rejected: importing `src/anim-src/*.js` into the Astro bundle. The scripts defin
 
 `Reveal` uses CSS scroll-driven animation (`animation-timeline: view()`), inside `@supports (animation-timeline: view())` and `@media (prefers-reduced-motion: no-preference)`. The final state is the default style, so a browser without support shows everything. Chrome, Edge, Safari 26 and Firefox 159 support the feature; Firefox shipped it on 27 October 2026.
 
-`Pinned` uses `position: sticky` and one `IntersectionObserver` that sets a `data-step` attribute. The visual reacts in CSS.
+`Pinned` uses `position: sticky` and one `IntersectionObserver` that sets a `data-step` attribute. The visual reacts in CSS. Each step has a title, a text and an optional image; the pinned area shows the image of the active step and cross-fades to the next. A step without an image shows its number. Under reduced motion the image changes without the fade.
 
 Rejected: GSAP, which is free to use and not OSI open source. Rejected for now: Motion (MIT). No planned block needs it, and it can join later without a design change.
 
@@ -106,6 +106,10 @@ Rejected: GSAP, which is free to use and not OSI open source. Rejected for now: 
 `Header.tsx` calls `usePathname` from Next.js. It gets a `path` prop instead, and a three-line Next.js wrapper passes `usePathname()`. Astro renders `Header` and `Footer` through `@astrojs/react`. The header hydrates with `client:idle` for its menu button; the footer is static HTML. The layout imports `src/app/globals.css` and the `@fontsource` files, so the type and colours come from one source. It also renders `LogoSymbol`, the hidden SVG sprite that the header and footer logos point at; without it both logos are blank.
 
 In the Astro preview on port 4321 the header links to `/services/` and the other Next.js pages return not-found, because only the Next.js server has them. The README says so and points to `npx serve out` for a check of the whole site.
+
+Decided on 4 December 2026 after the spike: the blog renders `Header` as static HTML, without `client:idle`, and the layout carries a script of about 10 lines that toggles the `open` class and `aria-expanded` on the menu button. The markup and the navigation data stay in one file; the toggle exists twice, once in React and once in the script. The blog pages then load no React.
+
+Rejected: `client:idle`. It costs 69.5 kB (gzip) on every blog page for one button.
 
 Rejected: rewriting the header in Astro. It ships no React to blog pages, 69.5 kB less (gzip, measured in the spike), but the navigation then lives in two files that drift apart. If the weight matters after measuring, this decision is the one to revisit.
 
@@ -155,6 +159,14 @@ Every real article is a draft, so no page, feed item or sitemap entry exists to 
 
 Rejected: publishing one of the seven drafts to test with. The text is not ready, and a test must not decide what goes live.
 
+### D17. Article images live in `public/insights/`
+
+TinaCMS uploads go to `public/team/` today, because the media root is `team`. The media root becomes the `public/` folder itself, so an author picks `insights/` for article images and `team/` for photos. The stored paths start at the site root (`/insights/…`, `/team/…`), so the existing team photos keep theirs. Next.js copies `public/` to `out/`, and the blog pages load the images from the same origin, as `Scene` does with `/anim/`.
+
+After the cutover `public/insights/` and the blog both write to `out/insights/`. The guard of the build script then changes from "the folder does not exist" to "the folder holds no `index.html`", and Astro runs with `emptyOutDir: false`.
+
+Rejected: images beside the articles in `content/insights/`, optimised by Astro. TinaCMS cannot upload outside `public/`.
+
 ## Spike results
 
 Run on 4 December 2026 on the branch `spike/insights-blog-astro`, with Astro 7.4.14, `@astrojs/mdx` 8.1.6, `@astrojs/react` 7.1.9, TinaCMS 3.15 and Next.js 16.4.6. All three behaviours of D13 hold for all three block shapes, so no fallback applies.
@@ -201,9 +213,9 @@ Review of the spike code, 4 December 2026, before group 2:
 
 ## Migration Plan
 
-1. Task groups 1 to 6 land behind the existing pages: the Astro output is built and inspected, and the Next.js routes still serve `/insights/`. Until cutover the Astro build writes to `out/insights-next/`, and the workflow deletes that folder before it uploads the artifact, so the staged pages exist in local builds only.
-2. Cutover is one pull request: delete `src/app/insights/`, switch the Astro `base` and `outDir` to `/insights`, drop the delete step from the workflow, add `public/robots.txt`.
-3. Rollback is a revert of that pull request. No article is published, so no external link depends on either renderer.
+1. All groups go on one branch and merge in one pull request, so the live site changes once. Task groups 1 to 6 land behind the existing pages: the Astro output is built and inspected, and the Next.js routes still serve `/insights/`. Until cutover the Astro build writes to `out/insights-next/`, so every commit on the branch builds. The workflow reads `BASE` and deletes a staged folder before it uploads the artifact, which matters only if the branch merges before the cutover commit.
+2. Cutover is one commit: delete `src/app/insights/`, set `BASE` to `/insights`, add `public/robots.txt`.
+3. Rollback is a revert of the merge. No article is published, so no external link depends on either renderer.
 
 ## Open Questions
 
@@ -220,3 +232,4 @@ Refreshed 4 December 2026: plan review applied. Wider spike (D13), staged build 
 Refreshed 4 December 2026: spike done, all six checks pass. Results and four plan changes are under "Spike results".
 Refreshed 4 December 2026: review of the spike code. Task 2.4 gains a build on pull requests, and group 2 is scoped to the Astro project and the build.
 Refreshed 4 December 2026: group 2 built on `feat/insights-astro-build`. Task 2.4 stays open until a pull request run shows the workflow pass.
+Refreshed 4 December 2026: second review. One branch and one pull request, static header (D9), images for `Pinned` (D8), article images (D17), pause flag (D7), draft default, Open Graph tags, and six small fixes to the group 2 code.
