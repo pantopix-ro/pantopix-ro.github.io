@@ -146,7 +146,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;font-fa
     <div class="tags">
       <span class="tag ok">Proposed, not committed</span> <span class="tag warn">Awaiting apply</span> <span class="tag">x-plan-page: accepted · 3 modules · 7 PRs</span>
     </div>
-    <p class="meta">Change <code>add-insights-blog-astro</code> on branch <code>openspec/insights-blog-astro</code>, from origin/main <code>b7839d6</code>. Page built 3 December 2026 from proposal.md, design.md and tasks.md.</p>
+    <p class="meta">Change <code>add-insights-blog-astro</code> on branch <code>feat/insights-astro-build</code>, from origin/main <code>b7839d6</code>. Page built 3 December 2026 from proposal.md, design.md and tasks.md.</p>
   </header>
 
   <section id="s1">
@@ -172,11 +172,11 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;font-fa
 </ol>
 <h3>2. Astro project and merged build</h3>
 <ol class="tasks">
-<li><b>2.1</b> Starting from the spike scaffold, add <code>blog/</code> as an npm workspace with <code>astro</code>, <code>@astrojs/mdx</code> and <code>@astrojs/react</code>, a <code>blog/tsconfig.json</code> and <code>.astro/</code> in <code>.gitignore</code><span class="v">Verify: <code>npm ci</code> at the root installs both projects from one lockfile</span></li>
-<li><b>2.2</b> Configure <code>site</code>, <code>base</code>, <code>trailingSlash</code> and <code>outDir</code> per D3, writing to <code>out/insights-next/</code> until cutover<span class="v">Verify: <code>npm run build</code> produces <code>out/index.html</code> and <code>out/insights-next/index.html</code></span></li>
-<li><b>2.3</b> Make the build script fail when the Astro target folder exists before Astro runs<span class="v">Verify: by creating the folder by hand and seeing the build stop with a clear message</span></li>
+<li class="done"><b>2.1</b> Starting from the spike scaffold, add <code>blog/</code> as an npm workspace with <code>astro</code>, <code>@astrojs/mdx</code> and <code>@astrojs/react</code>, a <code>blog/tsconfig.json</code> and <code>.astro/</code> in <code>.gitignore</code><span class="v">Verify: <code>npm ci</code> at the root installs both projects from one lockfile</span></li>
+<li class="done"><b>2.2</b> Configure <code>site</code>, <code>base</code>, <code>trailingSlash</code> and <code>outDir</code> per D3, writing to <code>out/insights-next/</code> until cutover<span class="v">Verify: <code>npm run build</code> produces <code>out/index.html</code> and <code>out/insights-next/index.html</code></span></li>
+<li class="done"><b>2.3</b> Make the build script fail when the Astro target folder exists before Astro runs<span class="v">Verify: by creating the folder by hand and seeing the build stop with a clear message</span></li>
 <li><b>2.4</b> Add the Astro build to <code>.github/workflows/deploy.yml</code>, with a step that deletes <code>out/insights-next/</code> before the upload, and run the build job on pull requests without the upload and the deploy<span class="v">Verify: the run on the pull request builds both, and the step that checks for <code>out/insights-next/</code> after the delete passes</span></li>
-<li><b>2.5</b> Document the two builders, the build order and the limit of the Astro preview (links to Next.js pages return not-found on port 4321; <code>npx serve out</code> shows the whole site) in <code>README.md</code><span class="v">Verify: the documented commands run as written</span></li>
+<li class="done"><b>2.5</b> Document the two builders, the build order and the limit of the Astro preview (links to Next.js pages return not-found on port 4321; <code>npx serve out</code> shows the whole site) in <code>README.md</code><span class="v">Verify: the documented commands run as written</span></li>
 </ol>
 <h3>3. Shared look</h3>
 <ol class="tasks">

@@ -219,3 +219,4 @@ Refreshed 3 December 2026: both open questions answered and closed.
 Refreshed 4 December 2026: plan review applied. Wider spike (D13), staged build kept off the live site, fixture article (D16), publish date (D15), scope of `Scene` and the pause change (D6, D7), logo sprite and preview note (D9), `robots.txt` (D12).
 Refreshed 4 December 2026: spike done, all six checks pass. Results and four plan changes are under "Spike results".
 Refreshed 4 December 2026: review of the spike code. Task 2.4 gains a build on pull requests, and group 2 is scoped to the Astro project and the build.
+Refreshed 4 December 2026: group 2 built on `feat/insights-astro-build`. Task 2.4 stays open until a pull request run shows the workflow pass.

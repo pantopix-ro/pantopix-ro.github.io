@@ -1,6 +1,7 @@
 node_modules/
 .next/
 out/
+.astro/
 .DS_Store
 tina/__generated__/
 public/admin/

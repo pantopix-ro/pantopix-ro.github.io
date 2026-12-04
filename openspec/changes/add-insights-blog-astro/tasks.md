@@ -14,11 +14,11 @@ Each numbered group is one pull request, branched from `main`. Group 1 is a spik
 
 ## 2. Astro project and merged build
 
-- [ ] 2.1 Starting from the spike scaffold, add `blog/` as an npm workspace with `astro`, `@astrojs/mdx` and `@astrojs/react`, a `blog/tsconfig.json` and `.astro/` in `.gitignore`; verify `npm ci` at the root installs both projects from one lockfile
-- [ ] 2.2 Configure `site`, `base`, `trailingSlash` and `outDir` per D3, writing to `out/insights-next/` until cutover; verify `npm run build` produces `out/index.html` and `out/insights-next/index.html`
-- [ ] 2.3 Make the build script fail when the Astro target folder exists before Astro runs; verify by creating the folder by hand and seeing the build stop with a clear message
+- [x] 2.1 Starting from the spike scaffold, add `blog/` as an npm workspace with `astro`, `@astrojs/mdx` and `@astrojs/react`, a `blog/tsconfig.json` and `.astro/` in `.gitignore`; verify `npm ci` at the root installs both projects from one lockfile
+- [x] 2.2 Configure `site`, `base`, `trailingSlash` and `outDir` per D3, writing to `out/insights-next/` until cutover; verify `npm run build` produces `out/index.html` and `out/insights-next/index.html`
+- [x] 2.3 Make the build script fail when the Astro target folder exists before Astro runs; verify by creating the folder by hand and seeing the build stop with a clear message
 - [ ] 2.4 Add the Astro build to `.github/workflows/deploy.yml`, with a step that deletes `out/insights-next/` before the upload, and run the build job on pull requests without the upload and the deploy; verify the run on the pull request builds both, and the step that checks for `out/insights-next/` after the delete passes
-- [ ] 2.5 Document the two builders, the build order and the limit of the Astro preview (links to Next.js pages return not-found on port 4321; `npx serve out` shows the whole site) in `README.md`; verify the documented commands run as written
+- [x] 2.5 Document the two builders, the build order and the limit of the Astro preview (links to Next.js pages return not-found on port 4321; `npx serve out` shows the whole site) in `README.md`; verify the documented commands run as written
 
 ## 3. Shared look
 
