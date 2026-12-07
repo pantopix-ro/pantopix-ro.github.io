@@ -34,6 +34,12 @@
       "href": "/audit/"
     }
   ],
+  "analytics": {
+    "gaMeasurementId": "G-4ZJQBWYN5M",
+    "hosts": [
+      "pantopix.ro"
+    ]
+  },
   "legal": {
     "company": "PANTOPIX RO SRL",
     "cui": "51113624",

@@ -340,3 +340,13 @@ nav.main a[aria-current=page]{border-bottom-color:var(--coral)}
 .numbers dd{margin:0;color:var(--muted);font-size:15px}
 .dark .numbers dd{color:var(--on-navy-muted)}
 @media (max-width:900px){.image-text{grid-template-columns:minmax(0,1fr)}.image-text.left figure{order:0}}
+
+/* Cookie consent (components/Analytics.tsx). Accept and Decline carry the same weight, as EU guidance asks. */
+.consent{position:fixed;z-index:30;left:16px;right:16px;bottom:16px;max-width:460px;margin-left:auto;background:var(--white);color:var(--ink);border-radius:8px;box-shadow:0 8px 40px rgba(5,18,35,.25);padding:20px 22px;display:grid;gap:10px;font-size:15px;border-top:4px solid var(--amber)}
+.consent-title{font-family:var(--head);font-weight:600;font-size:18px;color:var(--slate)}
+.consent p{color:var(--muted)}
+.consent a{color:var(--coral);font-weight:700}
+.consent-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.consent-actions .btn{flex:1;justify-content:center;padding:10px 16px 8px}
+.consent .btn.outline{color:var(--slate)}
+.link-btn{font:inherit;color:var(--on-navy);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}

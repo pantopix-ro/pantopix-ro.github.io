@@ -4,6 +4,7 @@ import { useTina } from 'tinacms/dist/react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SiteChrome from '@/components/SiteChrome';
+import Analytics from '@/components/Analytics';
 import type { TinaProps } from '@/lib/tina';
 
 export default function ChromeView({ site, children }: { site: TinaProps; children: React.ReactNode }) {
@@ -13,6 +14,7 @@ export default function ChromeView({ site, children }: { site: TinaProps; childr
       <SiteChrome><Header nav={s.nav ?? []} cal={s.calendar} calLabel={s.calendarLabel} /></SiteChrome>
       <main id="main">{children}</main>
       <SiteChrome><Footer s={s} /></SiteChrome>
+      <Analytics id={s.analytics?.gaMeasurementId} hosts={s.analytics?.hosts} />
     </>
   );
 }

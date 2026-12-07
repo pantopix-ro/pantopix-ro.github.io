@@ -122,6 +122,10 @@ export default defineConfig({
           str('calendarLabel', 'Calendar button'), str('address', 'Address'), str('linkedin', 'LinkedIn'), str('group', 'Group website'),
           block('contact', 'Contact section (bottom of most pages)', [str('eyebrow'), str('title'), text('text')]),
           list('nav', 'Navigation', [str('label', 'Label'), str('href', 'Link')]),
+          block('analytics', 'Analytics', [
+            str('gaMeasurementId', 'Google Analytics measurement ID', { description: 'G-… from Google Analytics → Admin → Data streams. Empty turns analytics and the cookie banner off.' }),
+            str('hosts', 'Count visits on these domains', { list: true, description: 'Subdomains count too. Other hosts (localhost, github.io) load nothing.' }),
+          ]),
           block('legal', 'Legal', [str('company'), str('cui'), str('register'), str('euid'), str('incorporated'), str('seat')]),
         ],
       },

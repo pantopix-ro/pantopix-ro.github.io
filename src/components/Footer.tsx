@@ -1,5 +1,6 @@
 import { Mark } from './Logo';
 import { tf } from '@/lib/tf';
+import { OPEN_EVENT } from './Analytics';
 
 export default function Footer({ s }: { s: any }) {
   const L = s.legal;
@@ -27,7 +28,8 @@ export default function Footer({ s }: { s: any }) {
           <p>
             <a href={s.group} target="_blank" rel="noopener">PANTOPIX GmbH &amp; Co. KG</a><br />
             <a href={s.linkedin} target="_blank" rel="noopener">LinkedIn</a><br />
-            <a href="/privacy/">Privacy policy</a> · <a href="/impressum/">Impressum</a>
+            <a href="/privacy/">Privacy policy</a> · <a href="/impressum/">Impressum</a><br />
+            <button type="button" className="link-btn" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>Cookie settings</button>
           </p>
         </div>
         <div className="legal"><span>© {new Date().getFullYear()} {L.company}</span><span>pantopix.ro</span></div>

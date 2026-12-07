@@ -75,6 +75,14 @@ A new section type takes two steps: a template in `homeSections` in `tina/config
 
 Without the two secrets the site builds the same way, but leaves `/admin/` out.
 
+## Analytics
+
+Google Analytics 4, measurement ID `G-4ZJQBWYN5M`, the same one the Wix site used (property 558281971). The ID and the domains it runs on are in Site settings → Analytics. Leaving the ID empty turns analytics and the banner off.
+
+- Nothing from Google loads until a visitor accepts the cookie banner. Decline, or a later withdrawal under "Cookie settings" in the footer, loads nothing and deletes the GA cookies. The choice is kept for 12 months.
+- Only the domains listed (`pantopix.ro`, with subdomains) load it, so localhost, github.io and the TinaCMS preview don't count as visits.
+- Code: `src/components/Analytics.tsx`. The privacy policy describes it; update both together.
+
 ## Forms
 
 GitHub Pages has no server. The audit form opens the visitor's mail program, addressed to salut@pantopix.com, with the request filled in. To receive submissions directly, point `src/components/AuditForm.tsx` at a form service, then update the privacy policy.
