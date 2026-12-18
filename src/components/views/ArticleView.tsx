@@ -18,7 +18,9 @@ export default function ArticleView({ page, more }: { page: TinaProps; more: Mor
   const nodes: any[] = d.body?.children ?? [];
   const toc = nodes.filter((n) => n.type === 'h2').map((n) => ({ id: slug(plain(n)), text: plain(n) }));
   const cut = (d.title ?? '').indexOf(':');
-  const [head, rest] = cut > 0 ? [d.title.slice(0, cut + 1), d.title.slice(cut + 1)] : [d.title, ''];
+  // non-breaking hyphens, so a word like e-Factura stays on one line in the big title
+  const nb = (t: string) => t.replace(/-/g, '\u2011');
+  const [head, rest] = (cut > 0 ? [d.title.slice(0, cut + 1), d.title.slice(cut + 1)] : [d.title ?? '', '']).map(nb);
   const faq = (d.faq ?? []).filter(Boolean);
   const checks = (d.checklist?.items ?? []).filter(Boolean);
   if (d.checklist?.title && checks.length) toc.push({ id: 'checklist', text: d.checklist.title });
@@ -87,9 +89,10 @@ export default function ArticleView({ page, more }: { page: TinaProps; more: Mor
               </nav>
             )}
             <div className="art-cta">
-              <span className="lbl">Free audit</span>
+              <span className="lbl" data-tina-field={tf(d, 'ctaTitle')}>{d.ctaTitle || 'Free audit'}</span>
               <p data-tina-field={tf(d, 'ctaText')}>{d.ctaText || 'In five working days we review the two areas you choose and send a written report with the changes worth making first.'}</p>
-              <a className="btn primary" href="/audit/">Book your free audit</a>
+              {/* another website opens in a new tab, as on the insights cards */}
+              <a className="btn primary" href={d.ctaLink || '/audit/'} data-tina-field={tf(d, 'ctaButton')} {...(/^https?:/.test(d.ctaLink ?? '') ? { target: '_blank', rel: 'noopener' } : {})}>{d.ctaButton || 'Book your free audit'}</a>
             </div>
           </aside>
         </div>
