@@ -413,3 +413,7 @@ nav.main a[aria-current=page]{border-bottom-color:var(--coral)}
 @media (max-width:700px){.art-hero .wrap{padding-block:40px 56px}.art-main .wrap{padding-block:40px 64px}.art-more .wrap{padding-block:56px}.art-body{font-size:17.5px}.art-body>p:first-child{font-size:20px}}
 .art-body>ul,.art-body>ol{margin:0;padding-left:26px;display:grid;gap:8px}
 .art-body>ul li p,.art-body>ol li p{margin:0}
+/* Insights cards: author line and button sit at the bottom, so they line up across a row */
+.posts .post{display:flex;flex-direction:column}
+.posts .post .meta{margin-top:auto}
+.posts .post .read{align-self:flex-start}
