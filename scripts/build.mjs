@@ -26,7 +26,7 @@ if (!cloud) fs.rmSync('out/admin', { recursive: true, force: true });
 
 // Pages served without a trailing slash. GitHub Pages serves /name from name.html, while a folder
 // (name/index.html) only answers at /name/. So these pages are moved out of their folders after the build.
-for (const name of ['insights-mihnea-lazar-interview', 'insights-bogdan-rad-interview-graph', 'insights-bogdan-rad-interview-kaisha', 'insights-silviu-ciora-interview-pim', 'insights-anuta-rad-navigator']) {
+for (const name of ['insights-mihnea-lazar-interview', 'insights-bogdan-rad-interview-graph', 'insights-bogdan-rad-interview-kaisha', 'insights-silviu-ciora-interview-pim', 'insights-anuta-rad-navigator', 'insights-serena-nica-interview']) {
   const dir = `out/${name}`;
   if (!fs.existsSync(`${dir}/index.html`)) continue;
   // Next adds the slash to the page's own canonical address too (trailingSlash in next.config)
