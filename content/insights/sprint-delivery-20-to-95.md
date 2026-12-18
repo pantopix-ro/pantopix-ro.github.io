@@ -7,5 +7,7 @@ author: Mihnea Lazăr
 readTime: 5
 order: 1
 draft: true
+link: /insights-mihnea-lazar-interview/
+linkLabel: Read the article →
 review: "Wix title said 'on a graph-based PIM project'. Reworded to keep PIM off the site. Paste the full text from Wix before publishing."
 ---

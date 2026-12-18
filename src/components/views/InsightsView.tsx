@@ -18,10 +18,16 @@ export default function InsightsView({ list }: { list: TinaProps }) {
             <span className="tag" data-tina-field={tf(p, 'category')}>{p.category}</span>
             <h3 data-tina-field={tf(p, 'title')}>{p.title}</h3>
             <p data-tina-field={tf(p, 'summary')}>{p.summary}</p>
-            <span className="meta">{p.author} · {p.readTime} min read{p.draft ? ' · coming soon' : ''}</span>
+            <span className="meta">{p.author} · {p.readTime} min read{p.draft && !p.link ? ' · coming soon' : ''}</span>
+            {p.link && (
+              <a className="btn primary read" href={p.link} target="_blank" rel="noopener" data-tina-field={tf(p, 'linkLabel')}>
+                {p.linkLabel || 'Read the article →'}<span className="sr-only"> (opens in a new window)</span>
+              </a>
+            )}
           </>
         );
-        return p.draft
+        // a card with its own button can't be a link itself
+        return p.draft || p.link
           ? <article className="post" key={slug}>{inner}</article>
           : <a className="post" key={slug} href={'/insights/' + slug + '/'}>{inner}</a>;
       })}

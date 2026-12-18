@@ -350,3 +350,6 @@ nav.main a[aria-current=page]{border-bottom-color:var(--coral)}
 .consent-actions .btn{flex:1;justify-content:center;padding:10px 16px 8px}
 .consent .btn.outline{color:var(--slate)}
 .link-btn{font:inherit;color:var(--on-navy);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+/* Insights card button, for an article hosted elsewhere */
+.post .read{justify-self:start;margin-top:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

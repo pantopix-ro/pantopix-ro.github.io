@@ -106,6 +106,8 @@ export default defineConfig({
           { type: 'number', name: 'readTime', label: 'Minutes to read' },
           { type: 'number', name: 'order', label: 'Order' },
           { type: 'boolean', name: 'draft', label: 'Draft (shows as "coming soon", no page)' },
+          str('link', 'Article link', { description: 'Optional. Adds a button to the card on /insights/ that opens this address in a new window, e.g. an article hosted elsewhere.' }),
+          str('linkLabel', 'Button text', { description: 'Defaults to "Read the article →".' }),
           text('review', 'Note for reviewers (not shown)'),
           { type: 'rich-text', name: 'body', label: 'Body', isBody: true },
         ],
