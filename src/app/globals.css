@@ -411,3 +411,5 @@ nav.main a[aria-current=page]{border-bottom-color:var(--coral)}
 .art-hero,.art-main,.art-more{padding-block:0}
 .art-hero h1{text-wrap:pretty}
 @media (max-width:700px){.art-hero .wrap{padding-block:40px 56px}.art-main .wrap{padding-block:40px 64px}.art-more .wrap{padding-block:56px}.art-body{font-size:17.5px}.art-body>p:first-child{font-size:20px}}
+.art-body>ul,.art-body>ol{margin:0;padding-left:26px;display:grid;gap:8px}
+.art-body>ul li p,.art-body>ol li p{margin:0}
