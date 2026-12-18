@@ -37,7 +37,7 @@
       {
         "name": "Build",
         "when": "Every week",
-        "text": "Demo on Friday, written update, the same engineers on your code."
+        "text": "A demo every sprint, a written update, the same engineers on your code."
       },
       {
         "name": "Handover",

@@ -9,42 +9,43 @@ const text = (name: string, label = name) => str(name, label, { ui: { component:
 const list = (name: string, label: string, fields: any[]) => ({ type: 'object' as const, name, label, list: true, fields });
 const block = (name: string, label: string, fields: any[]) => ({ type: 'object' as const, name, label, fields });
 
-// Homepage sections. Each template has a component in src/components/blocks/ with the same name.
-// The first group is the homepage as designed; the second is general-purpose, for new content.
+// Homepage sections. Each template has a component with the same name: the homepage's own in
+// src/components/home/sections.tsx, the general-purpose ones in src/components/blocks/.
 const bg = str('background', 'Background', { options: [{ value: 'white', label: 'White' }, { value: 'paper', label: 'Light grey' }, { value: 'navy', label: 'Navy' }] });
 const anchor = str('anchor', 'Anchor', { description: 'Optional. Lets links jump here, e.g. "pricing" for /#pricing.' });
 const rich = (name: string, label: string) => ({ type: 'rich-text' as const, name, label });
 const labelled = (prefix: string, key = 'title') => ({ itemProps: (item: any) => ({ label: item?.[key] ? `${prefix}: ${item[key]}` : prefix }) });
 
 const homeSections: any[] = [
+  // The homepage as designed. Each keeps the anchor the header menu links to, so keep one of each.
   {
-    name: 'hero', label: 'Hero (with live event stream)', ui: labelled('Hero'),
-    fields: [str('parent', 'Parent badge'), str('title', 'Title'), str('titleAccent', 'Title, coral part'), text('lede', 'Lede'), text('canvasLabel', 'Animation description for screen readers'), list('facts', 'Facts', [str('value'), str('label')])],
+    name: 'wxHero', label: 'Hero, with menu and live architecture', ui: labelled('Hero', 'accent1'),
+    fields: [str('line1', 'Title, line 1'), str('accent1', 'Title, coral part 1'), str('line2', 'Title, line 2'), str('accent2', 'Title, coral part 2'), str('caption', 'Caption under the animation')],
   },
   {
-    name: 'offers', label: 'Offers', ui: labelled('Offers'),
+    name: 'wxServices', label: 'Services (metro map)', ui: labelled('Services'),
     fields: [
-      str('eyebrow'), str('title'), text('intro'),
-      list('items', 'Offers', [str('id', 'Metro line id', { options: ['new', 'existing', 'team'] }), str('name'), text('situation'), text('text'), text('get', 'You get'), str('who', 'For')]),
-      block('addons', 'Add-ons', [str('title'), list('items', 'Add-ons', [str('name'), text('text')])]),
+      str('title'), str('hint', 'Hint on touch screens'), text('mapLabel', 'Map description for screen readers'),
+      { ...list('items', 'Offers', [
+        str('id', 'Metro line', { options: [{ value: 'new', label: 'Product development line' }, { value: 'existing', label: 'Stabilise and scale line' }, { value: 'team', label: 'Team augmentation line' }], description: 'Each offer sits on one line of the map; the stops come from the map itself.' }),
+        str('name', 'Badge'), str('short', 'Short line under the title'), text('situation'), text('text'), text('get', 'You get'), str('who', 'For'),
+        str('uses', 'Capabilities it uses', { list: true, options: ['web', 'backend', 'cloud', 'ai'] }),
+      ]), ui: labelled('Offer', 'name') },
     ],
   },
-  { name: 'expertise', label: 'What we build with', ui: labelled('What we build with'), fields: [str('eyebrow'), str('title'), text('intro'), list('groups', 'Groups', [str('name'), str('items', 'Technologies')])] },
   {
-    name: 'work', label: 'Own product and case studies', ui: labelled('Work'),
-    fields: [
-      str('eyebrow'), str('title'),
-      block('product', 'Own product', [str('name'), text('text'), str('url'), str('linkLabel'), list('numbers', 'Numbers', [str('value'), str('label')]), str('source')]),
-      list('cases', 'Case studies', [str('metric'), str('unit'), str('title'), str('built'), str('result'), str('stack'), str('by')]),
-    ],
+    name: 'wxTech', label: 'Technologies (logo rows)', ui: labelled('Technologies'),
+    fields: [str('title'), { ...list('groups', 'Rows', [
+      str('id', 'Row speed and direction', { options: ['ai', 'cloud', 'web', 'backend'] }), str('name', 'Row name'),
+      str('logos', 'Logos (names from src/components/stackIcons.ts)', { list: true }),
+    ]), ui: labelled('Row', 'name') }],
   },
-  { name: 'route', label: 'Route (metro map)', ui: labelled('Route'), fields: [str('eyebrow'), str('title'), text('intro')] },
-  { name: 'faq', label: 'FAQ', ui: labelled('FAQ'), fields: [str('eyebrow'), str('title'), list('items', 'Questions', [str('q', 'Question'), text('a', 'Answer')])] },
-  {
-    name: 'contact', label: 'Contact and audit form', ui: labelled('Contact'),
-    fields: [str('eyebrow', 'Eyebrow', { description: 'Leave the three fields empty to use Site settings → Contact section.' }), str('title'), text('text')],
-  },
+  { name: 'wxProducts', label: 'Products', ui: labelled('Products'), fields: [str('title', 'Title', { description: 'The product cards are in src/components/Products.tsx.' })] },
+  { name: 'wxTeam', label: 'Team (photo carousel)', ui: labelled('Team'), fields: [str('title', 'Title', { description: 'Group photos come from public/team/group; the file name sets order and caption.' })] },
+  { name: 'wxInsights', label: 'Insights (latest articles)', ui: labelled('Insights'), fields: [str('title')] },
+  { name: 'wxContact', label: 'Contact (call and note form)', ui: labelled('Contact'), fields: [str('title'), text('lead')] },
 
+  // General-purpose sections, for new content
   {
     name: 'text', label: 'Text section', ui: { ...labelled('Text'), defaultItem: { background: 'white', title: 'Section title' } },
     fields: [bg, anchor, str('eyebrow'), str('title'), rich('body', 'Text')],

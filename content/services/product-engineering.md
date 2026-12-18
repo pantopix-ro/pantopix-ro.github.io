@@ -19,4 +19,4 @@ We build the product your customers use: the web app, the mobile app and the bac
 
 ## How it starts
 
-With the free audit, or a 30-minute call. Then a discovery week, and a demo every Friday after that.
+With the free audit, or a 30-minute call. Then a discovery week, and a demo at the end of every sprint after that.

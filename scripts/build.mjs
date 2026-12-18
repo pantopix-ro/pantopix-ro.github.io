@@ -16,6 +16,9 @@ const args = cloud
   ? ['build', '--content=local', ...ports, '-c', next]
   : ['build', '--local', '--skip-cloud-checks', ...ports, '-c', next];
 
+// Next keeps fetch responses in .next/cache between builds, which would serve the previous build's content.
+fs.rmSync('.next/cache/fetch-cache', { recursive: true, force: true });
+
 console.log(cloud ? 'Tina Cloud credentials found: building with the live editor at /admin/.' : 'No Tina Cloud credentials: building without /admin/.');
 const r = spawnSync('tinacms', args, { stdio: 'inherit', shell: true });
 if (r.status !== 0) process.exit(r.status ?? 1);

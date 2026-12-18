@@ -7,3 +7,6 @@ public/admin/
 *.tsbuildinfo
 next-env.d.ts
 .env*
+
+# full-size team photos with camera and GPS data; the site uses the stripped copies in public/team/group
+assets/team-photos/
