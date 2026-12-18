@@ -7,7 +7,7 @@ author: Andrei Milaș
 readTime: 5
 order: 8
 draft: true
-link: /insights-andrei-milas-interview-extraction
+link: /insights-andrei-milas-interview1
 linkLabel: Read the article →
 review: "Design title was 'From PDFs to structured data: rules where possible, AI where needed'. Still open from the design: add a concrete figure to The result (documents or pages processed, or the share handled without AI)."
 kicker: From our projects · Interview with Andrei Milaș
