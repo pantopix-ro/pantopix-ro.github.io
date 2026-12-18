@@ -20,8 +20,9 @@ export default function InsightsView({ list }: { list: TinaProps }) {
             <p data-tina-field={tf(p, 'summary')}>{p.summary}</p>
             <span className="meta">{p.author} · {p.readTime} min read{p.draft && !p.link ? ' · coming soon' : ''}</span>
             {p.link && (
-              <a className="btn primary read" href={p.link} target="_blank" rel="noopener" data-tina-field={tf(p, 'linkLabel')}>
-                {p.linkLabel || 'Read the article →'}<span className="sr-only"> (opens in a new window)</span>
+              // a page on this site opens in the same tab; an address elsewhere opens a new one
+              <a className="btn primary read" href={p.link} data-tina-field={tf(p, 'linkLabel')} {...(/^https?:/.test(p.link) ? { target: '_blank', rel: 'noopener' } : {})}>
+                {p.linkLabel || 'Read the article →'}{/^https?:/.test(p.link) && <span className="sr-only"> (opens in a new window)</span>}
               </a>
             )}
           </>

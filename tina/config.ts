@@ -96,7 +96,14 @@ export default defineConfig({
       {
         name: 'insights', label: 'Insights', path: 'content/insights', format: 'md',
         // Drafts have no page yet, so they open in the plain form editor.
-        ui: { router: ({ document }: any) => ((document._values ?? document).draft ? undefined : `/insights/${document._sys.filename}/`) },
+        // An article with its own page on this site (Article link starting with /) opens there; other drafts have no page yet.
+        ui: {
+          router: ({ document }: any) => {
+            const d = document._values ?? document;
+            if (typeof d.link === 'string' && d.link.startsWith('/')) return d.link;
+            return d.draft ? undefined : `/insights/${document._sys.filename}/`;
+          },
+        },
         fields: [
           str('title', 'Title', { isTitle: true, required: true }),
           str('category', 'Category'),
@@ -106,8 +113,15 @@ export default defineConfig({
           { type: 'number', name: 'readTime', label: 'Minutes to read' },
           { type: 'number', name: 'order', label: 'Order' },
           { type: 'boolean', name: 'draft', label: 'Draft (shows as "coming soon", no page)' },
-          str('link', 'Article link', { description: 'Optional. Adds a button to the card on /insights/ that opens this address in a new window, e.g. an article hosted elsewhere.' }),
+          str('link', 'Article link', { description: 'Optional. Adds a button to the card on /insights/. A page on this site (starting with /) opens in the same tab; an address elsewhere (https://…) opens a new one.' }),
           str('linkLabel', 'Button text', { description: 'Defaults to "Read the article →".' }),
+          // Used by article pages with their own design (src/components/views/ArticleView.tsx)
+          str('kicker', 'Line above the title'),
+          text('lede', 'Lede under the title'),
+          str('role', 'Author role'),
+          text('authorBio', 'Author box text'),
+          block('checklist', 'Checklist box', [str('title'), text('intro'), str('items', 'Questions', { list: true })]),
+          { ...list('faq', 'FAQ', [str('q', 'Question'), text('a', 'Answer')]), ui: { itemProps: (i: any) => ({ label: i?.q || 'Question' }) } },
           text('review', 'Note for reviewers (not shown)'),
           { type: 'rich-text', name: 'body', label: 'Body', isBody: true },
         ],

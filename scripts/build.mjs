@@ -23,3 +23,14 @@ console.log(cloud ? 'Tina Cloud credentials found: building with the live editor
 const r = spawnSync('tinacms', args, { stdio: 'inherit', shell: true });
 if (r.status !== 0) process.exit(r.status ?? 1);
 if (!cloud) fs.rmSync('out/admin', { recursive: true, force: true });
+
+// Pages served without a trailing slash. GitHub Pages serves /name from name.html, while a folder
+// (name/index.html) only answers at /name/. So these pages are moved out of their folders after the build.
+for (const name of ['insights-mihnea-lazar-interview']) {
+  const dir = `out/${name}`;
+  if (!fs.existsSync(`${dir}/index.html`)) continue;
+  // Next adds the slash to the page's own canonical address too (trailingSlash in next.config)
+  const html = fs.readFileSync(`${dir}/index.html`, 'utf8').replaceAll(`/${name}/"`, `/${name}"`);
+  fs.writeFileSync(`out/${name}.html`, html);
+  fs.rmSync(dir, { recursive: true, force: true });
+}
