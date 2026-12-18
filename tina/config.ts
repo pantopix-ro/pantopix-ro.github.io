@@ -120,6 +120,7 @@ export default defineConfig({
           text('lede', 'Lede under the title'),
           str('role', 'Author role'),
           text('authorBio', 'Author box text'),
+          text('ctaText', 'Free audit box text'),
           block('checklist', 'Checklist box', [str('title'), text('intro'), str('items', 'Questions', { list: true })]),
           { ...list('faq', 'FAQ', [str('q', 'Question'), text('a', 'Answer')]), ui: { itemProps: (i: any) => ({ label: i?.q || 'Question' }) } },
           text('review', 'Note for reviewers (not shown)'),

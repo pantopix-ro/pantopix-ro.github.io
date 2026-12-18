@@ -88,7 +88,7 @@ export default function ArticleView({ page, more }: { page: TinaProps; more: Mor
             )}
             <div className="art-cta">
               <span className="lbl">Free audit</span>
-              <p>Are your sprints delivering what you plan? In five working days we review the two areas you choose and send a written report with the changes worth making first.</p>
+              <p data-tina-field={tf(d, 'ctaText')}>{d.ctaText || 'In five working days we review the two areas you choose and send a written report with the changes worth making first.'}</p>
               <a className="btn primary" href="/audit/">Book your free audit</a>
             </div>
           </aside>
