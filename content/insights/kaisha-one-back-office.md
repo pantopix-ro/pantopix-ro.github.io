@@ -12,7 +12,8 @@ linkLabel: Read the article →
 review: "Author name fixed from 'Bogndan Rad'. Still open from the design: add a concrete figure to The result (companies using Kaisha or invoices sent through e-Factura)."
 kicker: From our projects · Interview with Bogdan Rad
 lede: "Why small Romanian companies end up with too many tools, and how we built Kaisha: e-Factura invoicing, time tracking and people in one app."
-authorBio: Pantopix RO. Works on Kaisha, including the e-Factura integration.
+role: Developer & CEO
+authorBio: Developer & CEO at Pantopix RO. Works on Kaisha, including the e-Factura integration.
 ctaTitle: Try Kaisha
 ctaText: Still using separate tools for invoicing, time tracking and people? Try Kaisha and see how it all looks in one place, with e-Factura built in.
 ctaButton: Discover Kaisha
