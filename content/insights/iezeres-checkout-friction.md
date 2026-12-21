@@ -13,6 +13,8 @@ review: "Iezeres status is still open. Still open from the design: add the measu
 kicker: From our projects · Interview with Silviu Ciora
 lede: Why checkout friction is easy to miss, and the three UX changes we made to Iezeres’ checkout and navigation to help more visitors complete their order.
 role: UI/UX Design
+photo: /team/individual/silviu.jpg
+heroPhoto: /team/portraits/silviu.webp
 authorBio: UI/UX design and business development at Pantopix RO. Designed the new checkout and navigation for Iezeres.
 ctaTitle: Free audit
 ctaText: Do you have a website, portal or app where customers drop off before ordering? With our free audit, we review Product and UX and tell you where you’re losing customers and what’s worth changing first.
