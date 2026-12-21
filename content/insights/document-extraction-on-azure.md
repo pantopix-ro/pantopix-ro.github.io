@@ -13,6 +13,8 @@ review: "Design title was 'From PDFs to structured data: rules where possible, A
 kicker: From our projects · Interview with Andrei Milaș
 lede: Why extracting data from PDFs at scale is hard, and how we combined deterministic processing with Azure Document Intelligence to balance accuracy, speed and cost.
 role: Cloud & Software Engineer
+photo: /team/individual/andrei.jpg
+heroPhoto: /team/portraits/andrei.webp
 authorBio: Works as Cloud & Software Engineer at Pantopix RO. Designed the architecture of the document extraction pipeline on Azure.
 ctaTitle: Free audit
 ctaText: Do you have large volumes of documents you want to turn into structured, usable data? With our free audit, we review AI features and tell you where AI makes sense, where simpler processing is enough, and what to start with.

@@ -423,7 +423,7 @@ nav.main a[aria-current=page]{border-bottom-color:var(--coral)}
 .art-hero .wrap>:not(.art-hero-photo){position:relative;z-index:1}
 .art-hero-photo{display:none}
 @media (min-width:901px){
-  .art-hero.has-photo .art-hero-photo{display:block;position:absolute;right:-76px;bottom:0;height:min(535px,calc(100% - 28px));width:auto;aspect-ratio:582/535;max-width:none;object-fit:cover;object-position:0 0;pointer-events:none;z-index:0}
+  .art-hero.has-photo .art-hero-photo{display:block;position:absolute;right:-76px;bottom:0;height:min(535px,calc(100% - 28px));width:auto;max-width:none;pointer-events:none;z-index:0}
   .art-hero.has-photo .wrap>:not(.art-hero-photo){max-width:824px}
 }
 img.avatar{object-fit:cover}
