@@ -29,7 +29,7 @@ function WxHero({ b, s, f }: P) {
     <section className="wx-hero" id="top" data-tina-field={f}>
       <header className="wx-head">
         <div className="wx-wrap">
-          <a href="/" className="wx-logo"><img src="/classic/logo.png" alt="PANTOPIX RO" width={190} height={36} /></a>
+          <a href="/" className="wx-logo"><img src="/logo-site.png" alt="PANTOPIX Romania" width={304} height={59} /></a>
           <ClassicNav />
           <a className="wx-talk" href="#contact">Let&apos;s talk</a>
         </div>

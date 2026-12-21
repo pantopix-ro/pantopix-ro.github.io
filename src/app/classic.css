@@ -10,7 +10,7 @@
 /* Header and hero */
 .wx-hero{background:#051223;color:#fff;position:relative}
 .wx-head .wx-wrap{display:flex;align-items:center;gap:28px;padding-block:22px;border-bottom:1px solid rgba(255,255,255,.35)}
-.wx-logo img{display:block;height:30px;width:auto}
+.wx-logo img{display:block;height:40px;width:auto}
 .wx-nav{margin-left:18px}
 .wx-head nav{display:flex;gap:30px}
 .wx-head nav a{color:#fff;text-decoration:none;font:400 14px "Josefin Sans",sans-serif;letter-spacing:.04em;padding-block:6px}
@@ -36,7 +36,7 @@
 @media (max-width:900px){
   .wx-head{position:relative;z-index:20}
   .wx-head .wx-wrap{gap:14px}
-  .wx-logo img{height:24px}
+  .wx-logo img{height:32px}
   .wx-talk{padding:7px 16px 5px;white-space:nowrap}
   .wx-nav{order:3;margin-left:0}
   .wx-menu{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 6px;color:#fff;font:400 14px "Josefin Sans",sans-serif;letter-spacing:.04em}
