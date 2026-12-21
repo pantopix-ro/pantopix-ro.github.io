@@ -28,7 +28,9 @@ export default function ArticleView({ page, more }: { page: TinaProps; more: Mor
 
   return (
     <>
-      <section className="art-hero">
+      <section className={'art-hero' + (d.heroPhoto ? ' has-photo' : '')}>
+        {/* a cut-out portrait standing on the bottom edge, right of the text (wide screens only) */}
+        {d.heroPhoto && <img className="art-hero-photo" src={d.heroPhoto} alt="" data-tina-field={tf(d, 'heroPhoto')} />}
         <div className="wrap">
           <nav aria-label="Breadcrumb" className="art-crumb"><a href="/insights/">Insights</a> <span aria-hidden="true">/</span> <span data-tina-field={tf(d, 'category')}>{d.category}</span></nav>
           {d.kicker && <p className="art-kicker" data-tina-field={tf(d, 'kicker')}>{d.kicker}</p>}
@@ -73,7 +75,9 @@ export default function ArticleView({ page, more }: { page: TinaProps; more: Mor
             )}
 
             <div className="art-author">
-              <span className="avatar" aria-hidden="true">{initials(d.author ?? '')}</span>
+              {d.photo
+                ? <img className="avatar" src={d.photo} alt="" data-tina-field={tf(d, 'photo')} />
+                : <span className="avatar" aria-hidden="true">{initials(d.author ?? '')}</span>}
               <div>
                 <b>{d.author}</b>
                 {d.authorBio && <p data-tina-field={tf(d, 'authorBio')}>{d.authorBio}</p>}

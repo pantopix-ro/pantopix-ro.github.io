@@ -120,6 +120,8 @@ export default defineConfig({
           text('lede', 'Lede under the title'),
           str('role', 'Author role'),
           text('authorBio', 'Author box text'),
+          { type: 'image', name: 'photo', label: 'Author photo (round, in the author box)' },
+          { type: 'image', name: 'heroPhoto', label: 'Header photo', description: 'A cut-out portrait (transparent PNG or WebP) shown on the right of the dark header on wide screens.' },
           str('ctaTitle', 'Side box label', { description: 'Defaults to "Free audit".' }),
           text('ctaText', 'Side box text'),
           str('ctaButton', 'Side box button', { description: 'Defaults to "Book your free audit".' }),
