@@ -1,10 +1,10 @@
 'use client';
 // Insights on the homepage: the articles from /insights/ in one row that scrolls sideways. It scrolls with a trackpad
-// swipe, a finger or the arrow buttons; with the keyboard, focus the row and use the arrow keys. The buttons grey out at either end. Drafts show as
-// "Coming soon" and do not link, the same as on the Insights page.
+// swipe, a finger or the arrow buttons; with the keyboard, focus the row and use the arrow keys. The buttons grey out at either end.
+// Each card links to its article (the insight's Article link, else its own page) and ends with a "Read more" button.
 import { useEffect, useRef, useState } from 'react';
 
-export type Post = { slug: string; title: string; summary: string; category: string; author: string; readTime: number; badge: string; draft: boolean };
+export type Post = { slug: string; title: string; summary: string; category: string; author: string; readTime: number; badge: string; draft: boolean; link?: string };
 
 export default function InsightsRow({ posts }: { posts: Post[] }) {
   const box = useRef<HTMLUListElement>(null);
@@ -44,12 +44,15 @@ export default function InsightsRow({ posts }: { posts: Post[] }) {
               <span className="tag">{p.category}</span>
               <h3>{p.title}</h3>
               <p>{p.summary}</p>
-              <span className="meta">{p.author} · {p.readTime} min read{p.draft ? ' · Coming soon' : ''}</span>
+              <span className="meta">{p.author} · {p.readTime} min read</span>
             </>
           );
+          const href = p.link || (p.draft ? '' : '/insights/' + p.slug + '/');
           return (
             <li key={p.slug}>
-              {p.draft ? <article className="card">{inner}</article> : <a className="card" href={'/insights/' + p.slug + '/'}>{inner}</a>}
+              {href
+                ? <a className="card" href={href}>{inner}<span className="more" aria-hidden="true">Read more →</span></a>
+                : <article className="card">{inner}</article>}
             </li>
           );
         })}

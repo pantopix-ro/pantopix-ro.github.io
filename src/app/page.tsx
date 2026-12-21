@@ -68,7 +68,7 @@ export default async function Home() {
     photos: groupPhotos(),
     previews: previews(),
     // the articles from /insights/, newest order first
-    posts: collection('insights').map((d: any) => ({ slug: d.slug, title: d.title, summary: d.summary, category: d.category, author: d.author, readTime: d.readTime, badge: d.badge, draft: !!d.draft })),
+    posts: collection('insights').map((d: any) => ({ slug: d.slug, title: d.title, summary: d.summary, category: d.category, author: d.author, readTime: d.readTime, badge: d.badge, draft: !!d.draft, link: d.link || '' })),
   };
   return <HomeView page={page} s={site.data.site} x={x} />;
 }

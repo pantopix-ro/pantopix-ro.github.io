@@ -470,3 +470,6 @@
 @media (hover:none){.wx-tech .wx-stick,.wx-team .wx-stick{opacity:1;pointer-events:auto}}
 @media (prefers-reduced-motion:reduce){.wx-tech .wx-stick,.wx-team .wx-stick{transition:none}}
 .wx-foot .link-btn{color:#8fbcff;min-height:32px;font-size:12px}
+/* "Read more" button at the bottom of each insights card (the whole card is the link) */
+.wx-ins-row .more{align-self:flex-start;margin-top:4px;display:inline-flex;align-items:center;padding:10px 18px 8px;border-radius:6px;background:var(--amber);color:#051223;font:600 14px "Josefin Sans",sans-serif;letter-spacing:.02em;transition:background .15s}
+.wx-ins-row a.card:hover .more{background:#ffd79f}
