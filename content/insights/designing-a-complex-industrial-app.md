@@ -11,13 +11,16 @@ link: /insights-silviu-ciora-interview-pim
 linkLabel: Read the article →
 review: "Wix title was 'Designing a PIM from scratch: how we made a complex industrial catalog easy to manage'. Reworded. The article text names the PIM project."
 kicker: From our projects · Interview with Silviu Ciora
+headline: "Designing a PIM from scratch: how we made a complex industrial catalog easy to manage"
+titleAccent: complex industrial catalog
 lede: "How we designed a PIM interface for a compressor manufacturer: three-level navigation, role-based areas, and design as coordination between engineers and developers."
 role: UI/UX Design
 photo: /team/individual/silviu.jpg
 heroPhoto: /team/portraits/silviu.webp
 authorBio: UI/UX design and business development at Pantopix RO. Designed the full interface of the PIM system described in this article.
 ctaTitle: Free audit
-ctaText: Is your product data scattered across systems? We review your product data and catalog and tell you where time is lost and whether a PIM is worth it.
+ctaHeading: Is your product data scattered across systems?
+ctaText: We review your product data and catalog and tell you where time is lost and whether a PIM is worth it.
 checklist:
   title: Signs your product catalog needs a PIM
   items:
@@ -56,9 +59,9 @@ Before designing a single screen, we decided how people would move through the p
 
 We chose a three-level structure: a main menu at the top, a first side menu and a second side menu. At the top, users choose the area they work in; in the first side menu, they reach the section; in the second, the detail. Every level answers one question: where am I, what am I working on, and which part of it.
 
-1. **Top menu:** choose the area
-2. **First side menu:** reach the section
-3. **Second side menu:** open the detail
+1. **Top menu** Choose the area
+2. **First side menu** Reach the section
+3. **Second side menu** Open the detail
 
 ### Four main areas
 

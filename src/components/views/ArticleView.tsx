@@ -11,16 +11,39 @@ const plain = (n: any): string => (n?.text ?? '') + (n?.children ?? []).map(plai
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 
+// A numbered list whose items all start in bold ("1. **Top menu** Choose the area") shows as numbered steps
+// side by side in a grey box, as in the PIM article design.
+const lineOf = (li: any) => li?.children?.find((c: any) => c.type === 'lic' || c.type === 'p') ?? li;
+const isSteps = (n: any) => n.type === 'ol' && n.children?.length > 1 && n.children.every((li: any) => lineOf(li)?.children?.[0]?.bold);
+function Steps({ node }: { node: any }) {
+  return (
+    <div className="art-steps">
+      {node.children.map((li: any, i: number) => {
+        const parts: any[] = lineOf(li)?.children ?? [];
+        const label = parts.filter((t) => t.bold).map(plain).join('').replace(/:\s*$/, '');
+        const text = parts.filter((t) => !t.bold).map(plain).join('').replace(/^[\s:]+/, '');
+        return <div key={i}><span className="n">{i + 1}</span><b>{label}</b><span>{text}</span></div>;
+      })}
+    </div>
+  );
+}
+
 export type MorePost = { title: string; category: string; author: string; href: string };
 
 export default function ArticleView({ page, more }: { page: TinaProps; more: MorePost[] }) {
   const d = useTina(page).data.insights;
   const nodes: any[] = d.body?.children ?? [];
   const toc = nodes.filter((n) => n.type === 'h2').map((n) => ({ id: slug(plain(n)), text: plain(n) }));
-  const cut = (d.title ?? '').indexOf(':');
+  // The big title: Headline if set (else the card title). The coral part is "Coral part of the headline" when it
+  // appears in it, else everything after the first colon.
+  const h1: string = d.headline || d.title || '';
   // non-breaking hyphens, so a word like e-Factura stays on one line in the big title
   const nb = (t: string) => t.replace(/-/g, '\u2011');
-  const [head, rest] = (cut > 0 ? [d.title.slice(0, cut + 1), d.title.slice(cut + 1)] : [d.title ?? '', '']).map(nb);
+  const at = d.titleAccent ? h1.indexOf(d.titleAccent) : -1;
+  const cut = h1.indexOf(':');
+  const [head, accent, tail] = (at >= 0
+    ? [h1.slice(0, at), d.titleAccent, h1.slice(at + d.titleAccent.length)]
+    : cut > 0 ? [h1.slice(0, cut + 1), h1.slice(cut + 1), ''] : [h1, '', '']).map(nb);
   const faq = (d.faq ?? []).filter(Boolean);
   const checks = (d.checklist?.items ?? []).filter(Boolean);
   if (d.checklist?.title && checks.length) toc.push({ id: 'checklist', text: d.checklist.title });
@@ -29,12 +52,12 @@ export default function ArticleView({ page, more }: { page: TinaProps; more: Mor
   return (
     <>
       <section className={'art-hero' + (d.heroPhoto ? ' has-photo' : '')}>
-        {/* a cut-out portrait standing on the bottom edge, right of the text (wide screens only) */}
-        {d.heroPhoto && <img className="art-hero-photo" src={d.heroPhoto} alt="" data-tina-field={tf(d, 'heroPhoto')} />}
         <div className="wrap">
+          {/* a cut-out portrait standing on the bottom edge, behind the right end of the text (wider than 900px) */}
+          {d.heroPhoto && <img className="art-hero-photo" src={d.heroPhoto} alt="" data-tina-field={tf(d, 'heroPhoto')} />}
           <nav aria-label="Breadcrumb" className="art-crumb"><a href="/insights/">Insights</a> <span aria-hidden="true">/</span> <span data-tina-field={tf(d, 'category')}>{d.category}</span></nav>
           {d.kicker && <p className="art-kicker" data-tina-field={tf(d, 'kicker')}>{d.kicker}</p>}
-          <h1 data-tina-field={tf(d, 'title')}>{head}{rest && <span className="accent">{rest}</span>}</h1>
+          <h1 data-tina-field={tf(d, d.headline ? 'headline' : 'title')}>{head}{accent && <span className="accent">{accent}</span>}{tail}</h1>
           {d.lede && <p className="art-lede" data-tina-field={tf(d, 'lede')}>{d.lede}</p>}
           <p className="art-meta">
             <span><b data-tina-field={tf(d, 'author')}>{d.author}</b>{d.role && <> · <span data-tina-field={tf(d, 'role')}>{d.role}</span>, Pantopix RO</>}</span>
@@ -49,6 +72,7 @@ export default function ArticleView({ page, more }: { page: TinaProps; more: Mor
             {nodes.map((n, i) =>
               n.type === 'h2'
                 ? <h2 key={i} id={slug(plain(n))}>{plain(n)}</h2>
+                : isSteps(n) ? <Steps key={i} node={n} />
                 : <TinaMarkdown key={i} content={{ type: 'root', children: [n] }} />,
             )}
 
@@ -94,6 +118,7 @@ export default function ArticleView({ page, more }: { page: TinaProps; more: Mor
             )}
             <div className="art-cta">
               <span className="lbl" data-tina-field={tf(d, 'ctaTitle')}>{d.ctaTitle || 'Free audit'}</span>
+              {d.ctaHeading && <h2 data-tina-field={tf(d, 'ctaHeading')}>{d.ctaHeading}</h2>}
               <p data-tina-field={tf(d, 'ctaText')}>{d.ctaText || 'In five working days we review the two areas you choose and send a written report with the changes worth making first.'}</p>
               {/* another website opens in a new tab, as on the insights cards */}
               <a className="btn primary" href={d.ctaLink || '/audit/'} data-tina-field={tf(d, 'ctaButton')} {...(/^https?:/.test(d.ctaLink ?? '') ? { target: '_blank', rel: 'noopener' } : {})}>{d.ctaButton || 'Book your free audit'}</a>
