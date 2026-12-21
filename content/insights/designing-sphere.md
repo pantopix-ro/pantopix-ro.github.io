@@ -13,6 +13,8 @@ review: "Wix summary mentioned a knowledge graph; removed. The platform is a Gmb
 kicker: From our projects · Interview with Serena Nica
 lede: Why all-in-one knowledge tools are hard to design, and how we built the interface of a knowledge platform from scratch, together with the backend team.
 role: UI/UX Design
+photo: /team/individual/serena.jpg
+heroPhoto: /team/portraits/serena.webp
 authorBio: UI/UX Design at Pantopix RO. Designed the visual direction and interface of the knowledge platform together with the backend team.
 ctaTitle: Free audit
 ctaText: Do you want to use AI on top of your data and documentation, but don’t know where to start? With our free audit, we review AI features and tell you what’s ready and what’s worth organizing first.
