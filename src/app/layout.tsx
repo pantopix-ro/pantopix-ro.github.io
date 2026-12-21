@@ -18,7 +18,11 @@ export const metadata: Metadata = {
   title: { default: 'PANTOPIX RO · Senior software engineers in Cluj', template: '%s · PANTOPIX RO' },
   description: 'Web, mobile and SaaS products, platforms, AI features and cloud. A senior team in Cluj, part of the German PANTOPIX group since 2010.',
   openGraph: { siteName: 'PANTOPIX RO', type: 'website' },
-  icons: { icon: '/favicon.svg' },
+  // Tab icon and phone home-screen icon, from "PXro logo/Icon tab.png" (180x180)
+  icons: {
+    icon: [{ url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }, { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
