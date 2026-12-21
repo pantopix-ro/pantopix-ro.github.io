@@ -13,6 +13,8 @@ review: "Wix title was 'One source for product data: building the backend of a k
 kicker: From our projects · Interview with Bogdan Rad
 lede: Why scattered product data is hard to fix, and how we built a PIM backend on a knowledge graph, with one login and automatic asset sync.
 role: Developer & CEO
+photo: /team/individual/bogdan.jpg
+heroPhoto: /team/portraits/bogdan.webp
 authorBio: Developer & CEO at Pantopix RO. Built the central backend, login and asset sync of the knowledge-graph PIM.
 ctaText: Is your product data spread across several systems, with every app collecting it differently? With our free audit, we review the two areas you choose and tell you where your data gets lost and what’s worth centralising first.
 checklist:

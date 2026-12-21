@@ -13,6 +13,8 @@ review: "Author name fixed from 'Bogndan Rad'. Still open from the design: add a
 kicker: From our projects · Interview with Bogdan Rad
 lede: "Why small Romanian companies end up with too many tools, and how we built Kaisha: e-Factura invoicing, time tracking and people in one app."
 role: Developer & CEO
+photo: /team/individual/bogdan.jpg
+heroPhoto: /team/portraits/bogdan.webp
 authorBio: Developer & CEO at Pantopix RO. Works on Kaisha, including the e-Factura integration.
 ctaTitle: Try Kaisha
 ctaText: Still using separate tools for invoicing, time tracking and people? Try Kaisha and see how it all looks in one place, with e-Factura built in.
