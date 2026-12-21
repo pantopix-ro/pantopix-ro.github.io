@@ -13,6 +13,8 @@ review: "Still open from the design: add a concrete figure to The result (produc
 kicker: From our projects · Interview with Anuța Rad
 lede: Why technical product portfolios are hard to navigate on mobile, and how we built a fast, filterable product navigator for a manufacturer’s sales teams.
 role: Frontend Developer
+photo: /team/individual/anuta.jpg
+heroPhoto: /team/portraits/anuta.webp
 authorBio: Frontend developer at Pantopix RO. Built the frontend of the product navigator for the client’s sales teams.
 ctaTitle: Free audit
 ctaText: Do you have a product portal or app that your teams struggle to use on a phone or tablet? With our free audit, we review Product and UX and tell you where time gets lost and what’s worth changing first.
