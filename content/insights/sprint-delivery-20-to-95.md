@@ -13,6 +13,8 @@ review: "Wix title said 'on a graph-based PIM project'. Reworded to keep PIM off
 kicker: From our projects · Interview with Mihnea Lazăr
 lede: Why software teams miss their sprints, and how better refinement, retros and coding practices took a team from 20% to 95% in-sprint delivery.
 role: Developer & CEO
+photo: /team/individual/mihnea.jpg
+heroPhoto: /team/portraits/mihnea.webp
 authorBio: Developer & CEO at Pantopix RO. Worked on delivery and engineering practices on this project.
 ctaText: Are your sprints delivering what you plan? In five working days we review the two areas you choose and send a written report with the changes worth making first.
 checklist:
